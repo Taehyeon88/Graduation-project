@@ -1,7 +1,7 @@
 # Master of Piece 전투 모작 + 스테이지형 진행 — 게임 기획서
 
 > 졸업 프로젝트 repo 기획서. **기획 원본은 Claude Docs** [「졸업작품 기획 결정 정리 — 스테이지형 전환」](https://claude.ai/artifact/Jze3unwnJ26XAPB113egh5) — 어긋나면 원본이 최신.
-> 작성일: 2026-09-26 / 모작 방향 개정: 2026-10-04 / 카드·특성 명세 반영: 2026-10-04 / 스테이지형 전환(B안) 반영: 2026-11-16
+> 작성일: 2026-09-26 / 모작 방향 개정: 2026-10-04 / 카드·특성 명세 반영: 2026-10-04 / 스테이지형 전환(B안) 반영: 2026-11-16 / Claude Docs 게임 개요(11-21)·전투 시스템 기획서 규칙편(11-16) 대조 반영: 2026-11-21
 
 ---
 
@@ -49,7 +49,7 @@
 
 ## 3. 타깃
 
-전략 게이머, 그리드/턴 기반 전략, 덱빌딩·전략 로그라이크 애호가
+Claude Docs 개요 기준: **핵심** — 인투더브리치처럼 판을 읽고 한 수로 푸는 턴제 전술 퍼즐 애호가 / **확장** — 스테이지를 하나씩 클리어하며 짧은 호흡으로 즐기는 플레이어 / **성향** — 패배를 분석하고 다른 해법으로 재도전하는 과정을 즐기는 플레이어
 
 ## 4. 핵심 재미
 
@@ -78,7 +78,7 @@
 ```
 
 - 클리어한 스테이지는 다시 들어가 남은 별을 회수할 수 있다.
-- 스테이지 선택·정보 팝업·영웅 카드 선택·별·휘장 규칙은 Claude Docs [「스테이지 선택 시스템 기획서」](https://claude.ai/artifact/Au9KNHFbg3zE38iDk7v4JP) → [11_stage_progress.md](feature-spec/11_stage_progress.md). 요약: 승리 = ★1 = 클리어 → 다음 해금. ★2 용병대장 체력 N 이상, ★3 스테이지 특수 조건. 별은 조건별로 영구 기록되고 새로 달성한 만큼 지급, 휘장은 첫 클리어 1회.
+- 스테이지 선택·정보 팝업·영웅 카드 선택·별·휘장 규칙은 Claude Docs [「스테이지 선택 시스템 기획서」](https://claude.ai/artifact/Au9KNHFbg3zE38iDk7v4JP) → [11_stage_progress.md](feature-spec/11_stage_progress.md). 요약: 승리 = ★1 = 클리어 → 다음 해금. ★2 용병대장 체력 10 이상(현재 일반·정예 공통), ★3 스테이지 특수 조건(현재 일반 5라운드 / 정예 7라운드 안에 승리). 별은 조건별로 영구 기록되고 새로 달성한 만큼 지급, 휘장은 첫 클리어 1회.
 - 기존 보상(보상 용병 후보 제시)·주점(소문)·엘리트 스테이지를 이 루프에서 유지·전환·제거할지: (결정 필요)
 
 ### 5-2. 전투 루프 (원작 규칙)
@@ -99,15 +99,16 @@
 - **카드·AP 사이클**: 게임 시작 시 3장 드로우. 카드를 사용했을 때만 버린 카드 더미로 이동. AP 1을 쓰는 카드 뽑기 버튼으로만 1장 추가 드로우(턴 시작 시 드로우 없음, 턴 종료 시 카드 버리기 없음). 전투 시작 시 AP 5, 플레이어 턴 시작 시마다 AP 3 획득(최대 AP 5) — [Rule/combat-rules.md](Rule/combat-rules.md) §5. 구현 상세는 [feature-spec/04_card_system.md](feature-spec/04_card_system.md).
 - **특성**: 전투 중 조건(`GameAction`)에 반응해 발동한다 — 상세는 [feature-spec/05_trait_system.md](feature-spec/05_trait_system.md). 현재 코드는 용병당 최대 2개(원작). 영웅은 고유 1 + 승급 특성 구조로 바뀐다(§9, [13](feature-spec/13_growth.md)).
 - 현재 코드의 AP는 위 규칙과 일치한다: `APSystem`의 `MaxAP = 5`, `startBattleAP = 5`(전투 시작 시 `RefillAPGA`), `turnStartAP = 3`(플레이어 턴 시작마다 `RefillAPGA`, 최대치 초과분은 버림).
-- **턴 구조(현재 코드)**: `Player → AutoBattle → Enemy → Player …` 반복. 턴 단위는 `AutoBattleTurnGA`(팝업 → `AutoBattleSystem.CacheCombatants()`로 `Speed` 내림차순 큐 캐싱 → `AutoBattleGA` 시작). `AutoBattleGA` 1회 = 유닛 1명: 큐 맨 앞 속도의 동속 그룹에서 서로 다른 1~6 주사위로 1명을 고르고 `CombatantView.Battle()`로 행동을 예약한 뒤, 마지막에 다음 `AutoBattleGA`를 `AddReaction`해 큐가 빌 때까지(또는 한쪽 전멸) 반복한다. `Battle()` 공용 패턴: **정면 한 줄만** 사용 — 정면 칸이 비어 있으면 1칸 이동을 예약하고(이동은 `Speed`와 무관), 이어서 공격(`DealDamageGA`)을 예약한다. 공격 대상은 예약 시점이 아니라 **`DealDamageGA` 실행 시점의 공격자 정면**(영웅은 적, 몬스터는 영웅)에서 정하고 없으면 공격하지 않는다. 정면은 영웅 +x, 몬스터 -x. 자동 전투 이동은 `MoveGA` 직접 예약(AP 소모 없음). `Speed` 0 유닛(허수아비)은 행동하지 않는다. 속도순·동속 주사위·1회 행동량·사거리(현재 정면 1칸)·전투 종료 조건·몬스터 행동은 (원작 확인 필요). 몬스터 턴은 AI 도입 전까지 빈 턴이다. 웨이브 코어(깃발)는 제거했고 몬스터 생성 위치는 `WaveData.SpawnPositions`(몬스터별, 테스트용)로 지정한다. 승리·패배 조건은 (원작 확인 필요).
+- **턴 구조(현재 코드)**: `Player → AutoBattle → Enemy → Player …` 반복. 턴 단위는 `AutoBattleTurnGA`(팝업 → `AutoBattleSystem.CacheCombatants()`로 `Speed` 내림차순 큐 캐싱 → `AutoBattleGA` 시작). `AutoBattleGA` 1회 = 유닛 1명: 큐 맨 앞 속도의 동속 그룹에서 서로 다른 1~6 주사위로 1명을 고르고 `CombatantView.Battle()`로 행동을 예약한 뒤, 마지막에 다음 `AutoBattleGA`를 `AddReaction`해 큐가 빌 때까지(또는 한쪽 전멸) 반복한다. `Battle()` 공용 패턴: **정면 한 줄만** 사용 — 정면 칸이 비어 있으면 1칸 이동을 예약하고(이동은 `Speed`와 무관), 이어서 공격(`DealDamageGA`)을 예약한다. 공격 대상은 예약 시점이 아니라 **`DealDamageGA` 실행 시점의 공격자 정면**(영웅은 적, 몬스터는 영웅)에서 정하고 없으면 공격하지 않는다. 정면은 영웅 +x, 몬스터 -x. 자동 전투 이동은 `MoveGA` 직접 예약(AP 소모 없음). `Speed` 0 유닛도 행동하며 가장 늦게 행동한다(행동하지 않는 건 `Speed` -1 = `IsImmobile`뿐). 큐는 자동 전투 시작 시 1회 고정되고 동속은 1~6 주사위(7명 이상이면 무작위)로 정한다 — 확정된 규칙은 Claude Docs 「전투 시스템 기획서 (규칙편)」 §6. 이 속도순·동속 주사위·1회 행동량(전진 최대 1칸 + 공격 1회)이 원작과 같은지는 (원작 확인 필요). 몬스터도 자동 전투에서 영웅과 한 줄로 섞여 행동하고, 적 턴은 '라운드 종료' 시점 역할(라운드 종료 시 효과 발동)만 한다. 적 배치·이동 AI는 별도 설계([12](feature-spec/12_enemy_placement_ai.md)). 웨이브 코어(깃발)는 제거했고 몬스터 생성 위치는 `WaveData.SpawnPositions`(몬스터별, 테스트용)로 지정한다 — 규칙편 §11은 "라인별 적 배치 칸에 등장"이라 서술하므로 코드와 일치하는지 (확인 필요). 승리·패배 조건은 §6.
 - 플레이어 턴 종료(= `AutoBattle` 시작) 시점에 영웅 상태이상 감소(`HeroSystem`)와 방어막 특성(`HeroArmor`)이 걸린다. `MuscleTrophy`(전투 시작 시)는 그대로이며 발동 시점은 (원작 확인 필요).
-- **유닛 공용 데이터(영웅·몬스터)**: `CombatantData`(`Health` 체력, `Damage` 공격력, `Speed` 행동 순서(속도, **-1은 프로젝트 규약상 이동 불가** — 용병대장·장애물용, 전투 큐 제외·UI `-` 표시), `Perks` 특성 리스트 최대 2개). `Damage`/`Speed`는 자동 전투(`CombatantView.Battle`, `AutoBattleSystem`)가 소비한다 — 피해는 `DealDamageGA` → `DamageCaculator.GetDamage`로 `POWER`/약화/취약과 합성. `Speed`가 순서 키 외에 이동 거리를 겸하는지(현재는 순서 키 전용, 이동은 항상 1칸), `Damage`가 모든 행동의 기준인지는 (원작 확인 필요). 에셋의 `Damage`/`Speed` 값(영웅 4/3/2·1, 몬스터 0/3/3·0/1/1)은 기존 스킬·AI 수치에서 유추한 **임시값**이다. 영웅 런타임 복사본(`Hero`)과 수동 스킬 보유(`StartingSkills`), 골드는 제거했다.
+- **유닛 공용 데이터(영웅·몬스터)**: `CombatantData`(`Health` 체력, `Damage` 공격력, `Speed` 행동 순서(속도, **-1은 프로젝트 규약상 이동 불가** — 용병대장·장애물용, 전투 큐 제외·UI `-` 표시), `Perks` 특성 리스트 최대 2개). `Damage`/`Speed`는 자동 전투(`CombatantView.Battle`, `AutoBattleSystem`)가 소비한다 — 피해는 `DealDamageGA` → `DamageCaculator.GetDamage`로 `POWER`/약화/취약과 합성. `Speed`가 순서 키 외에 이동 거리를 겸하는지(현재는 순서 키 전용, 이동은 항상 1칸), `Damage`가 모든 행동의 기준인지는 (원작 확인 필요). 영웅·몬스터별 실제 공/체/속 값(견습기사 2/3/1 등)과 상태효과·피해 계산은 Claude Docs 「전투 시스템 기획서 (규칙편)」 §3·§7·§9를 따른다 — 이 문서에 값을 복제하지 않는다. 영웅 런타임 복사본(`Hero`)과 수동 스킬 보유(`StartingSkills`), 골드는 제거했다.
 
 ## 6. 승리·패배
 
 - **승리 조건**: 적 코어(깃발 `EnemyFlagView`, 체력 `StageData.EnemyCoreHealth`, 기본 10)의 체력을 0으로 만든다 → `GameClearGA`
 - **패배 조건**: 아군 코어(용병대장 `HeroCaptainView`)의 체력이 0이 된다 → `GameOverGA`
 - 유닛 전멸은 승패 조건이 아니다. 코어는 그리드 밖에 있다.
+- **패배 조건 추가 — 병력 소진 (결정됨, 미구현)**: 플레이어 턴 시작 시 ① 판 위에 살아 있는 영웅이 없고 ② 손패·뽑을 카드 더미가 모두 비었고 ③ 남은 단도 횟수 × 단도 피해(2) < 적 깃발 남은 체력이면 즉시 패배한다. 몬스터·웨이브 잔여는 보지 않는다. 상세는 Claude Docs 「전투 시스템 기획서 (규칙편)」 §12-1. 구현 시 `GameOverGA` 경로와 결과 창 전용 사유 표시가 필요하다.
 - 코어 공격: 이동 가능한 마지막 칸에 도달한 유닛이 해당 라인 앞에 상대 유닛이 없을 때 상대 코어를 공격한다 ([Rule/combat-rules.md](Rule/combat-rules.md) §4).
 - **패배 후**: 처음부터가 아니라 **같은 스테이지에 재도전**한다(같은 몬스터 구성·순서, 같은 영웅 카드 선택). 현재 코드는 `GameSystem.StartFromScratch`로 처음부터 — 스테이지 선택 시스템에서 변경.
 - 용병대장 체력: **스테이지별 고정**(`StageData`에서 정함, 매 전투 그 값으로 시작). 현재 코드의 스테이지 간 이월은 제거한다. 스테이지 선택 기획서의 "플레이어 체력"이 이 값이다.
@@ -115,7 +116,7 @@
 ## 7. 스코프
 
 - **포함 (전투)**: 용병 카드 시스템(드로우/손패/버림 + AP 배치), 그리드 배치(AP), 속도순 자동 전투, 특성 시스템, 플레이어 스킬(AP 1, 턴당 1회, 전투당 횟수 제한 — 첫 스킬 '날카로운 단도', [feature-spec/07_player_skill.md](feature-spec/07_player_skill.md)), 그리드 지형(중립지대·파괴 가능 장애물 '돌격 화살통'·발판 '풀숲', [feature-spec/08_terrain_obstacle.md](feature-spec/08_terrain_obstacle.md))
-- **포함 (스테이지형 전환, 자체 설계)**: 스테이지 진행·해금·재도전(시드 고정)·덱 편성·몬스터/맵 미리보기([11](feature-spec/11_stage_progress.md)), 적 AI 배치([12](feature-spec/12_enemy_placement_ai.md)), 2층 성장(영웅 승급 + 공용 트리)·키워드 연계·교체형 소문([13](feature-spec/13_growth.md))
+- **포함 (스테이지형 전환, 자체 설계)**: 스테이지 진행·해금·재도전(같은 몬스터 구성·순서, 시드 고정은 하지 않음)·덱 편성·몬스터/맵 미리보기([11](feature-spec/11_stage_progress.md)), 적 AI 배치([12](feature-spec/12_enemy_placement_ai.md)), 2층 성장(영웅 승급 + 공용 트리)·키워드 연계·교체형 소문([13](feature-spec/13_growth.md))
 - **제거(방향 전환)**: 로그라이크 진행(실패 시 처음부터, 런 단위 누적 덱)
 - **제외**: 원작 아트·연출 모방 (아트는 모작 대상이 아님)
 - **제거됨**: 영웅 수동 스킬 시스템(`SkillSystem` — 스킬 버튼 클릭→타겟팅 UI, [feature-spec/02_skill_system.md](feature-spec/02_skill_system.md), 역사 기록). 새로 도입한 **플레이어 스킬**(`PlayerSkillSystem`)은 이것과 별개다. `Effect` → `PerformEffectGA` → 구체 GA 체인, `TargetMode`/`RangeMode`, `Skill`/`SkillData` 데이터 모델은 유닛 행동 실행부로 남겼다(현재 호출 경로 없음).
@@ -134,7 +135,7 @@
 | AP | 전투 시작 시 AP 5, 턴 시작 시마다 AP 3 획득, 최대 AP 5, 카드 뽑기 1 AP | 원작 규칙과 일치 (`MaxAP = 5`, 전투 시작 5, 턴 시작 +3, 카드 뽑기 1 AP) |
 | 전투 판 | 4×4, 배치 구간은 `StageSO` 기준 | 원작 규칙 반영 — 진영별 배치 구간(`StageData`·중립지대 기준), 이동 한계, 코어 공격(`CoreSystem`·`AttackCoreGA`), 코어 파괴 승패(§6) |
 | 행동 수단 | 속도순 자동 행동 | 속도순 자동 전투(`AutoBattleSystem`) + 플레이어 스킬(`UseSkillUI` 드래그, AP 1, [07_player_skill](feature-spec/07_player_skill.md)). 영웅 수동 스킬(`SkillSystem`)은 제거됨. 수동 이동 모드(`MoveSystem`)는 유지 — 라운드 시작 위치 기준 3×3(영웅 배치 구간 이동 가능·적 배치 구간 불가), AP 1회 소모·복귀 시 환급, 배치된 라운드 이동 불가([combat-rules.md](Rule/combat-rules.md) §3-1) |
-| 그리드 지형 | 4×4 그리드 위에 영웅·몬스터 외에 파괴 가능 장애물, 올라갈 수 있는 발판, 중립지대(이동·배치 불가)가 놓임 | 3종 구현(`StageData`에 저장 → `MatchSetupSystem` 생성). 장애물은 돌격 화살통(0/4) 1종, 발판은 풀숲 1종(회피 부여만 — "공격받으면 제거·2라운드 후 재생성"은 미구현). 돌격 화살통의 추가 공격 피해량·적이 파괴했을 때의 동작·코어 포함 여부: (원작 확인 필요) |
+| 그리드 지형 | 4×4 그리드 위에 영웅·몬스터 외에 파괴 가능 장애물, 올라갈 수 있는 발판, 중립지대(이동·배치 불가)가 놓임 | 3종 구현(`StageData`에 저장 → `MatchSetupSystem` 생성). 장애물: 돌격 화살통(체력 4, 파괴한 유닛이 상대 진영 용병 전원을 자기 공격력만큼 추가 공격)·야전 공구함(피격 시 때린 유닛 공격력·체력 +1)·화약통(효과 미구현). 발판: 풀숲(회피 부여, "공격받으면 제거·2라운드 후 재생성"은 미구현)·언덕(수동 이동 확장)·물 웅덩이(효과 없음, 스테이지 미배치). 적이 파괴했을 때도 같은 효과를 받는다(규칙편 §8). 원작과의 일치 여부·코어 포함 여부: (원작 확인 필요) |
 | 메타 | 용병 모집, 덱빌딩, 로그라이트 | 로그라이트형 — 스테이지 선택(`StageSelectSystem`, 임시 1자형 리스트), 보상 용병 선택(`RewardSystem`, 1스테이지만 임시), 주점(`TavernSystem`, 소문), 엘리트 스테이지, 런 단위 덱·용병대장 체력(`GameSystem`). **§9 B안으로 교체 예정** |
 
 기존 `ActionSystem`(GameAction + PRE/POST 리액션) 파이프라인 위에 AP 배치·속도순 자동 행동·특성을 얹는 방향이다. 어떤 기존 시스템을 유지·교체할지는 챕터별 명세(`feature-spec/`)를 갱신할 때 결정한다.

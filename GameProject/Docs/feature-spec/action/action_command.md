@@ -182,7 +182,7 @@
 - **파일**: `Assets/Game/0_Scripts/2.GameActions/ModifyStatGA.cs` (`IHaveCaster` 명시적 구현)
 - **필드**: `StatType StatType`(HEALTH/DAMAGE/SPEED), `int Amount`(증감량), `List<CombatantView> Targets`, `CombatantView Caster`
 - **Performer**: `StatSystem.ModifyStatGAPerformer` — 대상별 `CombatantView.ModifyStat` 호출 (HEALTH는 최대·현재 체력 함께 증가). 음수 증감 시 사망 처리는 구현되어 있지 않다
-- **트리거 지점**: `요새화` 특성(`PlayCardGA` POST, `AllyPlacedNearbyCondition` + `ModifyStatTraitEffect`, 소유자 자신의 체력 +2), `빠른 발` 특성(`PlayCardGA` POST, `SelfPlacedCondition`(정면에 적 없음) + `ModifyStatTraitEffect`, 소유자 자신의 공격력 +1·속도 +2 — 항목마다 `ModifyStatGA` 1개씩 예약), `맹공` 특성(`DealDamageGA`/`AttackCoreGA` POST, `AttackedOpponentCondition` + `ModifyStatTraitEffect`, 소유자 자신의 공격력 +1, `maxTriggers` 4로 유닛당 최대 4회), `투지` 특성(`DealDamageGA` POST, `SelfSurvivedDamageCondition` + `ModifyStatTraitEffect`, 피격 후 생존 시 소유자 자신의 공격력 +1), `축복` 특성(`KillGA` PRE, `SelfDeathCondition` + `ShareDamageWithAlliesEffect`, 소유자 공격력 ÷ `divisor`(2, 내림)만큼 소유자를 제외한 같은 진영 전원의 공격력 영구 증가 — 대상이 없거나 증가량이 0이면 예약하지 않음)
+- **트리거 지점**: `요새화` 특성(`PlayCardGA` POST, `AllyPlacedNearbyCondition` + `ModifyStatTraitEffect`, 소유자 자신의 체력 +2), `빠른 발` 특성(`PlayCardGA` POST, `SelfPlacedCondition`(정면에 적 없음) + `ModifyStatTraitEffect`, 소유자 자신의 공격력 +1·속도 +2 — 항목마다 `ModifyStatGA` 1개씩 예약), `맹공` 특성(`DealDamageGA`/`AttackCoreGA` POST, `AttackedOpponentCondition` + `ModifyStatTraitEffect`, 소유자 자신의 공격력 +1, `maxTriggers` 4로 유닛당 최대 4회), `투지` 특성(`DealDamageGA` POST, `SelfSurvivedDamageCondition` + `ModifyStatTraitEffect`, 피격 후 생존 시 소유자 자신의 공격력 +1), `축복` 특성(`KillGA` PRE, `SelfDeathCondition` + `ShareDamageWithAlliesEffect`, 소유자 공격력 ÷ `divisor`(2, 내림)만큼 소유자를 제외한 같은 진영 전원의 공격력 영구 증가 — 대상이 없거나 증가량이 0이면 예약하지 않음), `ModifyStatNearbyAlliesEffect`(권장 조건 `SelfDamagedCondition` POST — 소유자 주변 `range`칸의 같은 진영 아군 중 무작위 `targetCount`명의 `statType`을 `amount`만큼 증가, 소유자 제외·대상이 없으면 예약하지 않음)
 
 ### 2-6. 스킬 실행 파이프라인
 
@@ -229,7 +229,7 @@
 - **파일**: `Assets/Game/0_Scripts/2.GameActions/GameOverGA.cs`
 - **필드**: 없음
 - **Performer**: `GameSystem.GameOverPerformer` — `IsGameOver = true`, 게임오버 UI 표시
-- **트리거 지점**: `CoreSystem.AttackCoreGAPerformer`(플레이어 코어 HP가 0이 될 때 `AddReaction`)
+- **트리거 지점**: `CoreSystem.AttackCoreGAPerformer`(플레이어 코어 HP가 0이 될 때 `AddReaction`), `TurnSystem.TurnGAPerformer`(`Player` 턴 연출 직후, 병력 소진 — 판 위 영웅 0명 + 손패·뽑을 더미 0장 + 남은 단도로 적 깃발을 부술 수 없을 때 `AddReaction`, 튜토리얼 전투는 제외)
 
 ### 2-10. 웨이브
 
