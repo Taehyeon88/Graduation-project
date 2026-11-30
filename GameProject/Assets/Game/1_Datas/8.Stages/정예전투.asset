@@ -19,15 +19,15 @@ MonoBehaviour:
   <ObstacleSpawns>k__BackingField:
   - Position: {x: 1, y: 0}
     Data: {fileID: 11400000, guid: c7133e1c98c8a8940a5e927237b15563, type: 2}
-  <TerrainSpawns>k__BackingField:
-  - Position: {x: 2, y: 3}
-    Data: {fileID: 11400000, guid: 9cd8fdab07124aa4fbf0b44608047009, type: 2}
+  <TerrainSpawns>k__BackingField: []
   <EnemyCoreHealth>k__BackingField: 16
   <StageBGMId>k__BackingField: 5002
   <HeroCaptainHealth>k__BackingField: 20
   <DeckSize>k__BackingField: 5
   <BaseHeroes>k__BackingField: []
   <InsigniaReward>k__BackingField: 1
+  <EndsDemo>k__BackingField: 1
+  <TutorialBattle>k__BackingField: {fileID: 0}
   <CaptainHealthStarThreshold>k__BackingField: 10
   <SpecialStarCondition>k__BackingField:
     rid: 8294627021859848266

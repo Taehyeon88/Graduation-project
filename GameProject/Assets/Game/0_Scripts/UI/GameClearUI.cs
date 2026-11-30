@@ -76,8 +76,15 @@ public class GameClearUI : MonoBehaviour
         confirmButton.interactable = true;
     }
 
-    private void Confirm()   //스테이지 선택 씬으로 이동 (해금·별·휘장은 승리 시 이미 기록됨)
+    private void Confirm()   //스테이지 선택 씬으로 이동, 마지막 콘텐츠면 데모 종료 팝업 (해금·별·휘장은 승리 시 이미 기록됨)
     {
+        if (GameSystem.Instance.CurrentStageData.EndsDemo)
+        {
+            panel.SetActive(false);
+            UISystem.Instance.EndDemoUI();
+            return;
+        }
+
         GameSystem.Instance.ReturnToStageSelect();
     }
 }

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e590785f16a7254fac52abcb776de1d, type: 3}
+  m_Name: "\uC77C\uBC18\uC804\uD22C_\uC2A4\uD14C\uC774\uC9C03"
+  m_EditorClassIdentifier: Assembly-CSharp::StageData
+  <waveData>k__BackingField: {fileID: 11400000, guid: 0154622b3bfa4814d91e46f98b7c7578, type: 2}
+  <NeutralPositions>k__BackingField:
+  - {x: 0, y: 1}
+  - {x: 3, y: 3}
+  <ObstacleSpawns>k__BackingField:
+  - Position: {x: 1, y: 2}
+    Data: {fileID: 11400000, guid: c7133e1c98c8a8940a5e927237b15563, type: 2}
+  <TerrainSpawns>k__BackingField:
+  - Position: {x: 2, y: 0}
+    Data: {fileID: 11400000, guid: a050102c7ac557542825e348d901a016, type: 2}
+  <EnemyCoreHealth>k__BackingField: 11
+  <StageBGMId>k__BackingField: 5002
+  <HeroCaptainHealth>k__BackingField: 20
+  <DeckSize>k__BackingField: 5
+  <BaseHeroes>k__BackingField: []
+  <InsigniaReward>k__BackingField: 1
+  <TutorialBattle>k__BackingField: {fileID: 0}
+  <CaptainHealthStarThreshold>k__BackingField: 10
+  <SpecialStarCondition>k__BackingField:
+    rid: 8294627147959763022
+  references:
+    version: 2
+    RefIds:
+    - rid: 8294627147959763022
+      type: {class: WithoutHeroStarCondition, ns: , asm: Assembly-CSharp}
+      data:
+        excludedHero: {fileID: 11400000, guid: f44363c53c3c72744ab2b0e123b19f81, type: 2}

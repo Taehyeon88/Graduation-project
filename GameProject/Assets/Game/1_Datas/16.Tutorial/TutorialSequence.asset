@@ -527,7 +527,10 @@ MonoBehaviour:
   - <Id>k__BackingField: battle_25
     <Screen>k__BackingField: 0
     <Message>k__BackingField: "\uC801\uAD70 \uAE43\uBC1C\uC758 \uCCB4\uB825\uC774
-      0\uC774 \uB420 \uACBD\uC6B0, \uC2B9\uB9AC\uD558\uAC8C \uB41C\uB2E4."
+      0\uC774 \uB420 \uACBD\uC6B0, \uC2B9\uB9AC\uD558\uAC8C \uB41C\uB2E4.
+      \uBC18\uB300\uB85C \uC601\uC6C5 \uCE74\uB4DC\uB97C \uBAA8\uB450 \uC18C\uC9C4\uD574\uC11C
+      \uB354 \uC774\uC0C1 \uC801\uAD70 \uAE43\uBC1C\uC744 \uACF5\uACA9\uD560 \uC218 \uC5C6\uC744
+      \uACBD\uC6B0, \uD328\uBC30\uD558\uAC8C \uB41C\uB2E4."
     <TargetIds>k__BackingField:
     - enemy_flag
     <CardHero>k__BackingField: {fileID: 0}

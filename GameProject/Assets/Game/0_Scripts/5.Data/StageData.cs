@@ -18,6 +18,8 @@ public class StageData : ScriptableObject
     [field: SerializeField] public HeroData[] BaseHeroes { get; private set; }         //기본 제공 영웅 카드 (고정, 제외 불가)
     [field: SerializeField] public int InsigniaReward { get; private set; } = 1;       //첫 클리어 휘장 수량 (지급량은 기획 보류 — 임시값)
 
+    [field: SerializeField] public bool EndsDemo { get; private set; }                 //마지막 콘텐츠 여부 — 클리어 결과 확인 뒤 스테이지 선택 대신 데모 종료 팝업
+
     [Header("튜토리얼 (비우면 일반 스테이지)")]
     [field: SerializeField] public TutorialBattleData TutorialBattle { get; private set; }
 
