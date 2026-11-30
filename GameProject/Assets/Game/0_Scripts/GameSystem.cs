@@ -35,6 +35,12 @@ public class GameSystem : Singleton<GameSystem>
     [field: SerializeField] public HeroCaptainData HeroCaptainData { get; private set; }   //용병대장(아군 코어) 초기 데이터
     [field: SerializeField] public EnemyFlagData EnemyFlagData { get; private set; }       //적 세력 깃발(적 코어) 데이터
 
+    public static event System.Action ProgressChanged;   //진행 기록이 바뀐 직후 (클리어·덱·트리 변경, 저장용 — 씬을 넘나드는 구독자를 위해 정적)
+
+    public IReadOnlyDictionary<StructureData, StageProgress> Progresses => progresses;     //저장용 읽기 전용 뷰
+    public IReadOnlyDictionary<HeroData, HeroPromotion> Promotions => promotions;
+    public IReadOnlyDictionary<GrowthNodeData, int> NodeLevels => nodeLevels;
+
     private readonly List<Hero> baseHeroes = new();
     private readonly Dictionary<StructureData, StageProgress> progresses = new();   //구조물별 진행 기록
     private readonly Dictionary<HeroData, HeroPromotion> promotions = new();        //영웅 종류별 승급 상태 (보유 영웅만)
@@ -107,7 +113,10 @@ public class GameSystem : Singleton<GameSystem>
     public void AddHeroToDeck(HeroData heroData)
     {
         if (heroData != null)
+        {
             Deck.Add(new Hero(heroData, GetPromotion(heroData)));
+            ProgressChanged?.Invoke();
+        }
     }
 
     //영웅 종류의 승급 상태 (없으면 새로 만듦) — 같은 종류의 보유 카드는 모두 이 상태를 공유
@@ -129,6 +138,16 @@ public class GameSystem : Singleton<GameSystem>
         return true;
     }
 
+    //승급 확정: 휘장 차감과 승급 적용을 한 번에 끝낸 뒤 저장 (중간 상태가 저장되면 휘장 유실, 저장이 빠지면 환급으로 승급 재선택이 가능해짐). 규칙 판단은 PromotionSystem
+    public bool ApplyPromotion(HeroData heroData, PromotionOption option, int cost, int healthGain)
+    {
+        if (!TrySpendInsignias(cost)) return false;
+
+        GetPromotion(heroData).Apply(option, healthGain);
+        ProgressChanged?.Invoke();
+        return true;
+    }
+
     //공용 트리 노드 구매 레벨 (규칙 판단은 GrowthNodeSystem)
     public int GetNodeLevel(GrowthNodeData node)
         => node != null && nodeLevels.TryGetValue(node, out int level) ? level : 0;
@@ -136,11 +155,13 @@ public class GameSystem : Singleton<GameSystem>
     public void AddNodeLevel(GrowthNodeData node)
     {
         nodeLevels[node] = GetNodeLevel(node) + 1;
+        ProgressChanged?.Invoke();
     }
 
     public void ClearNodeLevels()
     {
         nodeLevels.Clear();
+        ProgressChanged?.Invoke();
     }
 
     //구매한 전체 레벨 합 (= 쓴 별, 1레벨 = 별 1)
@@ -224,6 +245,28 @@ public class GameSystem : Singleton<GameSystem>
     public void MarkCurrentCleared()
     {
         CurrentProgress.MarkCleared();
+        ProgressChanged?.Invoke();
+    }
+
+    //저장된 진행으로 상태 복원 (씬 이동은 호출한 쪽에서) — 스테이지별 기록·영웅 소문은 이어서 GetProgress·Deck으로 채움
+    public void RestoreState(int stars, int insignias, int stageLevel, StructureData currentStructure,
+        IReadOnlyList<HeroData> deckHeroes, IReadOnlyDictionary<HeroData, HeroPromotion> restoredPromotions, IReadOnlyDictionary<GrowthNodeData, int> restoredNodeLevels)
+    {
+        InitializeGameData();
+
+        Stars = stars;
+        Insignias = insignias;
+        CurrentStageLevel = stageLevel;
+        CurrentStructure = currentStructure;
+
+        promotions.Clear();
+        foreach (var pair in restoredPromotions)
+            promotions.Add(pair.Key, pair.Value);
+        Deck = deckHeroes.Select(data => new Hero(data, GetPromotion(data))).ToList();
+
+        nodeLevels.Clear();
+        foreach (var pair in restoredNodeLevels)
+            if (pair.Value > 0) nodeLevels.Add(pair.Key, pair.Value);
     }
 
     public void StartFromScratch()
@@ -263,5 +306,6 @@ public class GameSystem : Singleton<GameSystem>
 
         Stars += LastGainedStars;
         Insignias += LastGainedInsignias;
+        ProgressChanged?.Invoke();
     }
 }

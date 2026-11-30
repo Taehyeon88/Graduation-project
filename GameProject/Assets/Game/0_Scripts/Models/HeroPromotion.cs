@@ -50,6 +50,22 @@ public class HeroPromotion   // 영웅 종류 1개의 승급 상태 (GameSystem�
 
     public bool IsEnhanced(int index) => enhanced[index];
 
+    public int SlotCount => slotCount;
+
+    public TraitData GetBaseTrait(int index) => baseTraits[index];   //칸별 원래 특성 (저장용, 강화 전 값)
+
+    //저장된 상태로 되돌림 (불러오기 전용, 칸 수가 다르면 겹치는 칸만)
+    public void Restore(int level, int healthBonus, TraitData[] traits, bool[] enhancedFlags)
+    {
+        Level = level;
+        HealthBonus = healthBonus;
+        for (int i = 0; i < slotCount; i++)
+        {
+            baseTraits[i] = i < traits.Length ? traits[i] : null;
+            enhanced[i] = i < enhancedFlags.Length && enhancedFlags[i];
+        }
+    }
+
     //고를 수 있는 선택지: 빈 칸이 있으면 아직 없는 승급 특성마다 새 특성, 강화형이 있고 강화 안 한 칸마다 강화
     public List<PromotionOption> GetOptions()
     {

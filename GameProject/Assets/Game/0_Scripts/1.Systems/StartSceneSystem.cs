@@ -10,6 +10,9 @@ public class StartSceneSystem : Singleton<StartSceneSystem>
     [SerializeField] private Button settingButton;
     [SerializeField] private Button endGameButton;
 
+    [Header("Popup")]
+    [SerializeField] private ContinuePopupUI continuePopup;
+
     protected override void Awake()
     {
         base.Awake();
@@ -35,7 +38,10 @@ public class StartSceneSystem : Singleton<StartSceneSystem>
 
     private void StartGame()
     {
-        GameSystem.Instance.StartFromScratch();
+        if (SaveSystem.Instance.HasSave)
+            continuePopup.gameObject.SetActive(true);   //계속하기 / 처음부터 다시 선택
+        else
+            SaveSystem.Instance.StartNewGame();
     }
 
     private void OnSettingUI()

@@ -46,9 +46,8 @@ public class PromotionSystem : Singleton<PromotionSystem>   //스테이지 선�
     {
         if (!CanPromote(heroData) || option == null) return false;
         if (!GetOptions(heroData).Any(o => IsSameOption(o, option))) return false;
-        if (!Game.TrySpendInsignias(GetCost(heroData))) return false;
+        if (!Game.ApplyPromotion(heroData, option, GetCost(heroData), healthPerLevel)) return false;
 
-        Game.GetPromotion(heroData).Apply(option, healthPerLevel);
         Promoted?.Invoke(heroData);
         PromotionCompleted?.Invoke(heroData);
         return true;

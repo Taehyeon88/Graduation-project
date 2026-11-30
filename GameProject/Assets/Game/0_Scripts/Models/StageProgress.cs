@@ -52,4 +52,14 @@ public class StageProgress   //스테이지 하나의 진행 기록 (GameSystem�
         lastSelection.Clear();
         lastSelection.AddRange(selection);
     }
+
+    //저장된 기록으로 되돌림 (불러오기 전용)
+    public void Restore(bool cleared, bool insigniaGiven, bool[] starFlags, IEnumerable<Hero> selection)
+    {
+        IsCleared = cleared;
+        IsInsigniaGiven = insigniaGiven;
+        for (int i = 0; i < StarCount; i++)
+            stars[i] = starFlags != null && i < starFlags.Length && starFlags[i];
+        SetLastSelection(selection);
+    }
 }

@@ -7,6 +7,7 @@ public class SettingUI : Singleton<SettingUI>   //GAMEMASTER 하위에서 씬을
     private const string StartSceneName = "StartScene";
 
     [SerializeField] private Button exitButton;
+    [SerializeField] private Button resumeButton;     //HUD Setting 아이콘으로 열었을 때만 표시 (닫기와 동일, 게임으로 돌아감)
     [SerializeField] private Button mainMenuButton;   //HUD Setting 아이콘으로 열었을 때만 표시
     [SerializeField] private Transform panel;
 
@@ -21,12 +22,14 @@ public class SettingUI : Singleton<SettingUI>   //GAMEMASTER 하위에서 씬을
     private void OnEnable()
     {
         exitButton.onClick.AddListener(ExitSettingUI);
+        resumeButton.onClick.AddListener(ExitSettingUI);
         mainMenuButton.onClick.AddListener(GoToMainMenu);
     }
 
     private void OnDisable()
     {
         exitButton.onClick.RemoveListener(ExitSettingUI);
+        resumeButton.onClick.RemoveListener(ExitSettingUI);
         mainMenuButton.onClick.RemoveListener(GoToMainMenu);
     }
 
@@ -41,6 +44,7 @@ public class SettingUI : Singleton<SettingUI>   //GAMEMASTER 하위에서 씬을
     public void SetActiveSettingUI(bool active, bool showMainMenu = false)
     {
         panel.gameObject.SetActive(active);
+        resumeButton.gameObject.SetActive(active && showMainMenu);
         mainMenuButton.gameObject.SetActive(active && showMainMenu);
         if (active) mainMenuButton.interactable = true;
         TutorialSystem.NotifySettingOpen(active);   //튜토리얼 중이면 열린 동안 전투 진행 정지
