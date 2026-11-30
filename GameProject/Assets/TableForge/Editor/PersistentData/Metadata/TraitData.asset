@@ -23,7 +23,7 @@ MonoBehaviour:
   itemGUIDs:
     values: []
   cellAnchorMetadata:
-    mKeys: 6c7c29d7ae641255889b9a4702e16cbd9669be06f4a81fdfce717dc0b62b929cc82c89e09005392f363634d2bd4cf4532b801c0dc539434b6fa4853549d174719f198c9c
+    mKeys: 6c7c29d7ae641255889b9a4702e16cbd9669be06f4a81fdfce717dc0b62b929cc82c89e09005392f363634d2bd4cf4532b801c0dc539434b6fa4853549d174719f198c9cc334626f9acece05b97da255b98279c27e8c5d1ac1ee70052b9f431827bccb949d58b78b10bdf0d76d74fd5608a1aa47697ada7af0aa6db0eb17ecc1aea4c159b5b5a338
     mValues:
     - position: 1
       size: {x: 0, y: 0}
@@ -59,6 +59,40 @@ MonoBehaviour:
       size: {x: 0, y: 0}
     - position: 17
       size: {x: 0, y: 0}
+    - position: 18
+      size: {x: 0, y: 0}
+    - position: 19
+      size: {x: 0, y: 0}
+    - position: 20
+      size: {x: 0, y: 0}
+    - position: 21
+      size: {x: 0, y: 0}
+    - position: 22
+      size: {x: 0, y: 0}
+    - position: 23
+      size: {x: 0, y: 0}
+    - position: 24
+      size: {x: 0, y: 0}
+    - position: 25
+      size: {x: 0, y: 0}
+    - position: 26
+      size: {x: 0, y: 0}
+    - position: 27
+      size: {x: 0, y: 0}
+    - position: 28
+      size: {x: 0, y: 0}
+    - position: 29
+      size: {x: 0, y: 0}
+    - position: 30
+      size: {x: 0, y: 0}
+    - position: 31
+      size: {x: 0, y: 0}
+    - position: 32
+      size: {x: 0, y: 0}
+    - position: 33
+      size: {x: 0, y: 0}
+    - position: 0
+      size: {x: 826, y: 0}
   functions:
     mKeys: 
     mValues: []

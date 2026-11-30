@@ -497,3 +497,47 @@ TurnGA(Enemy) POST  (라운드 종료)
 - `SpawnWaveGA`에 필드를 추가했다 (계약 변경, 사용자 승인) — `action_command.md` 갱신. 영웅 `CombatantData.Traits`에 등록하는 에디터 작업은 하지 않았다 (유닛당 최대 2개). Play 테스트는 하지 않았다.
 
 **에디터 설정**: `Condition`=`SelfDeployedCondition`(`reactionTiming`=POST), `Effect`=`AddStatusTraitEffect`(`statusEffectType`=STUN, `amount`=2). 코드로 반영 완료. `Image`·`Description`·`OwnerType`은 기존 값 유지. 몬스터는 `개구리교 의식 집행관.asset`(Id 2004)의 `Traits`에 등록했다.
+
+## 3028 · 독침 저격 (몬스터용)
+`3006 저격`의 몬스터용 사본 (개구리교 독침수 2006, 1/3/2).
+
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `AutoBattleTurnCondition` / POST |
+| 효과 | `SniperEffect` (`damageDecay` 1, `minDamage` 1) — 몬스터 owner면 `HeroViews` 무작위 1명, 영웅이 없으면 플레이어 코어 공격 |
+| OwnerType | Enemy |
+
+**주의·한계**: 독침수 공격력 1 = `minDamage`라 공격력 감소는 발동해도 no-op. Play 테스트는 하지 않았다.
+
+## 3029 · 순례자의 가호 (몬스터용)
+피격 시 주변 아군 1명의 체력 +1 (방패 순례자 2007, 1/8/1).
+
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfDamagedCondition` / POST |
+| 효과 | `ModifyStatNearbyAlliesEffect` (`statType` HEALTH, `amount` 1, `targetCount` 1, `range` 1) → `ModifyStatGA` |
+| OwnerType | Enemy |
+
+**주의·한계**: `SelfDamagedCondition`은 치명타 피격도 포함해, 죽는 피격에서도 아군 체력이 오른다 (원작 확인 필요). 주변 아군이 없으면 무발동. 주변 선택 로직은 `AddStatusNearbyAlliesEffect`와 같은 형태의 복제.
+
+## 3030 · 광신의 불꽃 (몬스터용)
+`3001 불경한 빛` 변형 — 사망 시 **속도 절반**만큼 영웅 전원·플레이어 코어에 피해 (광신도 2008, 3/2/2).
+
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfDeathCondition` / **PRE** |
+| 효과 | `DamageAllOpponentsBySpeedEffect` (`divisor` 2) |
+| OwnerType | Enemy |
+
+**주의·한계**: 속도 ÷ 2는 **내림** (원작 확인 필요), 결과가 0 이하면 피해·코어 공격 모두 생략. `divisor` 기본값 1이라 3001은 불변 (속도 0 유닛의 0 피해 코어 공격 모션만 사라짐).
+
+## 3031 · 북소리 (몬스터용)
+`3011 의식` 사본 — 라운드 종료 시 살아 있으면 광신도 전원 속도 +1 (개구리교 고수(북) 2009, 0/5/0).
+
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `TurnCondition` (Enemy) / POST |
+| 효과 | `ModifyStatEnemyByIdEffect` (`targetEnemyId` 2008, `modifiers` [SPEED +1]) |
+| OwnerType | Enemy |
+
+**주의·한계**: 북이 살아 있는 동안만 발동. 이후 등장하는 광신도는 기본 속도로 시작. 광신도 속도가 오를수록 3030 피해도 커진다 (의도된 시너지).
