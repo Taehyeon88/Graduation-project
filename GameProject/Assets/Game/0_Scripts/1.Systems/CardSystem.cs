@@ -42,6 +42,7 @@ public class CardSystem : Singleton<CardSystem>
 
     public int DrawPileCount => drawPile.Count;
     public int DiscardPileCount => discardPile.Count;
+    public int HandCount => hand.Count;
     public List<Card> DrawPileCards => new(drawPile);
     public List<Card> DiscardPileCards => new(discardPile);
 

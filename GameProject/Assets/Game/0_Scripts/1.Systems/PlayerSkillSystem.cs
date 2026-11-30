@@ -29,6 +29,12 @@ public class PlayerSkillSystem : Singleton<PlayerSkillSystem>
             && APSystem.Instance.HasEnoughAP(APCost);
     }
 
+    //남은 횟수를 모두 깃발에 쓰면 깃발을 부술 수 있는가 (병력 소진 패배 판정용, AP·턴 제한은 보지 않음)
+    public bool CanBreakFlag(int flagHealth)
+    {
+        return RemainingUses * skillData.Skill.GetFlagDamage() >= flagHealth;
+    }
+
     //대상이 유효할 때만 AP·횟수를 소모하고 스킬 실행
     public bool TryUse(Token target)
     {

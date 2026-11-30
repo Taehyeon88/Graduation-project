@@ -5,4 +5,6 @@ public abstract class PlayerSkill
     public abstract bool IsValidTarget(Token target);
 
     public abstract GameAction CreateAction(Token target);
+
+    public virtual int GetFlagDamage() => 0;   //적 깃발에 주는 피해량 (병력 소진 패배 판정용, 깃발을 못 치는 스킬은 0)
 }

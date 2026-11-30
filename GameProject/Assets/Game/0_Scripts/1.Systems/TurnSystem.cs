@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 public class TurnSystem : Singleton<TurnSystem>
@@ -55,8 +56,28 @@ public class TurnSystem : Singleton<TurnSystem>
             direct?.Restart();
             yield return direct?.WaitForCompletion();
 
+            if (IsTroopsExhausted())   //병력 소진 패배: 이후 플레이어 턴 진행 없이 종료
+            {
+                ActionSystem.Instance.AddReaction(new GameOverGA());
+                yield break;
+            }
+
             yield return HeroSystem.Instance.PlayHeroTurnPerformer();
         }
+    }
+
+    //병력 소진: 판 위 영웅 0명(용병대장 제외) + 손패·뽑을 더미 0장 + 단도로 적 깃발을 부술 수 없음. 튜토리얼 전투는 판정 안 함
+    private bool IsTroopsExhausted()
+    {
+        if (GameSystem.Instance.TutorialBattle != null) return false;
+        if (GameSystem.Instance.IsGameClear || GameSystem.Instance.IsGameOver) return false;
+
+        bool hasHero = HeroSystem.Instance.HeroViews.Any(hero => hero != null);   //죽은 영웅은 파괴된 채 리스트에 남음
+        if (hasHero) return false;
+
+        if (CardSystem.Instance.HandCount > 0 || CardSystem.Instance.DrawPileCount > 0) return false;
+
+        return !PlayerSkillSystem.Instance.CanBreakFlag(CoreSystem.Instance.EnemyCoreHealth);
     }
 
     private IEnumerator AutoBattleTurnGAPerformer(AutoBattleTurnGA autoBattleTurnGA)

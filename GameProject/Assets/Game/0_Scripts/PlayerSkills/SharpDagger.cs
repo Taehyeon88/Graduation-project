@@ -10,9 +10,12 @@ public class SharpDagger : PlayerSkill
         return target is EnemyView || target is EnemyFlagView;
     }
 
+    public override int GetFlagDamage()
+        => damage + GameSystem.Instance.GetGrowthBonus(GrowthNodeType.DAGGER_DAMAGE);   //공용 트리 단도 연마
+
     public override GameAction CreateAction(Token target)
     {
-        int damage = this.damage + GameSystem.Instance.GetGrowthBonus(GrowthNodeType.DAGGER_DAMAGE);   //공용 트리 단도 연마
+        int damage = GetFlagDamage();
 
         if (target is EnemyFlagView)
             return new AttackCoreGA(null, damage);
