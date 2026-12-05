@@ -155,7 +155,7 @@ AttackCoreGA → CoreSystem.AttackCoreGAPerformer
 - 전부 회피된 `DealDamageGA`, `IsMissed`인 `AttackCoreGA`는 피해가 적용되지 않으므로 소모하지 않는다.
 - 다중 대상은 소모를 루프 이후 1회만 해서 대상 전원이 보너스를 받는다.
 - **코어 공격 연결의 부수 효과**: 이전에는 `AttackCoreGA`가 `DamageCaculator`를 거치지 않았으나, 치명타를 위해 연결하면서 힘·약화도 코어 공격에 적용된다. 플레이어 스킬(`Caster == null`)은 공격자가 없어 보정 대상이 아니다 (원작 확인 필요).
-- 획득: 자동 전투 턴(`AutoBattleTurnGA`)이 끝날 때마다 `HeroSystem.AutoBattleTurnPostReaction`이 영웅별로 `HeroData.Critical`(%) 확률을 굴려, 성공하면 `AddStatusEffectGA(CRITICAL, 1)`을 부여한다. 스택 상한·지속시간이 없어 쓰지 못한 치명타는 다음 턴으로 누적된다. 몬스터는 대상이 아니다.
+- 획득: 자동 전투 턴(`AutoBattleTurnGA`)이 끝날 때마다 `HeroSystem.AutoBattleTurnPostReaction`이 영웅별로 `HeroData.Critical`(%) 확률을 굴려, 성공하면 `AddStatusEffectGA(CRITICAL, 1)`을 부여한다. 스택은 최대 1이고, 쓰지 못한 치명타는 다음 자동 전투가 끝날 때 새 판정 전에 제거된다 (기습+는 `HoldsCritical`로 적 용병·적 깃발을 공격할 때까지 유지). 몬스터는 대상이 아니다.
 - 아이콘·연출·사운드·"치명타" 표시는 없다 (아트 제외). Play 테스트는 하지 않았다.
 - 부여 수단은 연결하지 않았다: 카드 `AddStatusEffectEffect` / 특성 `AddStatusTraitEffect`에서 타입 `CRITICAL`을 선택하면 된다.
 

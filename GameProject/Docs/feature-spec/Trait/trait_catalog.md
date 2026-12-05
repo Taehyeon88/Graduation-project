@@ -319,7 +319,7 @@ DealDamageGA / AttackCoreGA  POST   (기본 공격 또는 추가 공격)
 
 ## 3008 · 응수
 
-에셋: `Assets/Game/1_Datas/3.Traits/Cores/응수.asset`
+에셋: `Assets/Game/1_Datas/3.Traits/Cores/응수.asset` (현재 어떤 유닛에도 연결돼 있지 않음 — 공용 트리 해금 예정)
 
 | 항목 | 값 |
 |---|---|

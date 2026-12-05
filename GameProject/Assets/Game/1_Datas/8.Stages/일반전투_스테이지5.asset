@@ -24,12 +24,12 @@ MonoBehaviour:
   <TerrainSpawns>k__BackingField: []
   <EnemyCoreHealth>k__BackingField: 14
   <StageBGMId>k__BackingField: 5002
-  <HeroCaptainHealth>k__BackingField: 20
+  <HeroCaptainHealth>k__BackingField: 10
   <DeckSize>k__BackingField: 5
   <BaseHeroes>k__BackingField: []
   <InsigniaReward>k__BackingField: 1
   <TutorialBattle>k__BackingField: {fileID: 0}
-  <CaptainHealthStarThreshold>k__BackingField: 10
+  <CaptainHealthStarThreshold>k__BackingField: 5
   <SpecialStarCondition>k__BackingField:
     rid: 8294627147959763021
   references:

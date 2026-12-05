@@ -72,12 +72,13 @@ public class HeroSystem : Singleton<HeroSystem>
         }
     }
 
-    //자동 전투 종료 시, 영웅의 기절 1 감소 후 영웅마다 치명타 확률(%)로 치명타 상태효과 획득
+    //자동 전투 종료 시, 영웅의 기절 1 감소와 지난 치명타 제거(기습+ 제외) 후 영웅마다 치명타 확률(%)로 치명타 상태효과 획득
     private void AutoBattleTurnPostReaction(AutoBattleTurnGA turnGA)
     {
         foreach (var hero in HeroViews)
         {
             hero.RemoveStatusEffect(StatusEffectType.STUN, 1);
+            if (!hero.HoldsCritical) hero.RemoveStatusEffect(StatusEffectType.CRITICAL, 1);   //새 판정 전에 제거
         }
 
         int criticalBonus = GameSystem.Instance.GetGrowthBonus(GrowthNodeType.HERO_CRITICAL);   //공용 트리 치명타 훈련 (덱 영웅에 저장하지 않고 판정에만 더함)

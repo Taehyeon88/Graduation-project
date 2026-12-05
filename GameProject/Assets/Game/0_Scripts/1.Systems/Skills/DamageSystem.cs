@@ -119,7 +119,9 @@ public class DamageSystem : Singleton<DamageSystem>
         }
 
         //치명타 : 피해가 적용된 공격 1회마다 스택 1 소모 (다중 대상은 전원 보너스를 받은 뒤 1회만)
-        if (damaged && dealDamageGA.Caster is CombatantView critCaster && critCaster.CheckStatusEffectExist(StatusEffectType.CRITICAL))
+        //유지 치명타(기습+)는 적 용병을 맞힌 공격에만 소모 (장애물 공격은 유지, 적 깃발 공격 소모는 CoreSystem)
+        if (damaged && dealDamageGA.Caster is CombatantView critCaster && critCaster.CheckStatusEffectExist(StatusEffectType.CRITICAL)
+            && (!critCaster.HoldsCritical || dealDamageGA.DamagedTargets.Exists(target => target is EnemyView)))
             critCaster.RemoveStatusEffect(StatusEffectType.CRITICAL, 1);
 
         if (attackSeq != null && attackSeq.IsActive())

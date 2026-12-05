@@ -14,7 +14,7 @@ public class CaptainDetailsUI : MonoBehaviour
     [SerializeField] private TMP_Text speed;
 
     [Header("Ability")]
-    [SerializeField] private AbilitySlot traitSlot;   //용병대장은 특성 1개만 사용
+    [SerializeField] private AbilitySlot traitSlot;   //용병대장은 특성 칸 1개 (없으면 비움)
 
     //Publics
     public void Show(HeroCaptainView view)

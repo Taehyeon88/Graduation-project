@@ -18,7 +18,7 @@ MonoBehaviour:
   <TerrainSpawns>k__BackingField: []
   <EnemyCoreHealth>k__BackingField: 8
   <StageBGMId>k__BackingField: 5002
-  <HeroCaptainHealth>k__BackingField: 20
+  <HeroCaptainHealth>k__BackingField: 10
   <DeckSize>k__BackingField: 5
   <BaseHeroes>k__BackingField:
   - {fileID: 11400000, guid: f44363c53c3c72744ab2b0e123b19f81, type: 2}
@@ -28,7 +28,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c0097ad377d776c44ae42b4f58dba69f, type: 2}
   <InsigniaReward>k__BackingField: 1
   <TutorialBattle>k__BackingField: {fileID: 11400000, guid: ee6c8ea52968e4f44bced00cb3c34204, type: 2}
-  <CaptainHealthStarThreshold>k__BackingField: 10
+  <CaptainHealthStarThreshold>k__BackingField: 5
   <SpecialStarCondition>k__BackingField:
     rid: 8294627027544178981
   references:

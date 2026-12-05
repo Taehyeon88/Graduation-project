@@ -36,6 +36,7 @@ public class CombatantView : Token, IDamageable
     }
 
     public const int MaxTraitCount = 2;   //유닛당 특성 최대 개수
+    private const int MaxCriticalStack = 1;   //치명타 최대 스택
 
     public int BaseDamage   //공격력 (IDamageable.Damage 메서드와 이름이 겹쳐 BaseDamage로 노출)
     {
@@ -62,6 +63,7 @@ public class CombatantView : Token, IDamageable
         }
     }
     public IReadOnlyList<Trait> Traits => traits;
+    public bool HoldsCritical { get; set; }   //true면 치명타가 턴이 지나도 남음 (기습+), 치명타가 사라지면 해제
 
     private int maxHealth;
     private int currentHealth;
@@ -261,6 +263,7 @@ public class CombatantView : Token, IDamageable
         {
             statusEffectUIs.Add(type, stackCount);
         }
+        if (type == StatusEffectType.CRITICAL) statusEffectUIs[type] = Mathf.Min(statusEffectUIs[type], MaxCriticalStack);
         statusEffectsUI.UpdateStatusEffect(type, GetStatusEffectStacks(type), sprite);
     }
     public virtual void RemoveStatusEffect(StatusEffectType type, int stackCount)
@@ -271,6 +274,7 @@ public class CombatantView : Token, IDamageable
             if (statusEffectUIs[type] <= 0)
             {
                 statusEffectUIs.Remove(type);
+                if (type == StatusEffectType.CRITICAL) HoldsCritical = false;
             }
             statusEffectsUI.UpdateStatusEffect(type, GetStatusEffectStacks(type));
         }

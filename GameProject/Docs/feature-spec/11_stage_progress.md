@@ -105,7 +105,7 @@
 - StageScene `--- UI ---/StageInfo Canvas` (sortingOrder 100, 1920×1080) — `StageInfoPopupUI` 필드 전부 연결, `StageSelectSystem.stageInfoPopup` 연결. 배치·색은 임시
 - `StructureView.prefab`: `Lock`, `Stars/Star1~3` 자식 + 임시 스프라이트 `4_Medias/2.HUDUI/Temp_StarFilled·Temp_StarEmpty·Temp_Lock.png`
 - 스테이지 구성(`StageSelectSystem.stageStructures`): `일반 전투 1~4` → `정예 전투` (총 5). 주점은 목록에서 제외(에셋·Tavern 씬은 유지). 일반 전투 1~4는 진행 기록이 `StructureData` 키라 에셋을 4개로 분리했고, 같은 `StageData`(일반전투)를 공유한다
-- 스테이지 에셋 값: 일반전투·정예전투 모두 용병대장 체력 20, 덱 크기 5, 기본 제공 카드 없음, 휘장 1, ★2 체력 10 이상. ★3 = 일반전투 5라운드 / 정예전투 7라운드 안에 승리
+- 스테이지 에셋 값: 일반전투·정예전투 모두 용병대장 체력 10, 덱 크기 5, 기본 제공 카드 없음, 휘장 1, ★2 체력 5 이상. ★3 = 일반전투 5라운드 / 정예전투 7라운드 안에 승리
 
 ## 4. 구현 전 코드 상태 (기록, 2026-11-16)
 
