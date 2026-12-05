@@ -163,7 +163,7 @@ public class StageLauncherWindow : EditorWindow
 
         List<PromotionOption> options = game.GetPromotion(ambusher.Data).GetOptions();
         if (options.Count > 0)
-            game.ApplyPromotion(ambusher.Data, options[0], 1, 1);   //휘장 차감·승급 적용·저장을 한 번에 (직접 호출하면 저장이 빠져 이어하기 때 승급이 풀림)
+            game.ApplyPromotion(ambusher.Data, options[0], 1);   //휘장 차감·승급 적용·저장을 한 번에 (직접 호출하면 저장이 빠져 이어하기 때 승급이 풀림)
     }
 
     //플레이 중: StageSelectSystem.Update와 같은 호출 (구조물 진입 → 씬 이동). 해금 제약은 무시, 영웅 카드는 자동 선택

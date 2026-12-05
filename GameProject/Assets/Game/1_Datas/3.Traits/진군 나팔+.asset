@@ -16,27 +16,28 @@ MonoBehaviour:
   <OwnerType>k__BackingField: 0
   <Image>k__BackingField: {fileID: 21300000, guid: d0d1a44912156334c8ab5c968f7de60c, type: 3}
   <Description>k__BackingField: "\uCD94\uAC00 \uACF5\uACA9\uC744 \uD560 \uB54C\uB9C8\uB2E4
-    \uC8FC\uBCC0 8\uCE78\uC758 \uC544\uAD70 \uBB34\uC791\uC704 2\uBA85\uC5D0\uAC8C
-    \uD798 1\uC744 \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+    \uC8FC\uBCC0 8\uCE78\uC758 \uC544\uAD70 \uC601\uC6C5 \uC804\uC6D0\uC774 \uB2E4\uC74C
+    \uB77C\uC6B4\uB4DC \uC790\uB3D9 \uC804\uD22C\uAC00 \uB05D\uB0A0 \uB54C\uAE4C\uC9C0
+    \uACF5\uACA9\uB825 +1\uC744 \uC5BB\uC2B5\uB2C8\uB2E4."
   <Condition>k__BackingField:
     rid: 8294627021859848271
   <Effect>k__BackingField:
-    rid: 8294627021859848272
+    rid: 7601434184187379807
   <Enhanced>k__BackingField: {fileID: 0}
   ConditionName: ExtraAttackCondition
   timing: 1
-  EffectName: AddStatusNearbyAlliesEffect
+  EffectName: TemporaryStatNearbyAlliesEffect
   references:
     version: 2
     RefIds:
+    - rid: 7601434184187379807
+      type: {class: TemporaryStatNearbyAlliesEffect, ns: , asm: Assembly-CSharp}
+      data:
+        statType: 1
+        amount: 1
+        turns: 2
+        range: 1
     - rid: 8294627021859848271
       type: {class: ExtraAttackCondition, ns: , asm: Assembly-CSharp}
       data:
         reactionTiming: 1
-    - rid: 8294627021859848272
-      type: {class: AddStatusNearbyAlliesEffect, ns: , asm: Assembly-CSharp}
-      data:
-        statusEffectType: 0
-        amount: 1
-        targetCount: 2
-        range: 1

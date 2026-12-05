@@ -64,6 +64,7 @@ public class CombatantView : Token, IDamageable
     }
     public IReadOnlyList<Trait> Traits => traits;
     public bool HoldsCritical { get; set; }   //true면 치명타가 턴이 지나도 남음 (기습+), 치명타가 사라지면 해제
+    public bool IsEnraged { get; set; }       //분노 특성이 발동했는지 (전투 끝까지 유지)
 
     private int maxHealth;
     private int currentHealth;

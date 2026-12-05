@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 026f0ece6f5db9848894c30ac030961a, type: 3}
+  m_Name: "\uBCF4\uBCF5+"
+  m_EditorClassIdentifier: Assembly-CSharp::TraitData
+  <Id>k__BackingField: 3049
+  <OwnerType>k__BackingField: 0
+  <Image>k__BackingField: {fileID: 21300000, guid: 873bdafe651e2e14d9112b11f0b2a99e, type: 3}
+  <Description>k__BackingField: "\uC801 \uC6A9\uBCD1\uC5D0\uAC8C \uD53C\uACA9\uB41C
+    \uB4A4 \uC0B4\uC544\uB0A8\uC73C\uBA74 \uB54C\uB9B0 \uC801\uC5D0\uAC8C \uC989\uC2DC
+    \uACF5\uACA9\uB825\uB9CC\uD07C \uBC18\uACA9\uD569\uB2C8\uB2E4. \uD69F\uC218 \uC81C\uD55C\uC774
+    \uC5C6\uC2B5\uB2C8\uB2E4."
+  <Condition>k__BackingField:
+    rid: 7601434184187379822
+  <Effect>k__BackingField:
+    rid: 7601434184187379823
+  <Enhanced>k__BackingField: {fileID: 0}
+  ConditionName: SelfSurvivedDamageCondition
+  timing: 1
+  EffectName: CounterAttackEffect
+  references:
+    version: 2
+    RefIds:
+    - rid: 7601434184187379822
+      type: {class: SelfSurvivedDamageCondition, ns: , asm: Assembly-CSharp}
+      data:
+        reactionTiming: 1
+    - rid: 7601434184187379823
+      type: {class: CounterAttackEffect, ns: , asm: Assembly-CSharp}
+      data:
+        oncePerRound: 0

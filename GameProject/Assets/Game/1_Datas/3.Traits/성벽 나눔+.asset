@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 026f0ece6f5db9848894c30ac030961a, type: 3}
+  m_Name: "\uC131\uBCBD \uB098\uB214+"
+  m_EditorClassIdentifier: Assembly-CSharp::TraitData
+  <Id>k__BackingField: 3038
+  <OwnerType>k__BackingField: 0
+  <Image>k__BackingField: {fileID: 0}
+  <Description>k__BackingField: "\uC8FC\uBCC0 8\uCE78\uC5D0 \uC544\uAD70\uC774 \uCE74\uB4DC\uB85C
+    \uBC30\uCE58\uB418\uC5B4 \uC694\uC0C8\uD654\uAC00 \uBC1C\uB3D9\uD560 \uB54C,
+    \uADF8 \uC544\uAD70\uB3C4 \uCCB4\uB825 +2\uB97C \uC5BB\uC2B5\uB2C8\uB2E4."
+  <Condition>k__BackingField:
+    rid: 7601434184187379798
+  <Effect>k__BackingField:
+    rid: 7601434184187379799
+  <Enhanced>k__BackingField: {fileID: 0}
+  ConditionName: AllyPlacedNearbyCondition
+  timing: 1
+  EffectName: ModifyStatPlacedAllyEffect
+  references:
+    version: 2
+    RefIds:
+    - rid: 7601434184187379798
+      type: {class: AllyPlacedNearbyCondition, ns: , asm: Assembly-CSharp}
+      data:
+        reactionTiming: 1
+        range: 1
+    - rid: 7601434184187379799
+      type: {class: ModifyStatPlacedAllyEffect, ns: , asm: Assembly-CSharp}
+      data:
+        statType: 0
+        amount: 2

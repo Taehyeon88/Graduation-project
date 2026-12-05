@@ -17,10 +17,12 @@ MonoBehaviour:
   <Damage>k__BackingField: 2
   <Health>k__BackingField: 3
   <Speed>k__BackingField: 1
-  <Traits>k__BackingField: []
+  <Traits>k__BackingField:
+  - {fileID: 11400000, guid: 99d77410668d0ae4aa0a3ee75b54ea30, type: 2}
   <Role>k__BackingField: 1
   <APCost>k__BackingField: 2
   <Critical>k__BackingField: 20
   <PromotionTraits>k__BackingField:
-  - {fileID: 11400000, guid: 3d58da386904ed94d9021770ff58fc7b, type: 2}
-  - {fileID: 11400000, guid: 161b6f35559fbf149aa5e48355ab753d, type: 2}
+  - {fileID: 11400000, guid: 5b66ca72fe1be834ca4c8adab5e47421, type: 2}
+  <CompletionBonusStat>k__BackingField: 1
+  <CompletionBonusAmount>k__BackingField: 1

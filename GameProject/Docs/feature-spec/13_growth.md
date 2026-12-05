@@ -91,7 +91,7 @@
 - 특성 칸 **2개 고정**(전투 규칙 "유닛당 최대 2개" 유지). 처음 칸 = 영웅의 고유 특성(`HeroData.Traits`).
 - 최대 **2단계**, 비용 승급 1 = 휘장 1, 승급 2 = 휘장 2 (순서대로만).
 - 승급마다 둘 중 하나: **새 특성**(빈 칸이 있을 때, `HeroData.PromotionTraits` 중 아직 없는 것) / **특성 강화**(강화 안 한 칸을 `TraitData.Enhanced`로 교체, 특성마다 1회). 조건을 만족하는 선택지만 보여 준다(1개면 1개).
-- 승급마다 **체력 +1**(기획서 제안값). AP 비용 불변. **되돌릴 수 없음**.
+- 승급 1은 능력치 보너스 없음. 최대 승급(2)에만 영웅별 **완성 보너스** 능력치 1점(`HeroData.CompletionBonusStat`/`Amount`, 「영웅·승급 콘텐츠 기획서」 4-3). 저장하지 않고 승급 단계에서 계산. AP 비용 불변. **되돌릴 수 없음**.
 - **영웅 종류 단위** — 같은 영웅 카드 여러 장은 같은 승급 상태를 공유. **보유 영웅만** 적용(스테이지 기본 제공 카드·디버그 손패 카드는 데이터 그대로).
 - 전투에 들어갈 때 카드로 만든 영웅에 반영되고 전투 중에는 바뀌지 않는다.
 - 두 특성이 같은 시점에 발동하면 칸 1 → 칸 2 순서 — `CombatantView.SetUpTraits`가 칸 순서로 구독하고 `ActionSystem`이 구독 순서로 호출해 코드 변경 없이 충족.
@@ -102,10 +102,10 @@
 |---|---|
 | `5.Data/TraitData.cs` | `Enhanced` — 강화형 "특성+" 에셋 (비면 강화 불가) |
 | `5.Data/HeroData.cs` | `PromotionTraits` — 승급으로 얻을 수 있는 특성 (고유 있음 1개 / 없음 2개) |
-| `Models/HeroPromotion.cs` | 영웅 종류 1개의 승급 상태: `Level`, 칸별 원래 특성·강화 여부, `HealthBonus`, `GetOptions()`, `Apply(option, healthGain)`. 비용·단계 상한은 검사하지 않음 |
+| `Models/HeroPromotion.cs` | 영웅 종류 1개의 승급 상태: `Level`, 칸별 원래 특성·강화 여부, `GetCompletionBonus(type)`, `GetOptions()`, `Apply(option)`. 비용·단계 상한은 검사하지 않음 |
 | `Models/PromotionOption.cs` | 선택지 1개: `IsEnhance`, `SlotIndex`, `Before`, `After` |
 | `GameSystem.cs` | **저장**: `Dictionary<HeroData, HeroPromotion>`, `GetPromotion(HeroData)`(없으면 생성), `TrySpendInsignias(int)`. `InitializeGameData`에서 초기화. 보유 영웅 생성(`InitializeGameData`·`AddHeroToDeck`) 때 승급 상태 연결 |
-| `1.Systems/PromotionSystem.cs` | **규칙 판단·실행** (`Singleton`, StageScene `--- SYSTEMS ---`): `GetOwnedHeroes`, `GetLevel`, `IsMaxLevel`, `GetCost`, `GetOptions`, `CanPromote`(보유 + 단계 남음 + 휘장 충분 + 선택지 ≥1), `Promote`(지금 고를 수 있는 선택지인지 확인 → 휘장 차감 → 적용 → `Promoted` 이벤트). `levelCosts`[1,2]·`healthPerLevel`(1)은 `[SerializeField]`, `MaxLevel = 2`는 `const`. 전투 밖 메타 로직이라 GameAction은 쓰지 않음 |
+| `1.Systems/PromotionSystem.cs` | **규칙 판단·실행** (`Singleton`, StageScene `--- SYSTEMS ---`): `GetOwnedHeroes`, `GetLevel`, `IsMaxLevel`, `GetCost`, `GetOptions`, `CanPromote`(보유 + 단계 남음 + 휘장 충분 + 선택지 ≥1), `Promote`(지금 고를 수 있는 선택지인지 확인 → 휘장 차감 → 적용 → `Promoted` 이벤트). `levelCosts`[1,2]는 `[SerializeField]`, `MaxLevel = 2`는 `const`. 전투 밖 메타 로직이라 GameAction은 쓰지 않음 |
 | `UI/PromotionUI.cs` | **화면** (StageScene `--- UI ---/Promotion Canvas`): 좌하단 "영웅 관리" 버튼 → 보유 영웅 목록(승급 n/2) → 영웅 상세(체력·공격력·속도·AP, 특성 칸 2개) → 승급 버튼(비용 표시, 불가 이유 표시) → 2택1 팝업 → "되돌릴 수 없습니다" 확인 → `Promote`. 보유 휘장 표시 |
 | `1.Systems/StageSelectSystem.cs` | `promotionUI.IsOpen`이면 월드 입력(구조물 클릭·카메라 드래그) 잠금 |
 
@@ -113,18 +113,18 @@
 
 | 영웅 | 고유 → 강화형 | 승급 특성 → 강화형 |
 |---|---|---|
-| 견습기사 | 없음 | 투지(기존 3010) → 투지+ 3020 (공+1·체+1) / 방어 태세 3016 (배치 시 회피 1) → 방어 태세+ 3021 (회피 2) |
+| 견습기사 | 분노 3032 → 분노+ 3033 | 흡혈 3034 → 흡혈+ 3035 |
 | 매복자 | 빠른 발 → 빠른 발+ 3022 (공+2·속+2) | 기습 3017 (빠른 발 발동 시 치명타 1) → 기습+ 3023 (치명타 1, 적 용병·적 깃발을 공격할 때까지 유지) |
-| 나팔수 | 공격 신호 → 공격 신호+ 3024 (속도 소모 1) | 진군 나팔 3018 (추가 공격마다 주변 8칸 아군 무작위 1명 힘 1) → 진군 나팔+ 3025 (2명) |
+| 나팔수 | 공격 신호 → 공격 신호+ 3024 (속도 소모 1) | 진군 나팔 3018 (추가 공격마다 주변 8칸 아군 전원 이번 라운드 공격력 +1) → 진군 나팔+ 3025 (다음 라운드 자동 전투 끝까지) |
 | 기병 | 맹공 → 맹공+ 3026 (전투당 6회) | 기세 3019 (적 용병 처치 시 체력 +1) → 기세+ 3027 (체력 +2) |
 
 - **기습**은 새 조건 없이 빠른 발과 같은 조건(`SelfPlacedCondition`, `requireNoOpponentInFront`)을 써서 같은 순간에 발동한다 — 빠른 발 조건을 바꾸면 기습·기습+도 함께 바꿔야 한다.
-- 새 부품: `ExtraAttackCondition`, `KilledOpponentCondition`, `AddStatusNearbyAlliesEffect` — [Trait/trait.md](Trait/trait.md) 표에 등록.
-- 그림은 임시(비슷한 특성 에셋을 복사) — 방어 태세 계열(요새화 복사)·진군 나팔/공격 신호+ 계열은 원본에 그림이 없어 비어 있음.
+- 새 부품: `ExtraAttackCondition`, `KilledOpponentCondition`, `TemporaryStatNearbyAlliesEffect` — [Trait/trait.md](Trait/trait.md) 표에 등록.
+- 그림은 임시(비슷한 특성 에셋을 복사) — 진군 나팔/공격 신호+ 계열은 원본에 그림이 없어 비어 있음.
 
 ### 5-4. 검증 (Play)
 - 승급 경로·비용: 휘장 10개로 5회 승급(1+1+1+1+2) → 4개 남음. 휘장 부족·이미 쓴 선택지 재사용은 거부.
-- 전투 발동: 방어 태세(배치 시 회피 1, 체력 3+2), 기습(빠른 발과 함께 치명타 1), 진군 나팔(추가 공격 → 옆 칸 아군 힘 1), 기세(적 처치 → 체력 +1, 장애물·용병대장 처치에는 미발동) 확인.
+- 전투 발동: 기습(빠른 발과 함께 치명타 1), 기세(적 처치 → 체력 +1, 장애물·용병대장 처치에는 미발동) 확인.
 - 강화형 8개는 데이터·선택지만 확인, 전투 발동은 미확인.
 - 화면: 목록·상세·2택1·확인 팝업 표시 확인. 확인 버튼으로 실제 승급까지 가는 흐름은 Play 확인 중 테스트 스크립트 문제로 에디터가 멈춰 미확인.
 

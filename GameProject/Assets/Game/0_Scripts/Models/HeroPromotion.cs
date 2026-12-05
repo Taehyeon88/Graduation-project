@@ -3,7 +3,6 @@ using System.Collections.Generic;
 public class HeroPromotion   // 영웅 종류 1개의 승급 상태 (GameSystem이 HeroData별로 보관, 같은 종류의 Hero들이 함께 참조)
 {
     public int Level { get; private set; }         //승급 단계 (0부터)
-    public int HealthBonus { get; private set; }   //승급으로 얻은 체력 합계
 
     public IReadOnlyList<TraitData> Traits   //현재 특성 칸 (빈 칸 제외, 칸 순서 유지)
     {
@@ -54,11 +53,14 @@ public class HeroPromotion   // 영웅 종류 1개의 승급 상태 (GameSystem�
 
     public TraitData GetBaseTrait(int index) => baseTraits[index];   //칸별 원래 특성 (저장용, 강화 전 값)
 
+    //완성 보너스: 최대 승급일 때만, 영웅 데이터에 지정한 능력치에 (저장하지 않고 단계에서 계산)
+    public int GetCompletionBonus(StatType type)
+        => Level >= PromotionSystem.MaxLevel && data.CompletionBonusStat == type ? data.CompletionBonusAmount : 0;
+
     //저장된 상태로 되돌림 (불러오기 전용, 칸 수가 다르면 겹치는 칸만)
-    public void Restore(int level, int healthBonus, TraitData[] traits, bool[] enhancedFlags)
+    public void Restore(int level, TraitData[] traits, bool[] enhancedFlags)
     {
         Level = level;
-        HealthBonus = healthBonus;
         for (int i = 0; i < slotCount; i++)
         {
             baseTraits[i] = i < traits.Length ? traits[i] : null;
@@ -91,7 +93,7 @@ public class HeroPromotion   // 영웅 종류 1개의 승급 상태 (GameSystem�
     }
 
     //선택지 적용 후 단계 +1 (비용·단계 상한 검사는 PromotionSystem)
-    public void Apply(PromotionOption option, int healthGain)
+    public void Apply(PromotionOption option)
     {
         if (option.IsEnhance)
             enhanced[option.SlotIndex] = true;
@@ -99,6 +101,5 @@ public class HeroPromotion   // 영웅 종류 1개의 승급 상태 (GameSystem�
             baseTraits[option.SlotIndex] = option.After;
 
         Level++;
-        HealthBonus += healthGain;
     }
 }

@@ -12,9 +12,9 @@ public class Hero   // 덱에 든 영웅 한 장의 런타임 상태 (HeroData =
 
     public RumorData Rumor { get; private set; }   //스테이지 중 획득한 소문 (영웅당 1개, 시작 소문 없음)
 
-    public int MaxHealth => Data.Health + HealthBonus + (promotion?.HealthBonus ?? 0);
-    public int Damage => Data.Damage + DamageBonus;
-    public int Speed => Data.Speed + SpeedBonus;
+    public int MaxHealth => Data.Health + HealthBonus + GetCompletionBonus(StatType.HEALTH);
+    public int Damage => Data.Damage + DamageBonus + GetCompletionBonus(StatType.DAMAGE);
+    public int Speed => Data.Speed + SpeedBonus + GetCompletionBonus(StatType.SPEED);
     public int Critical => Data.Critical + CriticalBonus;
     public IReadOnlyList<TraitData> Traits   //승급 상태가 있으면 그 특성 칸, 없으면(기본 제공 카드 등) 데이터의 특성
         => promotion != null ? promotion.Traits : (Data.Traits ?? Enumerable.Empty<TraitData>()).ToList();
@@ -35,4 +35,6 @@ public class Hero   // 덱에 든 영웅 한 장의 런타임 상태 (HeroData =
     {
         if (rumor != null) Rumor = rumor;
     }
+
+    private int GetCompletionBonus(StatType type) => promotion?.GetCompletionBonus(type) ?? 0;
 }

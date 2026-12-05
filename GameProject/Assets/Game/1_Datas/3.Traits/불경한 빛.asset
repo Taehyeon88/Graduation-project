@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: "\uBD88\uACBD\uD55C \uBE5B"
   m_EditorClassIdentifier: Assembly-CSharp::TraitData
   <Id>k__BackingField: 3001
+  <OwnerType>k__BackingField: 0
   <Image>k__BackingField: {fileID: 21300000, guid: 7dcb96e96c14a454fa3879fb41ba57a7, type: 3}
-  <Description>k__BackingField: "\uC0AC\uB9DD \uC2DC \uC790\uC2E0\uC758 \uC18D\uB3C4\uB9CC\uD07C \uBAA8\uB4E0 \uC801 \uC6A9\uBCD1 \uBC0F \uC801 \uAE43\uBC1C\uC5D0\uAC8C \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
+  <Description>k__BackingField: "\uC0AC\uB9DD \uC2DC \uC790\uC2E0\uC758 \uC18D\uB3C4\uB9CC\uD07C
+    \uBAA8\uB4E0 \uC801 \uC6A9\uBCD1 \uBC0F \uC801 \uAE43\uBC1C\uC5D0\uAC8C \uD53C\uD574\uB97C
+    \uC90D\uB2C8\uB2E4."
   <Condition>k__BackingField:
     rid: 7851380889414795333
   <Effect>k__BackingField:
     rid: 7851380973974323267
+  <Enhanced>k__BackingField: {fileID: 11400000, guid: 7275de9e4721d9a4f92a76d6216c5f8d, type: 2}
   ConditionName: SelfDeathCondition
   timing: 0
   EffectName: DamageAllOpponentsBySpeedEffect
@@ -31,4 +35,6 @@ MonoBehaviour:
         reactionTiming: 0
     - rid: 7851380973974323267
       type: {class: DamageAllOpponentsBySpeedEffect, ns: , asm: Assembly-CSharp}
-      data: 
+      data:
+        divisor: 1
+        bonusDamage: 0

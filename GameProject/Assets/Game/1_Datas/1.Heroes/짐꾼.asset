@@ -14,10 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeroData
   <Id>k__BackingField: 1009
   <Sprite>k__BackingField: {fileID: 21300000, guid: 3a7ab569ee3a58548adfe14b808d7b28, type: 3}
-  <Health>k__BackingField: 1
   <Damage>k__BackingField: 1
-  <Speed>k__BackingField: 3
-  <Traits>k__BackingField: []
+  <Health>k__BackingField: 2
+  <Speed>k__BackingField: 2
+  <Traits>k__BackingField:
+  - {fileID: 11400000, guid: 1283a1af6867e1e40bff8d9ee5febf88, type: 2}
   <Role>k__BackingField: 1
   <APCost>k__BackingField: 2
   <Critical>k__BackingField: 20
+  <PromotionTraits>k__BackingField:
+  - {fileID: 11400000, guid: a550b52cd9954684f8397ce4c5ed2e70, type: 2}
+  <CompletionBonusStat>k__BackingField: 0
+  <CompletionBonusAmount>k__BackingField: 1

@@ -29,7 +29,6 @@ public class SavedPromotion
 {
     public int heroId;
     public int level;
-    public int healthBonus;
     public int[] baseTraitIds;   //칸별 원래 특성 Id (빈 칸 -1)
     public bool[] enhanced;
 }

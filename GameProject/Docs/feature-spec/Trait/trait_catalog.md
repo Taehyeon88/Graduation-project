@@ -210,10 +210,10 @@ KillGA(owner) PRE
 | 설명 (`Description`) | 전장에 있는 동안 자신의 속도만큼 다른 모든 아군 용병의 속도를 증가시킵니다. 같은 특성을 가진 용병에게는 적용되지 않습니다. |
 | 조건 | `AuraTriggerCondition` — 구독 `PlayCardGA` + `KillGA`, 판정: 배치된 토큰이 owner와 같은 진영(자신 포함) / `KillGA.Token == owner` |
 | 타이밍 | `PlayCardGA`는 POST (`reactionTiming: 1`, `AddToken` 이후라 위치 조회 가능), `KillGA`는 조건 클래스에서 PRE 고정 (POST는 `OnDisable` 구독 해제로 놓칠 수 있음) |
-| 효과 | `AllySpeedAuraEffect` — 노출 수치 없음 |
-| 효과 동작 | 배치: owner 배치 시 나머지 아군 전원, 다른 아군 배치 시 그 유닛에게 `owner.Speed`만큼 `ModifyStatGA(SPEED)` 예약, 부여량을 효과 사본의 `speedGrants`(Trait별 사본이라 유닛별 장부)에 기록. 사망: 기록된 부여분을 살아 있는 대상마다 `ModifyStatGA(SPEED, -기록량)`로 회수. owner의 특성 중 같은 효과 클래스를 쓰는 특성(= 3002)의 Id를 `CombatantView.TryGetTraitIdByEffect`로 첫 부여 때 조회해 캐시하고, 그 특성을 가진 유닛(`CombatantView.HasTrait`)과 `owner.Speed <= 0`은 제외 |
+| 효과 | `AllySpeedAuraEffect` — `bonusAmount` 0 |
+| 효과 동작 | 배치: owner 배치 시 나머지 아군 전원, 다른 아군 배치 시 그 유닛에게 `owner.Speed`만큼 `ModifyStatGA(SPEED)` 예약, 부여량을 효과 사본의 `speedGrants`(Trait별 사본이라 유닛별 장부)에 기록. 사망: 기록된 부여분을 살아 있는 대상마다 `ModifyStatGA(SPEED, -기록량)`로 회수. 같은 효과 클래스를 쓰는 특성을 가진 유닛(`CombatantView.TryGetTraitIdByEffect`)과 `owner.Speed <= 0`은 제외 |
 | 파생 GA | `ModifyStatGA` ([action_command.md](../action/action_command.md)) |
-| 코드 | `Traits/Conditions/AuraTriggerCondition.cs`, `Traits/AllySpeedAuraEffect.cs`, `3.Views/CombatantView.cs`(`HasTrait`), `Models/Trait.cs`(조건·효과 사본), `1.Systems/StatSystem.cs` |
+| 코드 | `Traits/Conditions/AuraTriggerCondition.cs`, `Traits/AllySpeedAuraEffect.cs`, `3.Views/CombatantView.cs`(`TryGetTraitIdByEffect`), `Models/Trait.cs`(조건·효과 사본), `1.Systems/StatSystem.cs` |
 
 **연결 흐름**
 
@@ -222,7 +222,7 @@ PlayCardGA POST / KillGA PRE  (둘 다 IHaveCaster 아님 → 소유자 필터 �
  └ Trait.Reaction
     └ AuraTriggerCondition.SubConditionIsMat  (owner==null이면 false / 같은 진영 배치 / Token==owner)
        └ AllySpeedAuraEffect.PerformReaction
-          ├ PlayCardGA: 대상 선정(HasTrait 제외) → 효과 사본의 speedGrants에 기록 → AddReaction(ModifyStatGA SPEED +Speed)
+          ├ PlayCardGA: 대상 선정(같은 효과 보유자 제외) → 효과 사본의 speedGrants에 기록 → AddReaction(ModifyStatGA SPEED +Speed)
           └ KillGA:     speedGrants 순회 → AddReaction(ModifyStatGA SPEED -기록량) 후 비움
 ```
 
@@ -230,8 +230,7 @@ PlayCardGA POST / KillGA PRE  (둘 다 IHaveCaster 아님 → 소유자 필터 �
 - 손패 카드 배치(`PlayCardGA`)만 감지한다. 전투 전 초기 배치(`TokenSetup`)·웨이브 생성은 발동하지 않아, 초기 배치 영웅이 이 특성을 가져도 오라가 없다.
 - 부여량은 **배치 시점 `owner.Speed` 스냅샷**이다. 이후 owner 속도 변화는 반영되지 않는다 (원작 확인 필요).
 - 회수 시 기록량을 그대로 빼므로, 그 사이 대상 속도가 줄었으면(예: 공격 신호) 0 미만이 될 수 있다 (`ModifyStat` 자체엔 하한이 없지만 `CombatantView.Speed` setter가 0으로 보정한다). 이 경우 회수량이 부여량보다 커져 속도가 원래보다 낮아질 수 있다.
-- "같은 특성" 판정 단위는 **효과 클래스**다. 서로 다른 두 특성이 `AllySpeedAuraEffect`를 쓰면 같은 특성으로 취급한다(현재는 3002 하나뿐).
-- `HasTrait`는 `CombatantData.Traits` 기준이라 `MaxTraitCount` 초과로 잘린 특성도 보유로 본다.
+- "같은 특성" 판정 단위는 **효과 클래스**다. 서로 다른 두 특성이 `AllySpeedAuraEffect`를 쓰면 같은 특성으로 취급한다(3002, 3045).
 - 두 GA를 구독하는 조건은 `ActionSystem.wrapperMap`이 델리게이트 키를 덮어써 해제 시 구독이 목록에 남을 수 있다 (`AttackedOpponentCondition`도 동일). 인프라라 고치지 않고 조건에서 `owner == null`로 무시한다.
 - `StatSystem`이 씬에 있어야 동작한다. Play 테스트는 아직 하지 않았다.
 
@@ -541,3 +540,118 @@ TurnGA(Enemy) POST  (라운드 종료)
 | OwnerType | Enemy |
 
 **주의·한계**: 북이 살아 있는 동안만 발동. 이후 등장하는 광신도는 기본 속도로 시작. 광신도 속도가 오를수록 3030 피해도 커진다 (의도된 시너지).
+
+## 3032·3033 · 분노 / 분노+ (견습기사 고유)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfHealthHalvedCondition` / POST |
+| 효과 | `EnrageEffect` — `modifiers` [DAMAGE +2] (분노+ [DAMAGE +3]), `maxTriggers` 1 |
+
+**주의·한계**: 절반은 `현재 × 2 <= 최대` (최대 3이면 체력 1부터). 한 번 켜지면 회복해도 유지된다. 아이콘은 임시(투지). Play 테스트는 하지 않았다.
+
+## 3034·3035 · 흡혈 / 흡혈+ (견습기사 승급)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `DealDamageCondition` / POST |
+| 효과 | `LifeStealEffect` — `healAmount` 1 (흡혈+ 2) → `HealGA` |
+
+**주의·한계**: 적 깃발·장애물 공격에는 회복하지 않는다. 아이콘은 임시(투지). Play 테스트는 하지 않았다.
+
+## 3036 · 요새화+ (수문장 고유 강화)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfOrAllyPlacedNearbyCondition` / POST |
+| 효과 | `FortifyEffect` — `healthPerAlly` 2, `range` 1 |
+
+**주의·한계**: 아이콘은 요새화 것을 사용. Play 테스트는 하지 않았다.
+
+## 3037·3038 · 성벽 나눔 / 성벽 나눔+ (수문장 승급)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `AllyPlacedNearbyCondition` (`range` 1) / POST |
+| 효과 | `ModifyStatPlacedAllyEffect` — HEALTH +1 (+는 +2) |
+
+**주의·한계**: 요새화와 같은 조건으로 같은 순간에 발동한다. 요새화+의 "자신 배치" 발동에는 반응하지 않는다(방금 배치된 아군이 없음). 아이콘은 임시. Play 테스트는 하지 않았다.
+
+## 3039 · 축복+ (축복자 고유 강화)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfDeathCondition` / PRE |
+| 효과 | `ShareDamageWithAlliesEffect` — `divisor` 2, `affectsLaterPlaced` true |
+
+사망 때 확정한 `Blessing`(증가량·가로줄·집중 보정)을 `LingeringBlessing`(전투 씬 `TokenSystem` 오브젝트에 런타임 부착)이 보관하고, `PlayCardGA` POST마다 배치된 영웅에게 같은 값을 준다. 축복자가 여럿 죽으면 누적된다. 3009 축복도 같은 코드를 쓴다 (`affectsLaterPlaced` false).
+
+## 3040·3041 · 집중 축복 / 집중 축복+ (축복자 승급)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfDeathCondition` / PRE (효과는 비어 있음) |
+| 효과 | `FocusBlessingEffect` — 배수 2 (+는 `grantsSameLineHealth` true) |
+
+**주의·한계**: "같은 라인" = 축복자가 죽은 가로줄. 축복+로 나중에 배치되는 아군도 그 줄이면 2배(결정 사항). 체력도 같은 양(2배 값)만큼 오른다. 아이콘은 축복 것. Play 테스트는 하지 않았다.
+
+## 3018·3025 · 진군 나팔 / 진군 나팔+ (나팔수 승급)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `ExtraAttackCondition` / POST |
+| 효과 | `TemporaryStatNearbyAlliesEffect` — DAMAGE +1, `range` 1, `turns` 1 (+는 2) |
+
+받은 아군에게 `TemporaryStatBuff`가 붙고, `AutoBattleTurnGA` POST가 `turns`번 지나면 `ModifyStat`으로 바로 되돌린다. 추가 공격마다 따로 쌓인다.
+
+**주의·한계**: 기간제 증가분은 UI에 별도 표시가 없다(공격력 숫자만 바뀜). 버프 중인 공격력은 축복 절반 계산 등에도 그대로 반영된다. Play 테스트는 하지 않았다.
+
+## 3042 · 불경한 빛+ (사제 고유 강화)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfDeathCondition` / PRE |
+| 효과 | `DamageAllOpponentsBySpeedEffect` — `divisor` 1, `bonusDamage` 1 |
+
+## 3043·3044 · 순교 서약 / 순교 서약+ (사제 승급)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfPlacedCondition` / POST |
+| 효과 | `MartyrOathEffect` — `bonusDamage` 2, `rounds` 1 (+는 2) |
+
+불경한 빛이 `IDeathDamageBonus`를 조회해 같은 `DealDamageGA`·`AttackCoreGA`에 더한다. 라운드는 `TurnSystem.CurrentTurn_Number` 기준.
+
+**주의·한계**: 카드로 배치되지 않은 유닛(초기 배치 등)에는 적용되지 않는다. 불경한 빛이 없으면 아무 효과도 없다. 아이콘은 불경한 빛 것. Play 테스트는 하지 않았다.
+
+## 3045 · 신속의 기도+ (전도 고유 강화)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `AuraTriggerCondition` / POST |
+| 효과 | `AllySpeedAuraEffect` — `bonusAmount` 1 |
+
+## 3046·3047 · 고양 / 고양+ (전도 승급)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `AutoBattleTurnCondition` / POST |
+| 효과 | `ExaltationEffect` — SPEED +1, `roundInterval` 2 (+는 1) |
+
+오른 속도는 `ISpeedAura.Spread`로 현재 아군에게도 +1 되고 장부에 기록되어 전도 사망 시 함께 회수된다. 이후 배치되는 아군은 배치 시점의 전도 속도를 받는다.
+
+**주의·한계**: 배치한 라운드의 자동 전투가 끝나면 1라운드로 센다. 고양 이외의 이유로 바뀐 전도 속도는 이미 부여한 아군에게 반영되지 않는다. 아이콘은 신속의 기도 것. Play 테스트는 하지 않았다.
+
+## 3048·3049 · 보복 / 보복+ (방패병 승급)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfSurvivedDamageCondition` / POST |
+| 효과 | `CounterAttackEffect` — `oncePerRound` true (+는 false) |
+| 파생 GA | `CounterAttackGA` → `DealDamageGA`(기본 공격, 2칸 이상이면 화살) |
+
+투지(칸 1)의 공격력 증가가 먼저 처리된 뒤 `CounterAttackGA`가 공격력을 읽는다. 라운드는 `TurnSystem.CurrentTurn_Number` 기준.
+
+**주의·한계**: 회피로 막은 공격, 장애물·깃발·사망하는 피격에는 반격하지 않는다. 기절 중에도 반격한다 (기획서에 언급 없음). 상대에게도 보복+를 주면 반격이 서로 이어질 수 있다. 아이콘은 투지 것. Play 테스트는 하지 않았다.
+
+## 3050·3051 · 합류 / 합류+ (짐꾼 고유)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfPlacedCondition` / POST |
+| 효과 | `JoinForcesEffect` — `maxGain` 3 (+는 5) |
+
+## 3052·3053 · 보급 / 보급+ (짐꾼 승급)
+| 항목 | 값 |
+|---|---|
+| 조건 / 타이밍 | `SelfPlacedCondition` / POST |
+| 효과 | `SupplyEffect` — `requiredGain` 2, `apAmount` 1, `drawAmount` 0 (+는 1) |
+
+**주의·한계**: AP는 최대치를 넘지 않고, 뽑을 더미가 비어 있으면 드로우하지 않는다. 아이콘은 투지 임시. Play 테스트는 하지 않았다.

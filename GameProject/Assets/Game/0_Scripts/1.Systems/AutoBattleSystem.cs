@@ -15,12 +15,14 @@ public class AutoBattleSystem : Singleton<AutoBattleSystem>
     {
         ActionSystem.AttachPerformer<AutoBattleGA>(AutoBattleGAPerformer);
         ActionSystem.AttachPerformer<ExtraAttackGA>(ExtraAttackGAPerformer);
+        ActionSystem.AttachPerformer<CounterAttackGA>(CounterAttackGAPerformer);
     }
 
     private void OnDisable()
     {
         ActionSystem.DetachPerformer<AutoBattleGA>();
         ActionSystem.DetachPerformer<ExtraAttackGA>();
+        ActionSystem.DetachPerformer<CounterAttackGA>();
     }
 
     public IReadOnlyList<CombatantView> BattleQueue => battleQueue;   //아직 행동하지 않은 유닛 (행동 순서, 튜토리얼 행동 순서 띠 표시용)
@@ -85,6 +87,20 @@ public class AutoBattleSystem : Singleton<AutoBattleSystem>
         if (caster.CheckStatusEffectExist(StatusEffectType.STUN)) yield break;   //기절 : 추가 공격도 불가
 
         caster.ReserveAttack(TokenSystem.Instance.API.GetTokenPosition(caster));
+    }
+
+    //피격 반격 (둘 중 하나가 제거됐으면 취소, 떨어져 있으면 화살)
+    private IEnumerator CounterAttackGAPerformer(CounterAttackGA counterAttackGA)
+    {
+        CombatantView caster = counterAttackGA.Caster;
+        CombatantView target = counterAttackGA.Target;
+        TokenServiceAPI api = TokenSystem.Instance.API;
+        if (caster == null || target == null || !api.IsTokenExist(caster) || !api.IsTokenExist(target)) yield break;
+        if (GameSystem.Instance.IsGameClear || GameSystem.Instance.IsGameOver) yield break;
+
+        Vector2Int delta = api.GetTokenPosition(target) - api.GetTokenPosition(caster);
+        bool isRanged = Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y)) > 1;
+        ActionSystem.Instance.AddReaction(new DealDamageGA(caster.BaseDamage, target, caster, true, isRanged));
     }
 
     //같은 속도 그룹에 서로 다른 1~6 주사위 값을 배정 (6명을 넘으면 값이 겹치므로 무작위 순서만 정하고 연출하지 않음)

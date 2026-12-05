@@ -22,3 +22,7 @@ MonoBehaviour:
   <Role>k__BackingField: 3
   <APCost>k__BackingField: 2
   <Critical>k__BackingField: 20
+  <PromotionTraits>k__BackingField:
+  - {fileID: 11400000, guid: 1787ecbbb4f23a144baff63d2abafe13, type: 2}
+  <CompletionBonusStat>k__BackingField: 1
+  <CompletionBonusAmount>k__BackingField: 1

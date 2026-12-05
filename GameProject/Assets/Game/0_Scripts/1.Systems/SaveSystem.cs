@@ -130,7 +130,6 @@ public class SaveSystem : Singleton<SaveSystem>   //GAMEMASTER 하위에서 씬�
             {
                 heroId = pair.Key.Id,
                 level = promotion.Level,
-                healthBonus = promotion.HealthBonus,
                 baseTraitIds = new int[promotion.SlotCount],
                 enhanced = new bool[promotion.SlotCount],
             };
@@ -178,7 +177,7 @@ public class SaveSystem : Singleton<SaveSystem>   //GAMEMASTER 하위에서 씬�
             HeroData heroData = Require(catalog.FindHero(saved.heroId), "영웅", saved.heroId);
             TraitData[] traits = saved.baseTraitIds.Select(id => id < 0 ? null : Require(catalog.FindTrait(id), "특성", id)).ToArray();
             HeroPromotion promotion = new(heroData);
-            promotion.Restore(saved.level, saved.healthBonus, traits, saved.enhanced);
+            promotion.Restore(saved.level, traits, saved.enhanced);
             promotions[heroData] = promotion;
         }
 

@@ -148,7 +148,7 @@ public class PromotionUI : MonoBehaviour
         HeroPromotion promotion = Game.GetPromotion(selectedHero);
         heroNameText.SetText(selectedHero.Name);
         levelText.SetText($"승급 {promotion.Level} / {PromotionSystem.MaxLevel}");
-        statsText.SetText($"체력 {hero.MaxHealth} (승급 +{promotion.HealthBonus})   공격력 {hero.Damage}   속도 {hero.Speed}   AP {selectedHero.APCost}");
+        statsText.SetText($"체력 {hero.MaxHealth}   공격력 {hero.Damage}   속도 {hero.Speed}   AP {selectedHero.APCost}\n<size=80%>{DescribeCompletionBonus(selectedHero, promotion)}</size>");
 
         for (int i = 0; i < traitSlotTexts.Length; i++)
         {
@@ -217,6 +217,18 @@ public class PromotionUI : MonoBehaviour
     private void OnPromoted(HeroData heroData)
     {
         Refresh();
+    }
+
+    private static string DescribeCompletionBonus(HeroData heroData, HeroPromotion promotion)
+    {
+        string stat = heroData.CompletionBonusStat switch
+        {
+            StatType.HEALTH => "체력",
+            StatType.DAMAGE => "공격력",
+            _ => "속도",
+        };
+        string state = promotion.Level >= PromotionSystem.MaxLevel ? "적용 중" : $"승급 {PromotionSystem.MaxLevel}에서 적용";
+        return $"완성 보너스: {stat} +{heroData.CompletionBonusAmount} ({state})";
     }
 
     private static string GetOptionTitle(PromotionOption option)

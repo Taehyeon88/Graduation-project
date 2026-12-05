@@ -102,11 +102,11 @@ public class GameSystem : Singleton<GameSystem>
     }
 
     //승급 확정: 휘장 차감과 승급 적용을 한 번에 끝낸 뒤 저장 (중간 상태가 저장되면 휘장 유실, 저장이 빠지면 환급으로 승급 재선택이 가능해짐). 규칙 판단은 PromotionSystem
-    public bool ApplyPromotion(HeroData heroData, PromotionOption option, int cost, int healthGain)
+    public bool ApplyPromotion(HeroData heroData, PromotionOption option, int cost)
     {
         if (!TrySpendInsignias(cost)) return false;
 
-        GetPromotion(heroData).Apply(option, healthGain);
+        GetPromotion(heroData).Apply(option);
         ProgressChanged?.Invoke();
         return true;
     }

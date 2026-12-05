@@ -15,6 +15,7 @@
 | `AutoBattleTurnGA` | 턴/루프 | `TurnSystem` | 자동 전투 턴 — 팝업 → 큐 캐싱 → `AutoBattleGA` 시작, POST에서 `TurnGA(Enemy)` |
 | `AutoBattleGA` | 턴/루프 | `AutoBattleSystem` | 유닛 1명 행동 예약(`Battle()`) 후 다음 `AutoBattleGA`를 리액션으로 반복 |
 | [`ExtraAttackGA`](#extraattackga) | 턴/루프 | `AutoBattleSystem` | 이동 없이 현재 위치에서 정면 공격을 한 번 더 예약 — 특성 `ExtraAttackEffect`가 예약 |
+| [`CounterAttackGA`](#counterattackga) | 턴/루프 | `AutoBattleSystem` | 피격 반격 — 특성 `CounterAttackEffect`가 예약 |
 | [`TurnGA`](#turnga) | 턴/루프 | `TurnSystem` | 턴 전환의 축 — StartBattle → Player ↔ Enemy 순환 |
 | [`SpendAPGA`](#spendapga) | 자원 | `APSystem` | AP(행동력) 소모 |
 | [`RefillAPGA`](#refillapga) | 자원 | `APSystem` | AP 획득(`Amount`, 최대 AP 초과분 제외) — `TurnGA` PRE에서 예약 |
@@ -49,6 +50,10 @@
 - **리액션**: `AutoBattleTurnGA` PRE — `TurnSystem`(`currentTurn` 선반영), `HeroSystem.AutoBattleTurnPreReaction`(영웅 "내 턴 종료" SE 감소). POST — `TurnSystem`이 `TurnGA(Enemy)` 체이닝(단 `GameSystem.IsGameClear`이면 예약하지 않고 종료 — 승리 후 보상 선택 단계에서 턴 정지), `HeroSystem.AutoBattleTurnPostReaction`(영웅의 `STUN` 1 감소 후, 영웅마다 `HeroData.Critical`% 확률로 `AddStatusEffectGA(CRITICAL, 1)` 예약), `EnemySystem.AutoBattleTurnPostReaction`(몬스터의 `STUN` 1 감소)
 - **파생 액션**: `Battle()`이 판단은 모두 예약 시점에 끝내고 GA만 예약 — ① 이동 한계 전이고 정면이 비면 `MoveGA`(1칸, AP 소모 없음) ② 이동했다고 가정한 위치의 정면에 적이 있으면 `DealDamageGA(Amount, target, attacker, true)`(대상 확정), 이동 한계인데 정면이 비어 있으면 `AttackCoreGA`. 기본 공격 `DealDamageGA`는 `DamageSystem`이 기본 공격 모션 1(`Utility.GetBasicAttackTween`: 전진 → 타격 시점에 피해 → 복귀)을 재생. `AutoBattleSystem`은 `IsGameClear`/`IsGameOver`가 되면 큐를 비워 종료
 - **트리거 지점**: `TurnEndUI.TurnEnd`에서 `Perform(AutoBattleTurnGA)`
+
+#### `CounterAttackGA`
+- **파일**: `Assets/Game/0_Scripts/2.GameActions/CounterAttackGA.cs` (`IHaveCaster`) — `Caster`, `Target`
+- **Performer**: `AutoBattleSystem.CounterAttackGAPerformer` — 둘 중 하나가 없거나 승패가 정해졌으면 종료, 아니면 실행 시점의 `Caster.BaseDamage`로 `DealDamageGA`(기본 공격, 2칸 이상이면 원거리) 예약
 
 #### `ExtraAttackGA`
 - **파일**: `Assets/Game/0_Scripts/2.GameActions/ExtraAttackGA.cs` (`IHaveCaster` 명시적 구현)

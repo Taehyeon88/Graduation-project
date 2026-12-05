@@ -41,6 +41,8 @@ public class Trait
     {
         return effect is IBattleOverride overrider && overrider.TryBattle(owner);
     }
+    //다른 특성의 효과를 조회 (해당 형식이 아니면 null)
+    public T GetEffect<T>() where T : class => effect as T;
     public void Reaction(GameAction gameAction)
     {
         //소유자의 GA에만 반응 (Caster가 없는 GA는 모두 통과)
