@@ -13,11 +13,9 @@ MonoBehaviour:
   m_Name: SaveCatalog
   m_EditorClassIdentifier: Assembly-CSharp::SaveCatalog
   <Heroes>k__BackingField:
-  - {fileID: 11400000, guid: 1b290f1f392345345b33c6e582eab0da, type: 2}
   - {fileID: 11400000, guid: f44363c53c3c72744ab2b0e123b19f81, type: 2}
   - {fileID: 11400000, guid: 25e21709632fae3468acc2dac4f97b40, type: 2}
   - {fileID: 11400000, guid: c5a4c49842d5abe4d9866a65156d3da5, type: 2}
-  - {fileID: 11400000, guid: c0097ad377d776c44ae42b4f58dba69f, type: 2}
   - {fileID: 11400000, guid: fef437ba6a9e88849aeb323c20009fbb, type: 2}
   - {fileID: 11400000, guid: 476d8eaa629683844b8f74e8b70214cd, type: 2}
   - {fileID: 11400000, guid: fce4f04e05cd0284590887e3afc156be, type: 2}

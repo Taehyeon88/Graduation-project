@@ -24,8 +24,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f44363c53c3c72744ab2b0e123b19f81, type: 2}
   - {fileID: 11400000, guid: 25e21709632fae3468acc2dac4f97b40, type: 2}
   - {fileID: 11400000, guid: fef437ba6a9e88849aeb323c20009fbb, type: 2}
-  - {fileID: 11400000, guid: 5858be7c737f637468e5136ab9ac75c8, type: 2}
-  - {fileID: 11400000, guid: c0097ad377d776c44ae42b4f58dba69f, type: 2}
+  - {fileID: 11400000, guid: 78973bcd5d1cb604aa64e87e90ee0dd1, type: 2}
+  - {fileID: 11400000, guid: c13fc3b9cb636d748b57f80a56f05e52, type: 2}
   <InsigniaReward>k__BackingField: 1
   <TutorialBattle>k__BackingField: {fileID: 11400000, guid: ee6c8ea52968e4f44bced00cb3c34204, type: 2}
   <CaptainHealthStarThreshold>k__BackingField: 5
