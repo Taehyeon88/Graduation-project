@@ -53,13 +53,14 @@ public class GameSystem : Singleton<GameSystem>
         if (Instance != this) return;
 
         InitializeGameData();  //게임 데이터 초기화
+    }
 
+    private void OnEnable()
+    {
+        if (Instance != this) return;   //첫 인스턴스만 체인처리
 
-        //첫 인스턴스만 체인처리
         ActionSystem.AttachPerformer<GameClearGA>(GameClearGAPerformer);
         ActionSystem.AttachPerformer<GameOverGA>(GameOverGAPerformer);
-
-        //각 영웅 데이터 값 초기화
     }
 
     private void OnDisable()
@@ -68,44 +69,6 @@ public class GameSystem : Singleton<GameSystem>
 
         ActionSystem.DetachPerformer<GameClearGA>();
         ActionSystem.DetachPerformer<GameOverGA>();
-
-    }
-    //Performers
-    private IEnumerator GameClearGAPerformer(GameClearGA gameClearGA)
-    {
-        IsGameClear = true;
-
-        //클리어 기록 (별·휘장·해금) — 재화는 승리 UI가 뜨기 전에 바로 반영
-        bool[] achievedStars = StarSystem.Instance != null
-            ? StarSystem.Instance.EvaluateStars()
-            : new[] { true, false, false };   //StarSystem이 없는 씬이면 ★1(승리)만
-        RecordClear(achievedStars);
-
-        //영웅·몬스터 배치 가능 구역 VG 제거
-        VisualGridCreator.Instance.RemoveVisualGrid(HeroSystem.Instance.gameObject.GetInstanceID(), "Zone_Hero");
-        VisualGridCreator.Instance.RemoveVisualGrid(EnemySystem.Instance.gameObject.GetInstanceID(), "Zone_Enemy");
-
-        //그리드 위 모든 토큰(영웅, 몬스터, 장애물)과 지형지물 제거
-        TokenSystem.Instance.Main.ClearAllTokens();
-        TokenSystem.Instance.Setup.ClearTerrains();
-
-        if (UISystem.Instance != null)
-        {
-            UISystem.Instance.OnGameClearUI();
-        }
-
-        yield return null;
-    }
-
-    private IEnumerator GameOverGAPerformer(GameOverGA gameOverGA)
-    {
-        IsGameOver = true;
-
-        if (UISystem.Instance != null)
-        {
-            UISystem.Instance.OnGameOverUI();
-        }
-        yield return null;
     }
 
     //Publics
@@ -320,5 +283,43 @@ public class GameSystem : Singleton<GameSystem>
         Stars += LastGainedStars;
         Insignias += LastGainedInsignias;
         ProgressChanged?.Invoke();
+    }
+
+    //Performers
+    private IEnumerator GameClearGAPerformer(GameClearGA gameClearGA)
+    {
+        IsGameClear = true;
+
+        //클리어 기록 (별·휘장·해금) — 재화는 승리 UI가 뜨기 전에 바로 반영
+        bool[] achievedStars = StarSystem.Instance != null
+            ? StarSystem.Instance.EvaluateStars()
+            : new[] { true, false, false };   //StarSystem이 없는 씬이면 ★1(승리)만
+        RecordClear(achievedStars);
+
+        //영웅·몬스터 배치 가능 구역 VG 제거
+        VisualGridCreator.Instance.RemoveVisualGrid(HeroSystem.Instance.gameObject.GetInstanceID(), "Zone_Hero");
+        VisualGridCreator.Instance.RemoveVisualGrid(EnemySystem.Instance.gameObject.GetInstanceID(), "Zone_Enemy");
+
+        //그리드 위 모든 토큰(영웅, 몬스터, 장애물)과 지형지물 제거
+        TokenSystem.Instance.Main.ClearAllTokens();
+        TokenSystem.Instance.Setup.ClearTerrains();
+
+        if (UISystem.Instance != null)
+        {
+            UISystem.Instance.OnGameClearUI();
+        }
+
+        yield return null;
+    }
+
+    private IEnumerator GameOverGAPerformer(GameOverGA gameOverGA)
+    {
+        IsGameOver = true;
+
+        if (UISystem.Instance != null)
+        {
+            UISystem.Instance.OnGameOverUI();
+        }
+        yield return null;
     }
 }

@@ -22,6 +22,11 @@ public class CardSystem : Singleton<CardSystem>
     [FormerlySerializedAs("drawAmount")]
     [SerializeField] private int startDrawAmount;   //전투 시작 시 드로우 장수
 
+    [Header("Growth Bonus (발동 1회당 수치)")]
+    [SerializeField] private int discountAmount = 1;      //공용 트리 절약: 배치 AP 할인량
+    [SerializeField] private int minDiscountedCost = 1;   //공용 트리 절약: 할인 후 최소 AP
+    [SerializeField] private int placedSpeedBonus = 1;    //공용 트리 속도 훈련: 속도 증가량
+
     [Header("Card Direct Element")]
     [SerializeField] private float discardDuration = 0.15f;
 
@@ -35,8 +40,8 @@ public class CardSystem : Singleton<CardSystem>
     private Vector2Int hoveredPos = Vector2Int.down;          //마지막으로 판정한 마우스 타일
     private bool isDragMode;                                  //드래그로 배치 중 (놓을 때 확정)
     private bool dropRequested;                               //드래그 종료(버튼 놓음) 감지
-    private int discountsLeft;                                //공용 트리 절약: 이번 전투에 남은 배치 AP −1 횟수
-    private int speedBoostsLeft;                              //공용 트리 속도 훈련: 이번 전투에 남은 배치 시 속도 +1 횟수
+    private int discountsLeft;                                //공용 트리 절약: 이번 전투에 남은 배치 AP 할인 횟수
+    private int speedBoostsLeft;                              //공용 트리 속도 훈련: 이번 전투에 남은 배치 시 속도 증가 횟수
 
     public static event System.Action PilesReset;     //SetUp으로 더미가 재구성될 때 (더미 UI 갱신용)
 
@@ -115,9 +120,11 @@ public class CardSystem : Singleton<CardSystem>
 
     public bool CanPlay(Card card) => TutorialSystem.AllowsCard(card) && (FreePlacement || APSystem.Instance.HasEnoughAP(GetPlayCost(card)));
 
-    //실제 배치 AP — 절약 횟수가 남았으면 −1 (최소 1, 이미 1 이하면 할인하지 않음). 카드에 표시하는 비용은 원래 값
+    //실제 배치 AP — 절약 횟수가 남았으면 할인 (최소 비용까지만, 이미 최소 이하면 할인하지 않음). 카드에 표시하는 비용은 원래 값
     private int GetPlayCost(Card card)
-        => discountsLeft > 0 && card.APCost > 1 ? card.APCost - 1 : card.APCost;
+        => discountsLeft > 0 && card.APCost > minDiscountedCost
+            ? Mathf.Max(card.APCost - discountAmount, minDiscountedCost)
+            : card.APCost;
 
     //테스트용: 덱과 무관하게 지정한 영웅 카드를 손패에 추가 (에디터 윈도우에서 호출)
     public void AddHeroToHand(HeroData heroData)
@@ -346,6 +353,22 @@ public class CardSystem : Singleton<CardSystem>
         Destroy(cardView.gameObject);
     }
 
+    //치트 모드: 지정 카드를 드로우 더미 맨 위로 (덱에 없으면 무시, 나머지는 기존 셔플 순서 = 랜덤). 올린 카드 수를 반환
+    private int MoveCheatCardsToTop()
+    {
+        int insertIndex = 0;
+        foreach (string name in CheatDrawNames)
+        {
+            int index = drawPile.FindIndex(c => c.Title == name);
+            if (index < 0) continue;
+
+            Card card = drawPile[index];
+            drawPile.RemoveAt(index);
+            drawPile.Insert(insertIndex++, card);
+        }
+        return insertIndex;
+    }
+
     //Performers
     private IEnumerator DrawCardsGAPerformer(DrawCardsGA drawCardsGA)
     {
@@ -376,28 +399,12 @@ public class CardSystem : Singleton<CardSystem>
         //공용 트리 속도 훈련: 남은 횟수만큼 배치되는 영웅 속도 +1 (자동 전투 전이라 이번 라운드부터 반영)
         if (speedBoostsLeft > 0 && TokenSystem.Instance.API.GetTokenByPosition(playCardGA.TargetPos) is HeroView placedHero)
         {
-            placedHero.ModifyStat(StatType.SPEED, 1);
+            placedHero.ModifyStat(StatType.SPEED, placedSpeedBonus);
             speedBoostsLeft--;
         }
 
         if (HeroSystem.Instance.CurrentHero == null)
             HeroSystem.Instance.CurrentHero = TokenSystem.Instance.API.GetTokenByPosition(playCardGA.TargetPos) as HeroView;
-    }
-
-    //치트 모드: 지정 카드를 드로우 더미 맨 위로 (덱에 없으면 무시, 나머지는 기존 셔플 순서 = 랜덤). 올린 카드 수를 반환
-    private int MoveCheatCardsToTop()
-    {
-        int insertIndex = 0;
-        foreach (string name in CheatDrawNames)
-        {
-            int index = drawPile.FindIndex(c => c.Title == name);
-            if (index < 0) continue;
-
-            Card card = drawPile[index];
-            drawPile.RemoveAt(index);
-            drawPile.Insert(insertIndex++, card);
-        }
-        return insertIndex;
     }
 
     //Reactions

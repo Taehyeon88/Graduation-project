@@ -6,7 +6,8 @@ using UnityEngine;
 public class HeroSystem : Singleton<HeroSystem>
 {
     private const int PercentMax = 100;
-    private const int PrayerHealAmount = 1;   //회복 기도 1회 회복량
+
+    [SerializeField] private int prayerHealAmount = 1;   //회복 기도 1회 회복량
 
     public IReadOnlyList<HeroView> HeroViews => TokenSystem.Instance.HeroViews;
     public HeroCaptainView HeroCaptain { get; set; }   //용병대장 (TokenSetup만 설정)
@@ -68,6 +69,36 @@ public class HeroSystem : Singleton<HeroSystem>
         yield return null;
     }
 
+    //Privates
+    //회복 기도: 체력이 깎인 영웅 중 현재 체력이 가장 낮은 1명 회복 (같으면 위 → 왼쪽, y=0이 위쪽 줄). 대상이 없으면 횟수를 쓰지 않음
+    private void PlayHealPrayer()
+    {
+        if (prayerLeft <= 0) return;
+
+        TokenServiceAPI api = TokenSystem.Instance.API;
+        HeroView target = HeroViews
+            .Where(hero => hero != null && hero.CurrentHealth > 0 && hero.CurrentHealth < hero.MaxHealth)
+            .OrderBy(hero => hero.CurrentHealth)
+            .ThenBy(hero => api.GetTokenPosition(hero).y)
+            .ThenBy(hero => api.GetTokenPosition(hero).x)
+            .FirstOrDefault();
+        if (target == null) return;
+
+        prayerLeft--;
+        target.Heal(prayerHealAmount);
+    }
+
+    //치명타 판정. 튜토리얼의 지정 라운드에는 지정 영웅만 100%, 나머지는 0%로 고정
+    private bool RollCritical(HeroView hero, int criticalBonus)
+    {
+        TutorialBattleData tutorial = GameSystem.Instance.TutorialBattle;
+        if (tutorial != null && TurnSystem.Instance.CurrentTurn_Number == tutorial.CriticalRound)
+            return System.Array.IndexOf(tutorial.CriticalHeroes, hero.Hero.Data) >= 0;
+
+        return Random.Range(0, PercentMax) < hero.Hero.Critical + criticalBonus;
+    }
+
+    //Reactions
     private void AutoBattleTurnPreReaction(AutoBattleTurnGA turnGA)
     {
         foreach (var hero in HeroViews)
@@ -95,33 +126,5 @@ public class HeroSystem : Singleton<HeroSystem>
 
             ActionSystem.Instance.AddReaction(new AddStatusEffectGA(StatusEffectType.CRITICAL, 1, new() { hero }, hero));
         }
-    }
-
-    //회복 기도: 체력이 깎인 영웅 중 현재 체력이 가장 낮은 1명 회복 (같으면 위 → 왼쪽, y=0이 위쪽 줄). 대상이 없으면 횟수를 쓰지 않음
-    private void PlayHealPrayer()
-    {
-        if (prayerLeft <= 0) return;
-
-        TokenServiceAPI api = TokenSystem.Instance.API;
-        HeroView target = HeroViews
-            .Where(hero => hero != null && hero.CurrentHealth > 0 && hero.CurrentHealth < hero.MaxHealth)
-            .OrderBy(hero => hero.CurrentHealth)
-            .ThenBy(hero => api.GetTokenPosition(hero).y)
-            .ThenBy(hero => api.GetTokenPosition(hero).x)
-            .FirstOrDefault();
-        if (target == null) return;
-
-        prayerLeft--;
-        target.Heal(PrayerHealAmount);
-    }
-
-    //치명타 판정. 튜토리얼의 지정 라운드에는 지정 영웅만 100%, 나머지는 0%로 고정
-    private bool RollCritical(HeroView hero, int criticalBonus)
-    {
-        TutorialBattleData tutorial = GameSystem.Instance.TutorialBattle;
-        if (tutorial != null && TurnSystem.Instance.CurrentTurn_Number == tutorial.CriticalRound)
-            return System.Array.IndexOf(tutorial.CriticalHeroes, hero.Hero.Data) >= 0;
-
-        return Random.Range(0, PercentMax) < hero.Hero.Critical + criticalBonus;
     }
 }
