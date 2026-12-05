@@ -18,5 +18,6 @@ MonoBehaviour:
   <Health>k__BackingField: 1
   <Speed>k__BackingField: 2
   <Traits>k__BackingField: []
+  <Role>k__BackingField: 3
   <APCost>k__BackingField: 2
   <Critical>k__BackingField: 20

@@ -164,12 +164,25 @@ public class GameSystem : Singleton<GameSystem>
         ProgressChanged?.Invoke();
     }
 
-    //구매한 전체 레벨 합 (= 쓴 별, 1레벨 = 별 1)
-    public int TotalNodeLevels => nodeLevels.Values.Sum();
+    //구매한 노드에 쓴 별 합 (레벨 × 비용)
+    public int TotalNodeCost => nodeLevels.Sum(pair => pair.Value * pair.Key.Cost);
 
     //해당 효과를 가진 노드들의 레벨 × 레벨당 효과량 합 (전투 시작 시 각 적용 지점이 조회)
     public int GetGrowthBonus(GrowthNodeType type)
         => nodeLevels.Where(pair => pair.Key.Type == type).Sum(pair => pair.Value * pair.Key.AmountPerLevel);
+
+    //역할 가지 노드의 효과량 합 (해당 역할 영웅에게만 적용)
+    public int GetRoleBonus(GrowthNodeType type, HeroRole role)
+    {
+        GrowthBranchType? branch = role switch
+        {
+            HeroRole.DEALER => GrowthBranchType.DEALER,
+            HeroRole.TANK => GrowthBranchType.TANK,
+            HeroRole.SUPPORTER => GrowthBranchType.SUPPORTER,
+            _ => null,
+        };
+        return nodeLevels.Where(pair => pair.Key.Type == type && pair.Key.Branch == branch).Sum(pair => pair.Value * pair.Key.AmountPerLevel);
+    }
 
     public StageProgress GetProgress(StructureData structure)
     {

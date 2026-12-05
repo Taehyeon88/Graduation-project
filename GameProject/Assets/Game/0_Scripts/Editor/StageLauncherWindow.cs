@@ -145,13 +145,13 @@ public class StageLauncherWindow : EditorWindow
         SceneManager.LoadScene("StageScene");   //진입 시 StageSelectSystem.Start가 튜토리얼 단계를 시작
     }
 
-    //성장 튜토리얼을 끝낸 상태: 공용 트리 C1 1레벨 구매, 매복자 승급 1단계(첫 선택지, 휘장 1 소모)
+    //성장 튜토리얼을 끝낸 상태: 공용 트리 K1 구매, 매복자 승급 1단계(첫 선택지, 휘장 1 소모)
     private static void ApplyGrowthDone(GameSystem game)
     {
         foreach (string guid in AssetDatabase.FindAssets("t:GrowthNodeData"))
         {
             GrowthNodeData node = AssetDatabase.LoadAssetAtPath<GrowthNodeData>(AssetDatabase.GUIDToAssetPath(guid));
-            if (node != null && node.Code == "C1")
+            if (node != null && node.Code == "K1")
             {
                 game.AddNodeLevel(node);
                 break;

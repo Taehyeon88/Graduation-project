@@ -19,5 +19,6 @@ MonoBehaviour:
   <Speed>k__BackingField: 2
   <Traits>k__BackingField:
   - {fileID: 11400000, guid: 1e5e383b773fe88458ee31a0892de25c, type: 2}
+  <Role>k__BackingField: 3
   <APCost>k__BackingField: 2
   <Critical>k__BackingField: 20

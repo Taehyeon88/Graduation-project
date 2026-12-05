@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92694d8659716aa47bb5a12fdb5586c7, type: 3}
+  m_Name: "R4_\uC218\uD638\uC758 \uB9F9\uC138"
+  m_EditorClassIdentifier: Assembly-CSharp::GrowthNodeData
+  <Code>k__BackingField: R4
+  <Branch>k__BackingField: 4
+  <MaxLevel>k__BackingField: 1
+  <Cost>k__BackingField: 3
+  <Type>k__BackingField: 0
+  <AmountPerLevel>k__BackingField: 1
+  <EffectFormat>k__BackingField: "\uCCB4\uB825 1\uC778 \uC544\uAD70 \uC601\uC6C5\uC774
+    \uCC98\uC74C \uBC1B\uB294 \uD53C\uD574 1\uD68C \uBB34\uD6A8"
+  <Prerequisites>k__BackingField:
+  - Node: {fileID: 11400000, guid: 5ed328eb03a9a994ea9992e27c4e9ffe, type: 2}
+    Level: 1
+  - Node: {fileID: 11400000, guid: 7e5de6c786a59ec4ca4fadd634548677, type: 2}
+    Level: 1

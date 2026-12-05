@@ -701,10 +701,10 @@ MonoBehaviour:
     <Screen>k__BackingField: 3
     <Message>k__BackingField: "\uB178\uB4DC\uB97C \uD074\uB9AD\uD560 \uB54C\uB9C8\uB2E4
       \uBCC4 1\uAC1C\uB97C \uC18C\uBAA8\uD574\uC11C \uB178\uB4DC\uC758 \uB808\uBCA8\uC774
-      1 \uC624\uB974\uAC8C \uB41C\uB2E4. \uB300\uC7A5\uC758 \uCCB4\uB825 \uB178\uB4DC\uB97C
+      1 \uC624\uB974\uAC8C \uB41C\uB2E4. 깃발의 체력 \uB178\uB4DC\uB97C
       \uD074\uB9AD\uD558\uC138\uC694."
     <TargetIds>k__BackingField:
-    - growth_node_c1
+    - growth_node_k1
     - growth_stars
     <CardHero>k__BackingField: {fileID: 0}
     <HeroTarget>k__BackingField: {fileID: 0}
@@ -712,7 +712,7 @@ MonoBehaviour:
     <ShowCell>k__BackingField: 0
     <Trigger>k__BackingField: 0
     <Advance>k__BackingField: 8
-    <AdvanceId>k__BackingField: C1
+    <AdvanceId>k__BackingField: K1
     <LockInput>k__BackingField: 1
     <RevealIds>k__BackingField: []
     <HideIdsOnComplete>k__BackingField: []
@@ -723,11 +723,11 @@ MonoBehaviour:
   - <Id>k__BackingField: growth_03
     <Screen>k__BackingField: 3
     <Message>k__BackingField: "\uC77C\uBD80 \uB178\uB4DC\uB294 \uC774\uC804 \uB178\uB4DC\uB97C
-      \uD574\uAE08\uD574\uC57C \uC5F4\uB9AC\uAC8C \uB41C\uB2E4. \uC751\uC218 \uAC15\uD654
+      \uD574\uAE08\uD574\uC57C \uC5F4\uB9AC\uAC8C \uB41C\uB2E4. 응수(해금)
       \uB178\uB4DC\uAC00 \uD574\uAE08\uB41C \uAC83\uC744 \uD655\uC778\uD560 \uC218
       \uC788\uB2E4."
     <TargetIds>k__BackingField:
-    - growth_node_c2
+    - growth_node_k2
     <CardHero>k__BackingField: {fileID: 0}
     <HeroTarget>k__BackingField: {fileID: 0}
     <CellPos>k__BackingField: {x: 0, y: 0}
@@ -787,11 +787,11 @@ MonoBehaviour:
   - <Id>k__BackingField: growth_06
     <Screen>k__BackingField: 3
     <Message>k__BackingField: "\uC0AC\uC6A9\uD55C \uBCC4\uC774 \uC804\uBD80 \uB3CC\uC544\uC628
-      \uAC83\uC744 \uD655\uC778\uD560 \uC218 \uC788\uB2E4. \uB300\uC7A5\uC758 \uCCB4\uB825
+      \uAC83\uC744 \uD655\uC778\uD560 \uC218 \uC788\uB2E4. 깃발의 체력
       \uB178\uB4DC\uB97C \uB2E4\uC2DC \uD074\uB9AD\uD558\uC138\uC694. \uB0A8\uC740
       \uBCC4\uC740 \uC790\uC720\uB86D\uAC8C \uC0AC\uC6A9\uD560 \uC218 \uC788\uB2E4."
     <TargetIds>k__BackingField:
-    - growth_node_c1
+    - growth_node_k1
     - growth_stars
     <CardHero>k__BackingField: {fileID: 0}
     <HeroTarget>k__BackingField: {fileID: 0}
@@ -799,7 +799,7 @@ MonoBehaviour:
     <ShowCell>k__BackingField: 0
     <Trigger>k__BackingField: 0
     <Advance>k__BackingField: 8
-    <AdvanceId>k__BackingField: C1
+    <AdvanceId>k__BackingField: K1
     <LockInput>k__BackingField: 1
     <RevealIds>k__BackingField: []
     <HideIdsOnComplete>k__BackingField: []

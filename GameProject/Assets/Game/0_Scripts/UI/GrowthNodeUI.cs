@@ -25,11 +25,11 @@ public class GrowthNodeUI : MonoBehaviour
     [SerializeField] private Color lineUnsatisfiedColor = new(0.35f, 0.35f, 0.4f, 1f);
 
     [Header("노드 색")]
-    [SerializeField] private Color captainColor = new(0.6f, 0.25f, 0.25f, 1f);
-    [SerializeField] private Color resourceColor = new(0.6f, 0.5f, 0.2f, 1f);
-    [SerializeField] private Color heroColor = new(0.25f, 0.4f, 0.65f, 1f);
-    [SerializeField] private Color tacticsColor = new(0.25f, 0.55f, 0.3f, 1f);
-    [SerializeField] private Color mixedColor = new(0.45f, 0.3f, 0.6f, 1f);
+    [SerializeField] private Color tacticsColor = new(0.6f, 0.5f, 0.2f, 1f);
+    [SerializeField] private Color dealerColor = new(0.6f, 0.25f, 0.25f, 1f);
+    [SerializeField] private Color tankColor = new(0.25f, 0.4f, 0.65f, 1f);
+    [SerializeField] private Color supporterColor = new(0.25f, 0.55f, 0.3f, 1f);
+    [SerializeField] private Color relicColor = new(0.45f, 0.3f, 0.6f, 1f);
     [SerializeField] private Color lockedColor = new(0.22f, 0.22f, 0.26f, 1f);
     [SerializeField] private Color notImplementedColor = new(0.15f, 0.15f, 0.17f, 1f);
     [SerializeField] private float notEnoughStarsDim = 0.6f;   //별 부족일 때 가지 색 밝기
@@ -131,7 +131,7 @@ public class GrowthNodeUI : MonoBehaviour
     {
         if (hoveredSlot == null)
         {
-            infoText.SetText("노드에 마우스를 올리면 효과와 선행 조건이 보입니다.\n\n노드를 클릭하면 별 1개로 1레벨 올립니다.");
+            infoText.SetText("노드에 마우스를 올리면 효과와 선행 조건이 보입니다.\n\n노드를 클릭하면 별을 써서 구매합니다.");
             return;
         }
 
@@ -141,7 +141,7 @@ public class GrowthNodeUI : MonoBehaviour
 
         StringBuilder sb = new();
         sb.AppendLine($"<size=120%>{node.Code} {node.Title}</size>");
-        sb.AppendLine($"레벨 {level} / {node.MaxLevel}");
+        sb.AppendLine($"레벨 {level} / {node.MaxLevel}   비용 별 {node.Cost}");
         sb.AppendLine();
         sb.AppendLine($"현재: {GrowthNodeSystem.GetEffectText(node, level) ?? "없음"}");
         if (level < node.MaxLevel) sb.AppendLine($"다음: {GrowthNodeSystem.GetEffectText(node, level + 1)}");
@@ -154,7 +154,7 @@ public class GrowthNodeUI : MonoBehaviour
             sb.AppendLine($"  {mark} {prerequisite.Node.Code} {prerequisite.Node.Title} {prerequisite.Level}+ (현재 {Growth.GetLevel(prerequisite.Node)})");
         }
         sb.AppendLine();
-        sb.Append(GetStateMessage(state));
+        sb.Append(GetStateMessage(state, node.Cost));
         infoText.SetText(sb.ToString());
     }
 
@@ -241,11 +241,11 @@ public class GrowthNodeUI : MonoBehaviour
 
     private Color GetBranchColor(GrowthBranchType branch) => branch switch
     {
-        GrowthBranchType.CAPTAIN => captainColor,
-        GrowthBranchType.RESOURCE => resourceColor,
-        GrowthBranchType.HERO => heroColor,
         GrowthBranchType.TACTICS => tacticsColor,
-        _ => mixedColor,
+        GrowthBranchType.DEALER => dealerColor,
+        GrowthBranchType.TANK => tankColor,
+        GrowthBranchType.SUPPORTER => supporterColor,
+        _ => relicColor,
     };
 
     private static string GetStateSuffix(GrowthNodeState state) => state switch
@@ -256,12 +256,12 @@ public class GrowthNodeUI : MonoBehaviour
         _ => "",
     };
 
-    private static string GetStateMessage(GrowthNodeState state) => state switch
+    private static string GetStateMessage(GrowthNodeState state, int cost) => state switch
     {
         GrowthNodeState.NOT_IMPLEMENTED => "<color=#aaa>효과 준비 중 — 아직 구매할 수 없습니다</color>",
         GrowthNodeState.LOCKED => "<color=#f88>선행 조건을 모두 채우면 열립니다</color>",
         GrowthNodeState.MAX => "<color=#fd8>최대 레벨입니다</color>",
-        GrowthNodeState.NOT_ENOUGH_STARS => "<color=#f88>별이 부족합니다 (1레벨 = 별 1)</color>",
-        _ => "<color=#8f8>클릭하면 별 1개로 1레벨 올립니다</color>",
+        GrowthNodeState.NOT_ENOUGH_STARS => $"<color=#f88>별이 부족합니다 (필요 {cost})</color>",
+        _ => $"<color=#8f8>클릭하면 별 {cost}개로 구매합니다</color>",
     };
 }

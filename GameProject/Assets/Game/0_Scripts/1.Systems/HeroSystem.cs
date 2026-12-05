@@ -1,10 +1,12 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class HeroSystem : Singleton<HeroSystem>
 {
     private const int PercentMax = 100;
+    private const int PrayerHealAmount = 1;   //회복 기도 1회 회복량
 
     public IReadOnlyList<HeroView> HeroViews => TokenSystem.Instance.HeroViews;
     public HeroCaptainView HeroCaptain { get; set; }   //용병대장 (TokenSetup만 설정)
@@ -27,6 +29,7 @@ public class HeroSystem : Singleton<HeroSystem>
     private HeroView currentHero;
     private List<Vector2Int> setupPoses = new();
     private List<Vector2Int> neutralSetupPoses = new();
+    private int prayerLeft;   //공용 트리 회복 기도: 이번 전투에 남은 횟수
 
     private void OnEnable()
     {
@@ -44,6 +47,7 @@ public class HeroSystem : Singleton<HeroSystem>
     {
         setupPoses = poses;
         neutralSetupPoses = neutralPoses ?? new();
+        prayerLeft = GameSystem.Instance.GetGrowthBonus(GrowthNodeType.HEAL_PRAYER);
     }
 
     //해당 라인의 배치 위치 x (없으면 false)
@@ -81,6 +85,8 @@ public class HeroSystem : Singleton<HeroSystem>
             if (!hero.HoldsCritical) hero.RemoveStatusEffect(StatusEffectType.CRITICAL, 1);   //새 판정 전에 제거
         }
 
+        PlayHealPrayer();
+
         int criticalBonus = GameSystem.Instance.GetGrowthBonus(GrowthNodeType.HERO_CRITICAL);   //공용 트리 치명타 훈련 (덱 영웅에 저장하지 않고 판정에만 더함)
         foreach (var hero in HeroViews)
         {
@@ -89,6 +95,24 @@ public class HeroSystem : Singleton<HeroSystem>
 
             ActionSystem.Instance.AddReaction(new AddStatusEffectGA(StatusEffectType.CRITICAL, 1, new() { hero }, hero));
         }
+    }
+
+    //회복 기도: 체력이 깎인 영웅 중 현재 체력이 가장 낮은 1명 회복 (같으면 위 → 왼쪽, y=0이 위쪽 줄). 대상이 없으면 횟수를 쓰지 않음
+    private void PlayHealPrayer()
+    {
+        if (prayerLeft <= 0) return;
+
+        TokenServiceAPI api = TokenSystem.Instance.API;
+        HeroView target = HeroViews
+            .Where(hero => hero != null && hero.CurrentHealth > 0 && hero.CurrentHealth < hero.MaxHealth)
+            .OrderBy(hero => hero.CurrentHealth)
+            .ThenBy(hero => api.GetTokenPosition(hero).y)
+            .ThenBy(hero => api.GetTokenPosition(hero).x)
+            .FirstOrDefault();
+        if (target == null) return;
+
+        prayerLeft--;
+        target.Heal(PrayerHealAmount);
     }
 
     //치명타 판정. 튜토리얼의 지정 라운드에는 지정 영웅만 100%, 나머지는 0%로 고정

@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class GrowthNodeSystem : Singleton<GrowthNodeSystem>   //스테이지 선택 씬: 공용 트리 규칙 판단·실행 (노드 레벨 저장은 GameSystem)
 {
-    public const int StarsPerLevel = 1;   //노드 1레벨 = 별 1 (성장 시스템 기획서 확정 규칙)
-
     [SerializeField] private GrowthNodeData[] nodes;   //트리 전체 노드 (본부 제외)
 
     public event System.Action Changed;   //구매·초기화 후 (UI 갱신용)
@@ -13,9 +11,9 @@ public class GrowthNodeSystem : Singleton<GrowthNodeSystem>   //스테이지 선
 
     public IReadOnlyList<GrowthNodeData> Nodes => nodes;
 
-    //남은 별 = 별 기록 합계 − 구매 레벨 합계 (저장하지 않고 매번 계산)
+    //남은 별 = 별 기록 합계 − 구매한 노드 비용 합계 (저장하지 않고 매번 계산)
     public int AvailableStars => Game.Stars - SpentStars;
-    public int SpentStars => Game.TotalNodeLevels * StarsPerLevel;
+    public int SpentStars => Game.TotalNodeCost;
 
     private GameSystem Game => GameSystem.Instance;
 
@@ -36,14 +34,14 @@ public class GrowthNodeSystem : Singleton<GrowthNodeSystem>   //스테이지 선
         if (node.Type == GrowthNodeType.NONE) return GrowthNodeState.NOT_IMPLEMENTED;
         if (!IsUnlocked(node)) return GrowthNodeState.LOCKED;
         if (IsMaxLevel(node)) return GrowthNodeState.MAX;
-        if (AvailableStars < StarsPerLevel) return GrowthNodeState.NOT_ENOUGH_STARS;
+        if (AvailableStars < node.Cost) return GrowthNodeState.NOT_ENOUGH_STARS;
         return GrowthNodeState.PURCHASABLE;
     }
 
     public bool CanPurchase(GrowthNodeData node)
         => node != null && nodes.Contains(node) && GetState(node) == GrowthNodeState.PURCHASABLE;
 
-    //1레벨 구매 (별 1)
+    //1레벨 구매 (별 node.Cost)
     public bool Purchase(GrowthNodeData node)
     {
         if (!CanPurchase(node)) return false;

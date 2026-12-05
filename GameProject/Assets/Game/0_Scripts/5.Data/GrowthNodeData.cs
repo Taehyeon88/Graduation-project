@@ -4,9 +4,10 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Data/GrowthNode")]
 public class GrowthNodeData : ScriptableObject
 {
-    [field : SerializeField] public string Code { get; private set; }               //표시용 코드 (C1, R3 …)
+    [field : SerializeField] public string Code { get; private set; }               //표시용 코드 (T1, K2 …), 저장 키
     [field : SerializeField] public GrowthBranchType Branch { get; private set; }
-    [field : SerializeField] public int MaxLevel { get; private set; } = 1;        //1~10, 1레벨 = 별 1
+    [field : SerializeField] public int MaxLevel { get; private set; } = 1;        //1~10
+    [field : SerializeField] public int Cost { get; private set; } = 1;            //1레벨에 드는 별
     [field : SerializeField] public GrowthNodeType Type { get; private set; }       //NONE이면 효과 준비 중
     [field : SerializeField] public int AmountPerLevel { get; private set; } = 1;  //레벨당 효과량 (레벨만큼 누적)
     [field : SerializeField] public string EffectFormat { get; private set; }       //효과 설명, {0}에 레벨 × AmountPerLevel (예: "용병대장 체력 +{0}")

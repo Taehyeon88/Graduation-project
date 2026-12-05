@@ -7,6 +7,7 @@ using UnityEngine;
 public class SaveSystem : Singleton<SaveSystem>   //GAMEMASTER 하위에서 씬을 넘나듦: 진행 기록 파일 저장·불러오기 (진행 상태 보관은 GameSystem)
 {
     private const int SaveVersion = 1;
+    private const int TreeVersion = 2;   //공용 트리 구성 버전 (다르면 노드 구매만 버리고 별은 환급)
     private const string FileName = "save.json";
 
     [SerializeField] private SaveCatalog catalog;
@@ -112,6 +113,7 @@ public class SaveSystem : Singleton<SaveSystem>   //GAMEMASTER 하위에서 씬�
         SaveData data = new()
         {
             version = SaveVersion,
+            treeVersion = TreeVersion,
             stars = game.Stars,
             insignias = game.Insignias,
             stageLevel = Mathf.Max(1, heroStageLevel),
@@ -181,7 +183,8 @@ public class SaveSystem : Singleton<SaveSystem>   //GAMEMASTER 하위에서 씬�
         }
 
         Dictionary<GrowthNodeData, int> nodeLevels = new();
-        foreach (SavedNode saved in data.nodes)
+        IEnumerable<SavedNode> savedNodes = data.treeVersion == TreeVersion ? data.nodes : Enumerable.Empty<SavedNode>();   //이전 트리의 코드는 새 노드와 겹치거나 없음
+        foreach (SavedNode saved in savedNodes)
             nodeLevels[Require(catalog.FindNode(saved.code), "트리 노드", saved.code)] = saved.level;
 
         StructureData currentStructure = string.IsNullOrEmpty(data.currentStructure)

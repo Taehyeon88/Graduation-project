@@ -22,11 +22,13 @@ public class HeroView : CombatantView
     public void SetUp(Hero hero)
     {
         Hero = hero;
-        GameSystem game = GameSystem.Instance;   //공용 트리 신병 훈련·정예 훈련 (영웅은 모두 카드 배치로 생성)
+        GameSystem game = GameSystem.Instance;   //공용 트리 역할 가지 능력치 (영웅은 모두 카드 배치로 생성)
+        HeroRole role = hero.Data.Role;
+        int speed = hero.Speed < 0 ? hero.Speed : hero.Speed + game.GetRoleBonus(GrowthNodeType.ROLE_SPEED, role);   //고정 유닛은 속도 보너스 없음
         SetUpBase(hero.Data,
-            hero.MaxHealth + game.GetGrowthBonus(GrowthNodeType.PLACED_HERO_HEALTH),
-            hero.Damage + game.GetGrowthBonus(GrowthNodeType.HERO_DAMAGE),
-            hero.Speed, hero.Traits);
+            hero.MaxHealth + game.GetRoleBonus(GrowthNodeType.PLACED_HERO_HEALTH, role),
+            hero.Damage + game.GetRoleBonus(GrowthNodeType.HERO_DAMAGE, role),
+            speed, hero.Traits);
 
         rumor = hero.Rumor?.Rumor?.Clone();
         rumor?.OnAdd(this);

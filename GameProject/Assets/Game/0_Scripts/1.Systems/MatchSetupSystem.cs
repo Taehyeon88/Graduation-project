@@ -6,6 +6,8 @@ using UnityEngine;
 
 public class MatchSetupSystem : MonoBehaviour
 {
+    private const int RetaliateBaseDamage = 1;   //응수 해금 직후의 아군 깃발 공격력
+
     private StageData stageData => GameSystem.Instance.CurrentStageData;
 
 
@@ -56,6 +58,8 @@ public class MatchSetupSystem : MonoBehaviour
 
         //4.2 용병대장/적 세력 깃발 View 생성 (그리드 밖)
         tokenSetup.SetUpHeroCaptain(GameSystem.Instance.HeroCaptainData);
+        if (GameSystem.Instance.GetGrowthBonus(GrowthNodeType.RETALIATE_UNLOCK) > 0)
+            HeroSystem.Instance.HeroCaptain.UnlockRetaliate(RetaliateBaseDamage + GameSystem.Instance.GetGrowthBonus(GrowthNodeType.RETALIATE_DAMAGE));
         int captainHealth = stageData.HeroCaptainHealth + GameSystem.Instance.GetGrowthBonus(GrowthNodeType.CAPTAIN_HEALTH);   //스테이지 고정값 + 공용 트리
         HeroSystem.Instance.HeroCaptain.RestoreHealth(captainHealth, captainHealth);   //용병대장 체력은 스테이지마다 고정값으로 시작
         tokenSetup.SetUpEnemyFlag(GameSystem.Instance.EnemyFlagData, stageData.EnemyCoreHealth);

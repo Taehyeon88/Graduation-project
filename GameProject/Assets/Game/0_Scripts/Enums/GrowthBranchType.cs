@@ -1,9 +1,9 @@
-//공용 트리 가지 (화면 배치·색 구분) — 본부 기준 위 용병대장 / 오른쪽 영웅 공통 / 아래 전술 / 왼쪽 자원 / 대각선 혼합
+//공용 트리 가지 (화면 배치·색 구분, 역할 가지는 해당 역할 영웅에게만 능력치 적용) — 본부 기준 위 전술·자원 / 오른쪽 딜러 / 왼쪽 탱커 / 아래 서포터
 public enum GrowthBranchType
 {
-    CAPTAIN,
-    RESOURCE,
-    HERO,
     TACTICS,
-    MIXED
+    DEALER,
+    TANK,
+    SUPPORTER,
+    RELIC
 }
