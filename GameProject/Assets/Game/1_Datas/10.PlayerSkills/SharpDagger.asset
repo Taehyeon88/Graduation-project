@@ -13,10 +13,7 @@ MonoBehaviour:
   m_Name: SharpDagger
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSkillData
   <Id>k__BackingField: 1
-  <Description>k__BackingField: "\uC801 \uC6A9\uBCD1 \uB610\uB294 \uC6B0\uB450\uBA38\uB9AC\uB97C
-    \uC9C0\uC815\uD574 2\uC758 \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4. \uD68C\uD53C\uB97C
-    \uBB34\uC2DC\uD558\uBA70, \uC7A5\uC560\uBB3C\uC740 \uC9C0\uC815\uD560 \uC218
-    \uC5C6\uC2B5\uB2C8\uB2E4."
+  <Description>k__BackingField: "\uC801 \uC6A9\uBCD1 \uB610\uB294 \uC801 \uAE43\uBC1C\uC744 \uC9C0\uC815\uD574 2\uC758 \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4. \uD68C\uD53C\uB97C \uBB34\uC2DC\uD558\uBA70, \uC7A5\uC560\uBB3C\uC740 \uC9C0\uC815\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
   <Image>k__BackingField: {fileID: 21300000, guid: b367c45c3705b0f488df9f188cdce9c2, type: 3}
   <MaxUses>k__BackingField: 2
   <Skill>k__BackingField:

@@ -54,7 +54,7 @@
 - **파일**: `Assets/Game/0_Scripts/2.GameActions/ExtraAttackGA.cs` (`IHaveCaster` 명시적 구현)
 - **필드**: `CombatantView Caster`
 - **Performer**: `AutoBattleSystem.ExtraAttackGAPerformer` — Caster가 null이거나 그리드에 없거나 `IsGameClear`/`IsGameOver`이면 종료, 아니면 `Caster.ReserveAttack(현재 위치)`로 이동 없이 정면 공격(`DealDamageGA`) 또는 코어 공격(`AttackCoreGA`)을 예약
-- **트리거 지점**: `공격 신호` 특성(`DealDamageGA`/`AttackCoreGA` POST, `AttackedOpponentCondition` + `ExtraAttackEffect`) — 효과가 `ModifyStatGA(SPEED, -2)`와 함께 예약하며(속도가 2 미만이면 예약하지 않음), 추가 공격이 조건을 다시 충족해 속도가 2 미만이 될 때까지 반복
+- **트리거 지점**: `공격 신호` 특성(`DealDamageGA`/`AttackCoreGA` POST, `AttackedOpponentCondition` + `ExtraAttackEffect`) — 효과가 `ModifyStatGA(SPEED, -2)`와 함께 예약하며(속도가 2 미만이거나 공격 대상이 죽었으면 예약하지 않음), 추가 공격이 조건을 다시 충족해 속도가 2 미만이 될 때까지 반복
 
 #### `TurnGA`
 - **파일**: `Assets/Game/0_Scripts/2.GameActions/TurnGA.cs`

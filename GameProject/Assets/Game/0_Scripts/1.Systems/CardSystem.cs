@@ -7,7 +7,7 @@ using UnityEngine.Serialization;
 public class CardSystem : Singleton<CardSystem>
 {
     private const int DrawSoundId = 3003;   //카드 드로우 사운드 (장당 1회)
-    private static readonly string[] CheatDrawNames = { "겹습기사", "기병", "매복자", "축복자" };   //치트 고정 드로우 (견습기사 = 에셋명 겹습기사)
+    private static readonly string[] CheatDrawNames = { "견습기사", "기병", "매복자", "축복자" };   //치트 고정 드로우 (에셋명)
 
     [Header("Card Element")]
     [SerializeField] private HandView handView;

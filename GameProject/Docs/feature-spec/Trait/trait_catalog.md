@@ -97,7 +97,7 @@ PlayCardGA POST  (IHaveCaster 아님 → 소유자 필터 전원 통과)
 | 항목 | 값 |
 |---|---|
 | Id | 3005 |
-| 설명 (`Description`) | 적 용병 또는 우두머리를 공격한 뒤, 공격력+1을 얻습니다. 전투당 4번 발동됩니다. |
+| 설명 (`Description`) | 적 용병 또는 적 깃발을 공격한 뒤, 공격력+1을 얻습니다. 전투당 4번 발동됩니다. |
 | 조건 | `AttackedOpponentCondition` — 구독 `DealDamageGA` + `AttackCoreGA`, 판정: 코어 공격은 무조건 통과, `DealDamageGA`는 대상이 상대 진영일 때 통과 (소유자 필터는 `Trait.Reaction`이 `Caster == owner`로 처리) |
 | 타이밍 | POST (`reactionTiming: 1`) — 공격이 끝난 뒤 반응 |
 | 효과 | `ModifyStatTraitEffect` — `modifiers` = [DAMAGE +1], `maxTriggers` = 4 |
@@ -170,7 +170,7 @@ PlayCardGA POST  (IHaveCaster 아님 → 소유자 필터 전원 통과)
 | 항목 | 값 |
 |---|---|
 | Id | 3001 |
-| 설명 (`Description`) | 사망 시 자신의 속도만큼 모든 적 용병 및 우두머리에게 피해를 줍니다. |
+| 설명 (`Description`) | 사망 시 자신의 속도만큼 모든 적 용병 및 적 깃발에게 피해를 줍니다. |
 | 조건 | `SelfDeathCondition` — 구독 `KillGA`, 판정 `KillGA.Token == owner` |
 | 타이밍 | PRE (`reactionTiming: 0`) — `KillGA` performer가 토큰을 파괴하면 `OnDisable`이 구독을 해제하므로 POST에서는 놓칠 수 있다 |
 | 효과 | `DamageAllOpponentsBySpeedEffect` |
@@ -244,7 +244,7 @@ PlayCardGA POST / KillGA PRE  (둘 다 IHaveCaster 아님 → 소유자 필터 �
 | 항목 | 값 |
 |---|---|
 | Id | 3006 |
-| 설명 (`Description`) | 전장에 있는 동안 고정을 얻고, 자신의 차례에 무작위 적 용병을 공격합니다. 적 용병이 없다면, 적 깃발 또는 우두머리를 공격합니다. 매 라운드 종료 시 공격력이 1 감소하지만, 1 미만으로 내려가지 않습니다. |
+| 설명 (`Description`) | 전장에 있는 동안 고정을 얻고, 자신의 차례에 무작위 적 용병을 공격합니다. 적 용병이 없다면, 적 깃발을 공격합니다. 매 라운드 종료 시 공격력이 1 감소하지만, 1 미만으로 내려가지 않습니다. |
 | 조건 | `AutoBattleTurnCondition` — 구독 `AutoBattleTurnGA`, 항상 true (`AutoBattleTurnGA`는 `IHaveCaster`가 아니라 모든 소유자에게 통과) |
 | 타이밍 | POST (`reactionTiming: 1`) — 자동 전투의 모든 공격이 끝난 뒤 라운드 종료로 보고 감소 |
 | 효과 | `SniperEffect` — `damageDecay` = 1, `minDamage` = 1 |
@@ -268,7 +268,7 @@ AutoBattleTurnGA POST  (IHaveCaster 아님 → 소유자 필터 전원 통과)
 
 **주의·한계**
 - **고정**은 별도 구현이 없다. 저격 행동이 이동을 하지 않으므로 자동 전투에서 제자리를 지키고, 플레이어 조작 이동은 그대로 가능하다 (사용자 결정, 원작 확인 필요).
-- "적 깃발 또는 우두머리"는 이 코드의 상대 코어(`AttackCoreGA`)로 해석했다.
+- "적 깃발"은 이 코드의 상대 코어(`AttackCoreGA`)로 해석했다.
 - 라운드 종료는 자동 전투 턴 종료 후(`AutoBattleTurnGA` POST)로 본다. 몬스터 턴은 포함되지 않는다.
 - 공격 신호의 `ExtraAttackGA`는 `Battle()`을 거치지 않으므로 정면 공격 그대로다.
 - 공격 모션은 `ProjectileSystem.PlayArrowShot`(`GetArrowBezierTween`)의 화살이다. 칸 사이 유닛을 통과해 날아가고 비행 시간은 `ProjectileSystem`의 `arrowSecondsPerTile`/`arrowMinDuration`으로 조정한다. 코어 공격은 코어 오브젝트 위치가 아니라 같은 행의 상대 쪽 그리드 끝까지 쏜다. 화살 사운드는 넣지 않았다 (Play 확인).
@@ -285,11 +285,11 @@ AutoBattleTurnGA POST  (IHaveCaster 아님 → 소유자 필터 전원 통과)
 | 항목 | 값 |
 |---|---|
 | Id | 3007 |
-| 설명 (`Description`) | 적 용병 또는 우두머리를 공격한 뒤, 추가 공격 차례를 얻고 자신의 속도를 2 소모합니다. 남은 속도가 2 미만이더라도 속도가 0이 될 때까지 반복합니다. |
+| 설명 (`Description`) | 적 용병 또는 적 깃발을 공격한 뒤, 속도가 2 이상이면 속도를 2 소모하고 추가 공격 차례를 얻습니다. 속도가 2 미만이면 멈추고, 대상이 죽으면 멈추며 속도를 보존합니다. |
 | 조건 | `AttackedOpponentCondition` — 구독 `DealDamageGA` + `AttackCoreGA`, 판정: 코어 공격은 무조건 통과, `DealDamageGA`는 대상이 상대 진영일 때 통과 (소유자 필터는 `Trait.Reaction`이 `Caster == owner`로 처리) |
 | 타이밍 | POST (`reactionTiming: 1`) — 공격이 끝난 뒤 반응 |
 | 효과 | `ExtraAttackEffect` — `speedCost` = 2 |
-| 효과 동작 | `owner.Speed`가 `speedCost` 미만이면 무시. 아니면 (a) owner 자신에게 `ModifyStatGA(SPEED, -speedCost)`, (b) `ExtraAttackGA(owner)`를 순서대로 예약. `ExtraAttackGA` performer(`AutoBattleSystem`)가 `CombatantView.ReserveAttack(현재 위치)`로 이동 없이 정면 공격(`DealDamageGA` 또는 `AttackCoreGA`)을 예약 |
+| 효과 동작 | `owner.Speed`가 `speedCost` 미만이거나 `DealDamageGA`의 대상이 죽었으면 무시(속도 보존). 아니면 (a) owner 자신에게 `ModifyStatGA(SPEED, -speedCost)`, (b) `ExtraAttackGA(owner)`를 순서대로 예약. `ExtraAttackGA` performer(`AutoBattleSystem`)가 `CombatantView.ReserveAttack(현재 위치)`로 이동 없이 정면 공격(`DealDamageGA` 또는 `AttackCoreGA`)을 예약 |
 | 파생 GA | `ModifyStatGA`, `ExtraAttackGA`, (연쇄) `DealDamageGA`/`AttackCoreGA` ([action_command.md](../action/action_command.md)) |
 | 코드 | `Traits/Conditions/AttackedOpponentCondition.cs`, `Traits/ExtraAttackEffect.cs`, `2.GameActions/ExtraAttackGA.cs`, `1.Systems/AutoBattleSystem.cs`, `3.Views/CombatantView.cs`(`ReserveAttack`) |
 
@@ -299,7 +299,7 @@ AutoBattleTurnGA POST  (IHaveCaster 아님 → 소유자 필터 전원 통과)
 DealDamageGA / AttackCoreGA  POST   (기본 공격 또는 추가 공격)
  └ Trait.Reaction  (IHaveCaster → Caster != owner 이면 무시)
     └ AttackedOpponentCondition.SubConditionIsMat  (코어 공격 또는 상대 진영 대상)
-       └ ExtraAttackEffect.PerformReaction  (Speed < speedCost 이면 종료)
+       └ ExtraAttackEffect.PerformReaction  (Speed < speedCost 이거나 대상이 죽었으면 종료)
           ├ AddReaction(ModifyStatGA SPEED -2)  → StatSystem
           └ AddReaction(ExtraAttackGA)
              └ AutoBattleSystem.ExtraAttackGAPerformer → CombatantView.ReserveAttack
@@ -308,7 +308,7 @@ DealDamageGA / AttackCoreGA  POST   (기본 공격 또는 추가 공격)
 
 **주의·한계**
 - 속도 소모는 **영구**다 (복구 로직 없음). 속도가 0이 되면 다음 `CacheCombatants`부터 해당 유닛은 가장 늦게 행동한다 (행동은 계속한다).
-- 속도가 `speedCost`(2) 이상일 때만 발동하고 매번 2만 소모한다 (속도 3 → 추가 공격 1회, 속도 1 남음 / 속도 5 → 추가 2회, 속도 1 남음). 설명의 "2 미만이더라도 0까지 반복"은 이 규칙과 맞지 않는다 (Play 테스트에서 속도 3이 추가 2회가 되어 규칙을 바꿈).
+- 속도가 `speedCost`(2) 이상일 때만 발동하고 매번 2만 소모한다 (속도 3 → 추가 공격 1회, 속도 1 남음 / 속도 5 → 추가 2회, 속도 1 남음). 공격 대상이 죽으면 속도를 깎지 않고 멈춘다.
 - 정면에 대상이 없고 코어 공격 조건도 아니면 `ReserveAttack`이 GA를 만들지 않아 속도가 남아도 연쇄가 끝난다.
 - 코어 공격(`AttackCoreGA`)도 조건을 만족하므로 코어를 쳐도 연쇄한다. 코어가 파괴되어 `IsGameClear`/`IsGameOver`이면 `ExtraAttackGA` performer가 중단한다.
 - 연쇄는 매 회 속도가 줄어 반드시 끝난다 (효과가 예약한 `ModifyStatGA`/`ExtraAttackGA`는 조건 구독 대상이 아님). 다만 `ExtraAttackGA`가 만드는 `DealDamageGA`가 다시 조건을 트리거하는 것은 의도된 반복이다.

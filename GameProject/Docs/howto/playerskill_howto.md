@@ -4,7 +4,7 @@
 > 옛 영웅 수동 스킬(`SkillSystem`, `Skill`/`SkillData`/`Effect` 체인)과는 **별개**다. 그쪽 코드를 재사용하지 않는다.
 
 ## 1. 언제 쓰나
-"대상 하나를 지정해 AP 1로 쓰는 플레이어 스킬"을 새로 만들거나 기존 스킬의 동작을 바꿀 때. 예: "적 용병 또는 우두머리를 지정해 2의 피해를 줍니다. 회피를 무시하며, 장애물은 지정할 수 없습니다."
+"대상 하나를 지정해 AP 1로 쓰는 플레이어 스킬"을 새로 만들거나 기존 스킬의 동작을 바꿀 때. 예: "적 용병 또는 적 깃발을 지정해 2의 피해를 줍니다. 회피를 무시하며, 장애물은 지정할 수 없습니다."
 - 아래 **공통 규칙은 `PlayerSkillSystem`이 처리**하므로 스킬 클래스에 넣지 않는다.
   - AP 1 소모 (`PlayerSkillSystem.APCost` const, 모든 플레이어 스킬 공통)
   - 한 턴에 1번만
@@ -28,9 +28,9 @@
 
 | 예시 문장 | ① 지정 가능한 대상 | ② 실행할 GA | ③ 특수 성질 |
 |---|---|---|---|
-| 적 용병 또는 우두머리에게 2 피해, 회피 무시 (날카로운 단도) | `EnemyView`, `EnemyFlagView` | 용병 → `DealDamageGA`, 우두머리 → `AttackCoreGA` | 회피 무시 (`DealDamageGA.IgnoreDodge`) |
+| 적 용병 또는 적 깃발에게 2 피해, 회피 무시 (날카로운 단도) | `EnemyView`, `EnemyFlagView` | 용병 → `DealDamageGA`, 적 깃발 → `AttackCoreGA` | 회피 무시 (`DealDamageGA.IgnoreDodge`) |
 
-- 대상 용어 매핑: **적 용병 = `EnemyView`**, **우두머리 = 적 코어 = `EnemyFlagView`**(그리드 밖, `IDamageable` 아님 → 피해는 `AttackCoreGA`). 아군 용병 = `HeroView`, 아군 코어 = `HeroCaptainView`.
+- 대상 용어 매핑: **적 용병 = `EnemyView`**, **적 깃발 = 적 코어 = `EnemyFlagView`**(그리드 밖, `IDamageable` 아님 → 피해는 `AttackCoreGA`). 아군 용병 = `HeroView`, 아군 코어 = `HeroCaptainView`.
 - **파괴 가능 장애물(`ObstacleView`)은 토큰**이다(중립지대·발판은 토큰이 아님). "장애물 지정 불가"는 `IsValidTarget`이 `EnemyView`/`EnemyFlagView`**만** 허용하는 허용 목록 방식이어야 충족된다 — `is CombatantView` 같은 넓은 조건으로 바꾸면 장애물이 대상이 된다. 상세는 [08_terrain_obstacle.md](../feature-spec/08_terrain_obstacle.md).
 - 문장에 해당하는 GA가 없으면 **새 GA를 만들기 전에 사용자에게 알린다** (GA 추가는 `action_command.md` 갱신까지 이어진다). 같은 의미의 GA가 이미 있으면 재사용한다.
 - 원작 규칙을 모르는 항목(회피 스택 소모 여부, 횟수 제한 단위 등)은 단정하지 않고 `(원작 확인 필요)`로 두고, 임시 결정을 사용자에게 확인받는다.
@@ -50,7 +50,7 @@
 ```csharp
 using UnityEngine;
 
-//날카로운 단도 : 적 용병 또는 우두머리를 지정해 피해를 준다 (회피 무시, 장애물 지정 불가)
+//날카로운 단도 : 적 용병 또는 적 깃발을 지정해 피해를 준다 (회피 무시, 장애물 지정 불가)
 public class SharpDagger : PlayerSkill
 {
     [SerializeField] private int damage = 2;
@@ -83,7 +83,7 @@ public class SharpDagger : PlayerSkill
 |---|---|---|
 | 적 용병 1명에게 피해 | `new DealDamageGA(amount, target as IDamageable, null)` | 생성자 존재, 3인자 형태는 이 스킬에서 미사용 |
 | 적 용병에게 **회피 무시** 피해 | `new DealDamageGA(amount, target as IDamageable, null, false, false, true)` — 마지막 인자 `ignoreDodge` | `SharpDagger`로 구현 (Play 확인은 사용자) |
-| 적 코어(우두머리) 피해 | `new AttackCoreGA(null, amount)` | `SharpDagger`로 구현 |
+| 적 코어(적 깃발) 피해 | `new AttackCoreGA(null, amount)` | `SharpDagger`로 구현 |
 | 여러 대상 동시 피해 | `new DealDamageGA(amount, List<IDamageable> targets, null)` — `Targets` 오버로드 | 생성자만 확인, 스킬로는 **미검증** |
 | 상태이상 부여 | `new AddStatusEffectGA(type, amount, targets, null)` | 시그니처는 `trait_howto.md` §4-3 기준, Caster null 안전성 **미확인** |
 | 회복 | `new HealGA(amount, positions, null)` | 시그니처는 `trait_howto.md` §4-3 기준, Caster null 안전성 **미확인** |
@@ -155,7 +155,7 @@ public class SharpDagger : PlayerSkill
 ## 9. 함정·알려진 한계
 - **Caster null 파급**: §4-2. 새 GA·조건을 쓸 때 가장 먼저 확인한다.
 - 횟수·턴 플래그는 `Perform` 직전에 소모된다. 스킬 GA가 도중에 실패해도 소모된다 (현재 실패 경로는 없음).
-- 우두머리(깃발) 드롭 판정은 콜라이더가 아니라 `EnemyFlagView.Model.bounds`(SpriteRenderer) 안에 마우스 월드 좌표가 들어오는지로 한다. 스프라이트가 작거나 카메라가 원근이면 어긋날 수 있다.
+- 적 깃발 드롭 판정은 콜라이더가 아니라 `EnemyFlagView.Model.bounds`(SpriteRenderer) 안에 마우스 월드 좌표가 들어오는지로 한다. 스프라이트가 작거나 카메라가 원근이면 어긋날 수 있다.
 - `UseSkillUI`는 `Interactions`의 `IsHeroMoveMode`/`IsCardTargetMode`/`IsPileViewOpen` 중 하나라도 켜져 있으면 드래그를 무시한다. 새 선택 모드(`Interactions`의 새 플래그)를 추가하면 이 조건에 넣을지 검토한다.
 - 드래그 중 대상 하이라이트, 남은 횟수 텍스트, 사용 불가 시 버튼 비활성 표시는 아직 없다 (요청되지 않아 만들지 않았다).
 - 원작 규칙을 모르는 항목은 임의로 단정하지 말고 `(원작 확인 필요)`로 표기하고, 임시값은 SO/`[SerializeField]`로 노출해 둔다.

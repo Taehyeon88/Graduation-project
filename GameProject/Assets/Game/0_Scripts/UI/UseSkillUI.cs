@@ -59,7 +59,7 @@ public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     //Privates
     private Token GetTokenUnderMouse()
     {
-        //그리드 밖에 있는 적 코어(우두머리)는 스프라이트 영역으로 판정
+        //그리드 밖에 있는 적 코어(적 깃발)는 스프라이트 영역으로 판정
         EnemyFlagView enemyFlag = EnemySystem.Instance.EnemyFlag;
         if (enemyFlag != null)
         {
