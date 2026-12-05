@@ -67,9 +67,9 @@ public static class GrowthTreeBuilder
         N("D8", "딜러 속도 II", GrowthNodeType.ROLE_SPEED, 1, "딜러 영웅 속도 +{0}", "D4", 3, -1),
         N("D9", "치명타 훈련 III", GrowthNodeType.HERO_CRITICAL, 5, "영웅 치명타 확률 +{0}%p", "D5", 3, 2),
         N("D10", "치명타 훈련 IV", GrowthNodeType.HERO_CRITICAL, 5, "영웅 치명타 확률 +{0}%p", "D9", 4, 2),
-        N("D11", "맹공 돌격", GrowthNodeType.NONE, 1, "(기병) 카드로 배치될 때 맹공 1회 즉시 발동", "D6", 4, 1),
-        N("D12", "그림자 걸음", GrowthNodeType.NONE, 1, "(매복자) 빠른 발이 실패해도 속도 +2", "D8", 4, -1),
-        N("D13", "재정비", GrowthNodeType.NONE, 1, "(나팔수) 라운드 종료 시 속도가 1 이하면 속도 +1", "D8", 4, -2),
+        N("D11", "맹공 돌격", GrowthNodeType.CHARGE_ASSAULT, 1, "(기병) 카드로 배치될 때 맹공 {0}회 즉시 발동", "D6", 4, 1),
+        N("D12", "그림자 걸음", GrowthNodeType.SHADOW_STEP, 2, "(매복자) 빠른 발이 실패해도 속도 +{0}", "D8", 4, -1),
+        N("D13", "재정비", GrowthNodeType.REORGANIZE, 1, "(나팔수) 라운드 종료 시 속도가 1 이하면 속도 +{0}", "D8", 4, -2),
         N("D14", "노련함 I", GrowthNodeType.CRITICAL_DAMAGE, 10, "치명타 추가 피해 +{0}%p", "D10", 5, 2),
         N("D15", "노련함 II", GrowthNodeType.CRITICAL_DAMAGE, 10, "치명타 추가 피해 +{0}%p", "D14", 5, 3),
 
@@ -84,9 +84,9 @@ public static class GrowthTreeBuilder
         N("K8", "탱커 체력 II", GrowthNodeType.PLACED_HERO_HEALTH, 1, "탱커 영웅 체력 +{0}", "K4", -3, 0),
         N("K9", "탱커 속도 II", GrowthNodeType.ROLE_SPEED, 1, "탱커 영웅 속도 +{0}", "K5", -3, -1),
         N("K10", "응수 강화 II", GrowthNodeType.RETALIATE_DAMAGE, 1, "아군 깃발 공격력 +{0}", "K6", -4, 2),
-        N("K11", "선봉 방패", GrowthNodeType.NONE, 1, "(방패병) 배치 시 정면 적 용병의 공격력 -1", "K8", -4, 1),
-        N("K12", "성문 수비", GrowthNodeType.NONE, 1, "(수문장) 요새화로 처음 체력을 얻을 때 공격력 +1", "K8", -4, 0),
-        N("K13", "반격의 숨", GrowthNodeType.NONE, 1, "응수가 발동하면 아군 깃발 체력 1 회복, 전투당 2회", "K10", -5, 2),
+        N("K11", "선봉 방패", GrowthNodeType.VANGUARD_SHIELD, 1, "(방패병) 배치 시 정면 적 용병의 공격력 -{0}", "K8", -4, 1),
+        N("K12", "성문 수비", GrowthNodeType.GATE_DEFENSE, 1, "(수문장) 요새화로 처음 체력을 얻을 때 공격력 +{0}", "K8", -4, 0),
+        N("K13", "반격의 숨", GrowthNodeType.RETALIATE_BREATH, 2, "응수가 발동하면 아군 깃발 체력 1 회복, 전투당 {0}회", "K10", -5, 2),
 
         //서포터 (아래)
         N("S1", "회복 기도 I", GrowthNodeType.HEAL_PRAYER, 1, "라운드 종료 시 가장 다친 아군 1명 체력 1 회복, 전투당 {0}회", "", 0, -1),
@@ -97,14 +97,14 @@ public static class GrowthTreeBuilder
         N("S6", "서포터 공격력 II", GrowthNodeType.HERO_DAMAGE, 1, "서포터 영웅 공격력 +{0}", "S2", -1.5f, -3),
         N("S7", "서포터 체력 II", GrowthNodeType.PLACED_HERO_HEALTH, 1, "서포터 영웅 체력 +{0}", "S3", -0.5f, -3),
         N("S8", "서포터 속도 II", GrowthNodeType.ROLE_SPEED, 1, "서포터 영웅 속도 +{0}", "S4", 0.5f, -3),
-        N("S9", "헌신의 대가", GrowthNodeType.NONE, 1, "(축복자) 사망하면 AP +1", "S6", -1.5f, -4),
-        N("S10", "마지막 기도", GrowthNodeType.NONE, 1, "(전도) 죽을 때 회수되는 속도가 1 줄어듦", "S8", 0.5f, -4),
+        N("S9", "헌신의 대가", GrowthNodeType.DEVOTION_REWARD, 1, "(축복자) 사망하면 AP +{0}", "S6", -1.5f, -4),
+        N("S10", "마지막 기도", GrowthNodeType.LAST_PRAYER, 1, "(전도) 죽을 때 회수되는 속도가 {0} 줄어듦", "S8", 0.5f, -4),
 
         //유물
-        N("R1", "희생의 성물", GrowthNodeType.NONE, 1, "희생 영웅이 죽으면 카드를 뽑을 더미로 되돌림, 전투당 1회", "S9,S10", -0.5f, -5),
-        N("R2", "선봉의 깃발", GrowthNodeType.NONE, 1, "전투 시작 시 기본 속도가 가장 높은 영웅 속도 +2", "D12,D13", 5, -2),
-        N("R3", "비상 보급", GrowthNodeType.NONE, 1, "아군 깃발 체력이 절반 이하가 되면 AP +2, 전투당 1회", "T1,K2", -2, 4),
-        N("R4", "수호의 맹세", GrowthNodeType.NONE, 1, "체력 1인 아군 영웅이 처음 받는 피해 1회 무효", "K11,K13", -5, 0),
+        N("R1", "희생의 성물", GrowthNodeType.SACRIFICE_RELIC, 1, "희생 영웅이 죽으면 카드를 뽑을 더미로 되돌림, 전투당 {0}회", "S9,S10", -0.5f, -5),
+        N("R2", "선봉의 깃발", GrowthNodeType.VANGUARD_BANNER, 2, "전투 시작 시 기본 속도가 가장 높은 영웅 속도 +{0}", "D12,D13", 5, -2),
+        N("R3", "비상 보급", GrowthNodeType.EMERGENCY_SUPPLY, 2, "아군 깃발 체력이 절반 이하가 되면 AP +{0}, 전투당 1회", "T1,K2", -2, 4),
+        N("R4", "수호의 맹세", GrowthNodeType.GUARDIAN_OATH, 1, "체력 1인 아군 영웅이 처음 받는 피해 {0}회 무효", "K11,K13", -5, 0),
         N("X", "용병단 깃발", GrowthNodeType.MAX_AP, 1, "최대 AP +{0}", "R1,R2,R4", 0, 6),
     };
 

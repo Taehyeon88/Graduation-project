@@ -19,5 +19,17 @@ public enum GrowthNodeType
     DECK_SLOT = 15,           //덱 선택 슬롯
     ROLE_SPEED = 16,          //영웅 속도 (가지의 역할 영웅만)
     RETALIATE_UNLOCK = 17,    //아군 깃발 응수 해금
-    HEAL_PRAYER = 18          //회복 기도: 전투당 발동 횟수
+    HEAL_PRAYER = 18,         //회복 기도: 전투당 발동 횟수
+    SHADOW_STEP = 19,         //매복자: 빠른 발이 실패해도 얻는 속도
+    REORGANIZE = 20,          //나팔수: 라운드 종료 시 속도가 낮으면 얻는 속도
+    VANGUARD_BANNER = 21,     //덱에서 기본 속도가 가장 높은 영웅이 얻는 속도
+    DEVOTION_REWARD = 22,     //축복자: 사망 시 얻는 AP
+    LAST_PRAYER = 23,         //전도: 사망 시 아군마다 덜 회수하는 속도
+    SACRIFICE_RELIC = 24,     //희생 영웅 사망 시 카드를 뽑을 더미로, 전투당 횟수
+    VANGUARD_SHIELD = 25,     //방패병: 배치 시 같은 줄 정면의 가장 가까운 적이 잃는 공격력
+    RETALIATE_BREATH = 26,    //응수 발동 시 깃발 회복, 전투당 횟수
+    GUARDIAN_OATH = 27,       //체력이 바닥인 영웅의 피해 무효, 전투당 횟수
+    GATE_DEFENSE = 28,        //수문장: 요새화로 처음 체력을 얻을 때 얻는 공격력
+    CHARGE_ASSAULT = 29,      //기병: 배치 시 맹공 즉시 발동 횟수
+    EMERGENCY_SUPPLY = 30     //깃발 체력이 절반 이하가 되면 얻는 AP (전투당 1회)
 }

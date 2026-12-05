@@ -70,6 +70,8 @@ public class DamageSystem : Singleton<DamageSystem>
                     continue;
                 }
 
+                if (TryBlockByOath(target, dealDamageGA.Amount)) continue;
+
                 //데미지 적용 로직
                 int amountInt = DamageCaculator.GetDamage(
                         dealDamageGA.Amount,
@@ -98,7 +100,7 @@ public class DamageSystem : Singleton<DamageSystem>
             singleDodger.RemoveStatusEffect(StatusEffectType.DODGE, 1);
             if (FloatingTextSystem.Instance != null) FloatingTextSystem.Instance.ShowImmune(singleDodger, FloatingTextSystem.DodgeLabel);
         }
-        else if (dealDamageGA.Target != null)
+        else if (dealDamageGA.Target != null && !TryBlockByOath(dealDamageGA.Target, dealDamageGA.Amount))
         {
             //데미지 적용 로직
             int amountInt = DamageCaculator.GetDamage(
@@ -142,6 +144,15 @@ public class DamageSystem : Singleton<DamageSystem>
 
         VisualGridCreator.Instance.RemoveVisualGridById(killGA.Token.gameObject.GetInstanceID());
         yield return TokenSystem.Instance.Main.RemoveToken(killGA.Token);
+    }
+
+    //공용 트리 수호의 맹세: 무효가 되면 피해·피격 연출 대신 면역 표시 (피해 0은 횟수를 쓰지 않음)
+    private bool TryBlockByOath(IDamageable target, float amount)
+    {
+        if (amount <= 0 || GrowthEffectSystem.Instance == null || !GrowthEffectSystem.Instance.TryBlockDamage(target)) return false;
+
+        if (FloatingTextSystem.Instance != null) FloatingTextSystem.Instance.ShowImmune((Token)target, FloatingTextSystem.ImmuneLabel);
+        return true;
     }
 
     private void PlayDamageVFX(Vector3 position, bool isShacking = true)

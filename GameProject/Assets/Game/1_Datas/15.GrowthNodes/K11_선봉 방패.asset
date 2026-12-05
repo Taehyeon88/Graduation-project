@@ -16,10 +16,10 @@ MonoBehaviour:
   <Branch>k__BackingField: 2
   <MaxLevel>k__BackingField: 1
   <Cost>k__BackingField: 1
-  <Type>k__BackingField: 0
+  <Type>k__BackingField: 25
   <AmountPerLevel>k__BackingField: 1
   <EffectFormat>k__BackingField: "(\uBC29\uD328\uBCD1) \uBC30\uCE58 \uC2DC \uC815\uBA74
-    \uC801 \uC6A9\uBCD1\uC758 \uACF5\uACA9\uB825 -1"
+    \uC801 \uC6A9\uBCD1\uC758 \uACF5\uACA9\uB825 -{0}"
   <Prerequisites>k__BackingField:
   - Node: {fileID: 11400000, guid: 88f28fd83a6574d44b680902cd9ae9e8, type: 2}
     Level: 1

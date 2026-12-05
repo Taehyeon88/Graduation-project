@@ -2880,6 +2880,66 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7135897438596925868, guid: 9851229e58487e4449f6fa918f90a7d1, type: 3}
   m_PrefabInstance: {fileID: 1193139504}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &257948415
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 257948416}
+  - component: {fileID: 257948417}
+  m_Layer: 0
+  m_Name: GrowthEffectSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &257948416
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 257948415}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1646912783}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &257948417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 257948415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdebbbb83aea13a45a58e7a982049482, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrowthEffectSystem
+  ambusher: {fileID: 11400000, guid: fef437ba6a9e88849aeb323c20009fbb, type: 2}
+  trumpeter: {fileID: 11400000, guid: c5a4c49842d5abe4d9866a65156d3da5, type: 2}
+  blesser: {fileID: 11400000, guid: c13fc3b9cb636d748b57f80a56f05e52, type: 2}
+  evangelist: {fileID: 11400000, guid: bf2b6bbb313ae3548a64afec9e649ccd, type: 2}
+  sacrificeHeroes:
+  - {fileID: 11400000, guid: fce4f04e05cd0284590887e3afc156be, type: 2}
+  - {fileID: 11400000, guid: c13fc3b9cb636d748b57f80a56f05e52, type: 2}
+  shieldBearer: {fileID: 11400000, guid: 476d8eaa629683844b8f74e8b70214cd, type: 2}
+  gatekeeper: {fileID: 11400000, guid: 78973bcd5d1cb604aa64e87e90ee0dd1, type: 2}
+  cavalry: {fileID: 11400000, guid: 25e21709632fae3468acc2dac4f97b40, type: 2}
+  chargeTraits:
+  - {fileID: 11400000, guid: 78376f218eb262f44a30547b55bb6469, type: 2}
+  - {fileID: 11400000, guid: 71a40163341f0d440851886b7991b1fa, type: 2}
+  breathHealAmount: 1
+  oathHealth: 1
+  reorganizeMaxSpeed: 1
 --- !u!1 &262810768
 GameObject:
   m_ObjectHideFlags: 0
@@ -6126,6 +6186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5efeab7bc04212444b0beb85bcdc79f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  prayerHealAmount: 1
 --- !u!1001 &572759916
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8973,6 +9034,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf353f2626345d8459c0995088eb4082, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  retaliateBaseDamage: 1
 --- !u!1 &828841081
 GameObject:
   m_ObjectHideFlags: 0
@@ -17423,6 +17485,9 @@ MonoBehaviour:
   discardPilePoint: {fileID: 2096227538}
   arrowView: {fileID: 1566033623}
   startDrawAmount: 3
+  discountAmount: 1
+  minDiscountedCost: 1
+  placedSpeedBonus: 1
   discardDuration: 0.15
 --- !u!4 &1494503896 stripped
 Transform:
@@ -19028,6 +19093,7 @@ Transform:
   - {fileID: 2019910864}
   - {fileID: 98317113}
   - {fileID: 1238366287}
+  - {fileID: 257948416}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1649532249

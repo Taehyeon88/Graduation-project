@@ -48,6 +48,14 @@ public class Trait
         //소유자의 GA에만 반응 (Caster가 없는 GA는 모두 통과)
         if (condition.FiltersByCaster && gameAction is IHaveCaster haveCaster && haveCaster.Caster != owner) return;
         if (!condition.SubConditionIsMat(gameAction, owner)) return;
+
+        Trigger(gameAction);
+    }
+    //해당 데이터로 만든 특성인지
+    public bool IsFrom(TraitData traitData) => data == traitData;
+    //조건 판정 없이 효과 발동 (발동 횟수 상한은 적용·소모)
+    public void Trigger(GameAction gameAction)
+    {
         if (effect is ILimitedTrigger limited && limited.MaxTriggers > 0 && triggerCount >= limited.MaxTriggers) return;
 
         triggerCount++;

@@ -43,7 +43,7 @@ public class CardSystem : Singleton<CardSystem>
     private int discountsLeft;                                //공용 트리 절약: 이번 전투에 남은 배치 AP 할인 횟수
     private int speedBoostsLeft;                              //공용 트리 속도 훈련: 이번 전투에 남은 배치 시 속도 증가 횟수
 
-    public static event System.Action PilesReset;     //SetUp으로 더미가 재구성될 때 (더미 UI 갱신용)
+    public static event System.Action PilesReset;     //카드 이동 GA 없이 더미가 바뀔 때 (SetUp 재구성, 희생의 성물 — 더미 UI 갱신용)
 
     public int DrawPileCount => drawPile.Count;
     public int DiscardPileCount => discardPile.Count;
@@ -130,6 +130,18 @@ public class CardSystem : Singleton<CardSystem>
     public void AddHeroToHand(HeroData heroData)
     {
         StartCoroutine(AddHeroToHandRoutine(heroData));
+    }
+
+    //버린 더미에 있는 해당 영웅의 카드를 뽑을 더미의 임의 위치로 (버린 더미에 없으면 false)
+    public bool TryReturnToDrawPile(Hero hero)
+    {
+        Card card = discardPile.Find(c => c.Unit == hero);
+        if (card == null) return false;
+
+        discardPile.Remove(card);
+        drawPile.Insert(Random.Range(0, drawPile.Count + 1), card);
+        PilesReset?.Invoke();
+        return true;
     }
 
     //배치로 버린 더미에 간 카드를 손패로 되돌림 (주점 취소용)

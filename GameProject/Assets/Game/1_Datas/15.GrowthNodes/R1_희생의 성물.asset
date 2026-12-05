@@ -16,11 +16,11 @@ MonoBehaviour:
   <Branch>k__BackingField: 4
   <MaxLevel>k__BackingField: 1
   <Cost>k__BackingField: 3
-  <Type>k__BackingField: 0
+  <Type>k__BackingField: 24
   <AmountPerLevel>k__BackingField: 1
   <EffectFormat>k__BackingField: "\uD76C\uC0DD \uC601\uC6C5\uC774 \uC8FD\uC73C\uBA74
     \uCE74\uB4DC\uB97C \uBF51\uC744 \uB354\uBBF8\uB85C \uB418\uB3CC\uB9BC, \uC804\uD22C\uB2F9
-    1\uD68C"
+    {0}\uD68C"
   <Prerequisites>k__BackingField:
   - Node: {fileID: 11400000, guid: bf4fbd07c1244844b83254087f62ff61, type: 2}
     Level: 1

@@ -71,11 +71,16 @@ public class AllySpeedAuraEffect : TraitEffect, ISpeedAura
 
     private void Revoke(CombatantView owner)
     {
+        int reduction = GrowthEffectSystem.Instance != null ? GrowthEffectSystem.Instance.GetSpeedRevokeReduction(owner) : 0;   //공용 트리 마지막 기도
+
         foreach (var grant in speedGrants)
         {
             if (grant.Key == null) continue;   //이미 사망한 대상
 
-            ActionSystem.Instance.AddReaction(new ModifyStatGA(StatType.SPEED, -grant.Value, new() { grant.Key }, owner));
+            int amount = grant.Value - reduction;
+            if (amount <= 0) continue;
+
+            ActionSystem.Instance.AddReaction(new ModifyStatGA(StatType.SPEED, -amount, new() { grant.Key }, owner));
         }
         speedGrants.Clear();
     }
