@@ -318,7 +318,7 @@ public class GameSystem : Singleton<GameSystem>
 
         if (UISystem.Instance != null)
         {
-            UISystem.Instance.OnGameOverUI();
+            UISystem.Instance.OnGameOverUI(gameOverGA.IsTroopsExhausted);
         }
         yield return null;
     }

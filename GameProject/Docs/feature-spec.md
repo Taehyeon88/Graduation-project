@@ -17,7 +17,7 @@
 | 01 | ~~enemy_action_howto.md~~ | **(제거됨, 파일 없음)** 새 EnemyAction 추가 실전 가이드 — EnemyAction 계층과 함께 제거 |
 | 01 | [01_hero_system.md](feature-spec/01_hero_system.md) | HeroSystem 아키텍처 — 플레이어 턴 시작 훅 + 선택된 영웅 상태 관리 |
 | 02 | [02_skill_system.md](feature-spec/02_skill_system.md) | **(제거됨, 역사 기록)** SkillSystem 아키텍처 — 스킬 카드 클릭→타겟팅→효과 GameAction 위임 흐름. `Effect` 체인 설명은 참고용으로 유효 |
-| 03 | [03_wave_system.md](feature-spec/03_wave_system.md) | WaveSystem 아키텍처 — 몬스터 턴마다 카운트다운, n턴마다 웨이브 추가 생성 + 신규 몬스터 행동 자동 연산 |
+| 03 | [03_wave_system.md](feature-spec/03_wave_system.md) | WaveSystem 아키텍처 — 웨이브별 절대 생성 라운드, 적 턴에서 적 AI가 생성 위치를 정해 `SpawnWaveGA` (2026-12-07 개정) |
 | 04 | [04_card_system.md](feature-spec/04_card_system.md) | CardSystem 아키텍처 (**최소 범위 구현됨**) — 용병 카드 드로우/손패/버림 사이클 + AP로 타일에 배치 |
 | 05 | [05_trait_system.md](feature-spec/05_trait_system.md) | 특성(Trait) 시스템 — 기존 `Perk` 구조 관찰 + 용병당 최대 2개 제약 등 목표 변경 |
 | 05 | [trait.md](feature-spec/Trait/trait.md) | 특성 부품 레지스트리 — 재사용 가능한 조건·효과 목록 (`/trait` 커맨드가 가장 먼저 대조) |
@@ -32,7 +32,7 @@
 | 09 | [09_visual_grid.md](feature-spec/09_visual_grid.md) | VisualGrid — 타일 하이라이트(이동 범위·배치 구역·선택/호버). `VisualGridData` SO + `VisualGridCreator` API, **현재 전체 VG 레이어 순서표(`sortingOrder`)**, 동점·가림 등 한계 |
 | 10 | [10_cheat_mode.md](feature-spec/10_cheat_mode.md) | 치트 모드 (임시 — 제거 예정) — C 키 토글, 전투 시작 고정 드로우. 관련 코드·에셋 위치와 제거 체크리스트 |
 | 11 | [11_stage_progress.md](feature-spec/11_stage_progress.md) | **(명세 확정, 미구현)** 스테이지 진행·스테이지 선택 시스템(B안) — 해금·클리어·재도전, 별 3조건·휘장, 정보 팝업·영웅 카드 선택(기본+선택 5~8장), 선택 씬 아이콘 3상태 |
-| 12 | [12_enemy_placement_ai.md](feature-spec/12_enemy_placement_ai.md) | **(뼈대, 미구현)** 적 AI 배치 — "순서는 디자이너, 위치는 AI", 역할 프로필·칸 점수·난이도·히트맵 디버그 |
+| 12 | [12_enemy_placement_ai.md](feature-spec/12_enemy_placement_ai.md) | **(구현됨, 플레이 검증 전)** 적 AI — 적 턴 자리 비우기·깃발 막기·웨이브 생성(랜덤, 튜토리얼 고정). 칸 점수·난이도·히트맵 방향은 폐기 (2026-12-07 개정) |
 | 13 | [13_growth.md](feature-spec/13_growth.md) | **(뼈대, 미구현)** 성장 — 영웅 승급(휘장)·공용 트리(별)·키워드 연계·교체형 소문 |
 | 14 | [14_tutorial.md](feature-spec/14_tutorial.md) | 튜토리얼 시스템 (**구현됨, 48단계**) — `TutorialSystem` 단계 SO 실행·스포트라이트·입력 잠금·UI 공개, 전투 시나리오 고정(덱·치명타·주사위), 결과·공용 트리·승급·스테이지 진입 단계, 기존 코드 변경 목록, 스테이지 런처 숏컷, 기획서와의 차이 |
 | 15 | [15_save_system.md](feature-spec/15_save_system.md) | 세이브 시스템 (**구현됨**) — `SaveSystem`·`SaveCatalog`, `save.json` 저장 대상·시점, 시작 화면 이어하기 팝업, 복원 순서, 운영 규칙(카탈로그 갱신), 알려진 한계·미해결(승급 기록 유실 보고) |

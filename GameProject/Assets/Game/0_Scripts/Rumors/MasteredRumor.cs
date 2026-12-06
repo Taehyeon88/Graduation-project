@@ -18,6 +18,7 @@ public class MasteredRumor : Rumor
     private void TurnGAPostReaction(TurnGA turnGA)
     {
         if (turnGA.Type != TurnType.Enemy) return;
+        if (TurnSystem.Instance.CurrentTurn_Number == 0) return;   //0라운드 적 턴은 라운드 종료 효과 제외
 
         ActionSystem.Instance.AddReaction(new RefillAPGA(apAmount));
     }

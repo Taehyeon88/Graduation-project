@@ -16,8 +16,9 @@ public class UISystem : Singleton<UISystem>
     }
 
     //게임 종료
-    public void OnGameOverUI()
+    public void OnGameOverUI(bool isTroopsExhausted = false)
     {
+        gameOverUI.SetReason(isTroopsExhausted);
         gameOverUI.gameObject.SetActive(true);
     }
 

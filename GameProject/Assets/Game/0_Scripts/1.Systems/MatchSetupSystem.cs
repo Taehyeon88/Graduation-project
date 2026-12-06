@@ -53,8 +53,7 @@ public class MatchSetupSystem : MonoBehaviour
             stageData.waveData.WavePerEnemyCount.ToArray(),
             stageData.waveData.WaveTurnIntervals.ToArray(),
             stageData.waveData.SpawnLines
-            );
-        WaveSystem.Instance.SetUpFirstEnemys();
+            );   //1웨이브는 StartBattle 직후 0라운드 적 턴에서 적 AI가 생성
 
         //4.2 용병대장/적 세력 깃발 View 생성 (그리드 밖)
         tokenSetup.SetUpHeroCaptain(GameSystem.Instance.HeroCaptainData);

@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
@@ -35,17 +36,24 @@ public class TurnSystem : Singleton<TurnSystem>
 
     private IEnumerator TurnGAPerformer(TurnGA turnGA)
     {
-        //게임 시작 턴 시작 이후, 플레이어 턴 시작
+        //게임 시작 턴 시작 이후, 0라운드 적 턴 시작 (끝나면 플레이어 턴)
         if (turnGA.Type == TurnType.StartBattle)
         {
-            TurnGA playerTurnGA = new(TurnType.Player);
-            ActionSystem.Instance.AddReaction(playerTurnGA);
+            TurnGA enemyTurnGA = new(TurnType.Enemy);
+            ActionSystem.Instance.AddReaction(enemyTurnGA);
         }
         else if (turnGA.Type == TurnType.Enemy)
         {
-            Tween direct = turnPopUpUI.GetTurnPopUpTween(TurnType.Enemy, currentTurnNumber);   //턴 팝업 연출
-            direct?.Restart();
-            yield return direct?.WaitForCompletion();
+            if (currentTurnNumber > 0)   //0라운드 적 턴은 팝업 생략
+            {
+                Tween direct = turnPopUpUI.GetTurnPopUpTween(TurnType.Enemy, currentTurnNumber);   //턴 팝업 연출
+                direct?.Restart();
+                yield return direct?.WaitForCompletion();
+            }
+
+            //적 AI 단계를 순서대로 큐잉 (자리 비우기 → 깃발 막기 → 생성 → 깃발 막기)
+            foreach (EnemyAIStep step in Enum.GetValues(typeof(EnemyAIStep)))
+                ActionSystem.Instance.AddReaction(new EnemyAIStepGA(step));
         }
         else if (turnGA.Type == TurnType.Player)
         {
@@ -58,7 +66,7 @@ public class TurnSystem : Singleton<TurnSystem>
 
             if (IsTroopsExhausted())   //병력 소진 패배: 이후 플레이어 턴 진행 없이 종료
             {
-                ActionSystem.Instance.AddReaction(new GameOverGA());
+                ActionSystem.Instance.AddReaction(new GameOverGA(true));
                 yield break;
             }
 

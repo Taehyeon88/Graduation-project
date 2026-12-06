@@ -11,7 +11,7 @@
 | `--- UI ---` | 6 | Canvas 전체 |
 | `--- VIEWS ---` | 2 | 토큰 월드 뷰 · VFX |
 | `--- SYSTEMS ---` | 18 | 전투/스킬 처리 Singleton System |
-| `--- PROCESSORS ---` | 3 | 상태 없이 GA만 처리하는 `~Processor` |
+| `--- PROCESSORS ---` | 4 | 상태 없이 GA만 처리하는 `~Processor` |
 | `--- CREATORS ---` | 3 | 생성 담당(`4.Creators/`와 1:1 대응) |
 | `--- MANAGERS ---` | 10 | 그 외 전역 매니저 |
 | `--- INTERACTIONS ---` | 2 | 입력 처리 |
@@ -68,12 +68,13 @@
 | FloatingTextSystem | FloatingTextSystem | 피해 수치·피해면역·회피 플로팅 텍스트. `textPrefab`에 `UI/FloatingText.prefab` 연결, 색·높이·시간 값은 인스펙터 |
 | StarSystem | StarSystem | 별 조건 판정용 기록(몬스터 처치·카드 배치), 승리 시 ★1~★3 판정. 인스펙터 연결 없음 |
 
-### `--- PROCESSORS ---` (3개)
+### `--- PROCESSORS ---` (4개)
 | GameObject | 컴포넌트 |
 |---|---|
 | CardComboProcessors | `AttackEnemyProcessor`, `SplashProcessor` |
 | EffectProcessor | `EffectProcessor` |
 | KnockBackProcessor | `KnockBackProcessor` |
+| EnemyAIProcessor | `EnemyAIProcessor` (2026-12-07 추가, GameDemoScene) |
 
 `--- SYSTEMS ---`에서 분리된 카테고리 — 4절 참고.
 
@@ -149,3 +150,4 @@
 - 다른 씬 메모 (이 문서 조사 범위 밖): StageScene `--- UI ---`에 `StageInfo Canvas`(스테이지 정보 팝업, `StageInfoPopupUI`) 추가 — 상세는 `feature-spec/11_stage_progress.md` 3-1.
 - StageScene 영웅 승급 (2026-11-16): `--- SYSTEMS ---/PromotionSystem`(`PromotionSystem`), `--- UI ---/Promotion Canvas`(`PromotionUI`, Canvas sortingOrder 90 — StageInfo Canvas(100) 아래. 자식: 좌하단 `OpenButton`("영웅 관리"), `Panel`(기본 비활성) 아래 `Window`·`HeroButtonTemplate`·`ChoicePanel`(+`OptionTemplate`)·`ConfirmPanel`). `StageSelectSystem.promotionUI`에 연결 — 상세는 `feature-spec/13_growth.md` §5.
 - StageScene 공용 트리 (2026-11-17): `--- SYSTEMS ---/GrowthNodeSystem`(`GrowthNodeSystem`, `nodes`에 노드 에셋 27개), `--- UI ---/GrowthNode Canvas`(`GrowthNodeUI`, Canvas sortingOrder 90 — Promotion Canvas 바로 아래. 자식: 좌하단 `OpenButton`("공용 트리", "영웅 관리" 오른쪽), `Panel`(기본 비활성) 아래 `Window`(`Title`·`StarsText`·`ResetButton`·`CloseButton`·`Tree`(`Lines`+`LineTemplate`·`Headquarters`·`Node_코드` 27개)·`InfoPanel`)·`ConfirmPanel`). `StageSelectSystem.growthNodeUI`에 연결 — 상세는 `feature-spec/13_growth.md` §6.
+- GameDemoScene 적 AI·웨이브 HUD·패배 사유 (2026-12-07): `--- PROCESSORS ---/EnemyAIProcessor`(`EnemyAIProcessor`), `--- UI ---` 안 `TurnOrderUI`와 같은 부모 아래 `WaveInfoUI`(`WaveInfoUI`+TMP, 앵커 우측 중앙 y -245, `waveText` 자기 TMP 연결), `GameOverUI/ReasonText`(TMP, `GameOverUI.reasonText`에 연결). 씬 YAML을 직접 편집해 추가했으므로 에디터에서 위치·색 확인 필요.

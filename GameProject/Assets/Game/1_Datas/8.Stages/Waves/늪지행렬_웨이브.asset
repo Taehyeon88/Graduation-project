@@ -21,5 +21,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c91b92b77b2874441be017b8e4ac91d6, type: 2}
   - {fileID: 11400000, guid: ba84b55c68a5f804983b8d2259cb4801, type: 2}
   <WavePerEnemyCount>k__BackingField: 02000000010000000200000001000000
-  <WaveTurnIntervals>k__BackingField: 00000000010000000100000001000000
+  <WaveTurnIntervals>k__BackingField: 00000000010000000200000002000000
   <SpawnLines>k__BackingField: 010000000200000003000000000000000200000001000000

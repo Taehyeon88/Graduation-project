@@ -441,7 +441,7 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
     private void TurnGAPostReaction(TurnGA turnGA)
     {
         if (turnGA.Type == TurnType.Player) Fire(TutorialTrigger.PlayerTurnStart);
-        else if (turnGA.Type == TurnType.Enemy) Fire(TutorialTrigger.EnemyTurnEnd);
+        else if (turnGA.Type == TurnType.Enemy && TurnSystem.Instance.CurrentTurn_Number > 0) Fire(TutorialTrigger.EnemyTurnEnd);
     }
 
     private void AutoBattleTurnGAPreReaction(AutoBattleTurnGA ga) => TryAdvance(TutorialAdvance.TurnEnd);
