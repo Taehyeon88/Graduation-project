@@ -24,7 +24,7 @@ public class PromotionUI : MonoBehaviour
     [SerializeField] private Button openButton;   //화면 열기 (항상 표시)
     [SerializeField] private GameObject panel;
     [SerializeField] private Button closeButton;
-    [SerializeField] private Button dimButton;    //창 바깥 어두운 막 (누르면 닫기)
+    [SerializeField] private Button[] lockedOpenButtons;   //승급 화면이 열려 있는 동안 비활성화할 다른 화면의 열기 버튼 (공용 트리)
     [SerializeField] private TMP_Text insigniaText;   //보유 휘장 숫자
 
     [Header("보유 영웅 목록")]
@@ -36,6 +36,7 @@ public class PromotionUI : MonoBehaviour
     [SerializeField] private float heroSelectedFramePadding = 5f;   //(선택 틀 450×102, 바깥 파란 빛 포함)
 
     [Header("영웅 상세")]
+    [SerializeField] private Image heroPortraitImage;   //큰 초상 칸 안의 그림 (그림이 없으면 숨김)
     [SerializeField] private TMP_Text heroNameText;
     [SerializeField] private TMP_Text levelText;    //"n/2"
     [SerializeField] private TMP_Text attackText;
@@ -73,6 +74,9 @@ public class PromotionUI : MonoBehaviour
     [SerializeField] private Button confirmButton;
     [SerializeField] private Button confirmCancelButton;
 
+    private const string RowPortraitArtPath = "Portrait/Art";   //영웅 줄 템플릿 안: 초상 칸의 그림
+    private const string RowQuestionPath = "Question";          //영웅 줄 템플릿 안: 그림이 없을 때 "?"
+
     public bool IsOpen => panel.activeSelf;
 
     private readonly List<Button> heroButtons = new();     //복제한 영웅 버튼 (리스너는 ClearSpawned에서 해제)
@@ -96,7 +100,6 @@ public class PromotionUI : MonoBehaviour
     {
         openButton.onClick.AddListener(Open);
         closeButton.onClick.AddListener(Close);
-        dimButton.onClick.AddListener(Close);
         promoteButton.onClick.AddListener(OpenChoice);
         choiceCancelButton.onClick.AddListener(CloseChoice);
         confirmButton.onClick.AddListener(ConfirmPromote);
@@ -107,12 +110,15 @@ public class PromotionUI : MonoBehaviour
     {
         openButton.onClick.RemoveListener(Open);
         closeButton.onClick.RemoveListener(Close);
-        dimButton.onClick.RemoveListener(Close);
         promoteButton.onClick.RemoveListener(OpenChoice);
         choiceCancelButton.onClick.RemoveListener(CloseChoice);
         confirmButton.onClick.RemoveListener(ConfirmPromote);
         confirmCancelButton.onClick.RemoveListener(CloseConfirm);
-        if (IsOpen) Promotion.Promoted -= OnPromoted;
+        if (IsOpen)
+        {
+            Promotion.Promoted -= OnPromoted;
+            SetLockedOpenButtons(true);
+        }
     }
 
     //Publics
@@ -123,6 +129,7 @@ public class PromotionUI : MonoBehaviour
         Promotion.Promoted += OnPromoted;
         selectedHero = Promotion.GetOwnedHeroes().FirstOrDefault();
         panel.SetActive(true);
+        SetLockedOpenButtons(false);
         Refresh();
     }
 
@@ -135,9 +142,15 @@ public class PromotionUI : MonoBehaviour
         CloseChoice();
         ClearSpawned(heroButtons);
         panel.SetActive(false);
+        SetLockedOpenButtons(true);
     }
 
     //Privates
+    private void SetLockedOpenButtons(bool interactable)
+    {
+        foreach (Button button in lockedOpenButtons) button.interactable = interactable;
+    }
+
     private void Refresh()
     {
         insigniaText.SetText(Game.Insignias.ToString());
@@ -152,6 +165,11 @@ public class PromotionUI : MonoBehaviour
         {
             Button button = Spawn(heroButtonTemplate, heroListContent, heroButtons);
             button.GetComponentInChildren<TMP_Text>(true).SetText(heroData.Name);
+
+            Image art = button.transform.Find(RowPortraitArtPath).GetComponent<Image>();
+            art.sprite = heroData.Sprite;
+            art.enabled = heroData.Sprite != null;
+            button.transform.Find(RowQuestionPath).gameObject.SetActive(heroData.Sprite == null);
 
             bool isSelected = heroData == selectedHero;
             Image frame = (Image)button.targetGraphic;
@@ -177,6 +195,7 @@ public class PromotionUI : MonoBehaviour
         Hero hero = selectedHero != null ? Game.Deck.FirstOrDefault(h => h.Data == selectedHero) : null;
         if (hero == null)
         {
+            heroPortraitImage.enabled = false;
             heroNameText.SetText("보유 영웅 없음");
             levelText.SetText("");
             attackText.SetText("");
@@ -192,6 +211,8 @@ public class PromotionUI : MonoBehaviour
         }
 
         HeroPromotion promotion = Game.GetPromotion(selectedHero);
+        heroPortraitImage.sprite = selectedHero.Sprite;
+        heroPortraitImage.enabled = selectedHero.Sprite != null;
         heroNameText.SetText(selectedHero.Name);
         levelText.SetText($"{promotion.Level}/{PromotionSystem.MaxLevel}");
         attackText.SetText(hero.Damage.ToString());
