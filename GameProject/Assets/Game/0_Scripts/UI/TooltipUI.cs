@@ -71,6 +71,7 @@ public class TooltipUI : MonoBehaviour
         showTime = Time.unscaledTime;
 
         gameObject.SetActive(true);
+        transform.SetAsLastSibling();   //같은 캔버스의 상시 말풍선 등 다른 툴팁보다 항상 위에 그림
         Apply(content);
         LayoutRebuilder.ForceRebuildLayoutImmediate(body);
         canvasGroup.alpha = isLabel ? 0f : 1f;

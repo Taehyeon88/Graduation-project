@@ -10,6 +10,7 @@ using UnityEngine.UI;
 public class GrowthNodeUI : MonoBehaviour
 {
     [SerializeField] private Button openButton;   //화면 열기 (항상 표시)
+    [SerializeField] private Button[] lockedOpenButtons;   //공용 트리 화면이 열려 있는 동안 비활성화할 다른 화면의 열기 버튼 (영웅 승급)
     [SerializeField] private GameObject panel;
     [SerializeField] private Button closeButton;
     [SerializeField] private TMP_Text starsText;
@@ -85,7 +86,11 @@ public class GrowthNodeUI : MonoBehaviour
             slot.HoverEntered -= OnSlotHoverEntered;
             slot.HoverExited -= OnSlotHoverExited;
         }
-        if (IsOpen) Growth.Changed -= Refresh;
+        if (IsOpen)
+        {
+            Growth.Changed -= Refresh;
+            SetLockedOpenButtons(true);
+        }
     }
 
     //Publics
@@ -95,6 +100,7 @@ public class GrowthNodeUI : MonoBehaviour
 
         Growth.Changed += Refresh;
         panel.SetActive(true);
+        SetLockedOpenButtons(false);
         if (lines.Count == 0) CreateLines();
         hoveredSlot = null;
         Refresh();
@@ -107,9 +113,15 @@ public class GrowthNodeUI : MonoBehaviour
         Growth.Changed -= Refresh;
         CloseConfirm();
         panel.SetActive(false);
+        SetLockedOpenButtons(true);
     }
 
     //Privates
+    private void SetLockedOpenButtons(bool interactable)
+    {
+        foreach (Button button in lockedOpenButtons) button.interactable = interactable;
+    }
+
     private void Refresh()
     {
         starsText.SetText($"남은 별 {Growth.AvailableStars}  /  획득 {GameSystem.Instance.Stars}");

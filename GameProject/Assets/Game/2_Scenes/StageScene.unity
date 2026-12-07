@@ -24387,6 +24387,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrowthNodeUI
   openButton: {fileID: 941101969}
+  lockedOpenButtons:
+  - {fileID: 953014032}
   panel: {fileID: 577802595}
   closeButton: {fileID: 1757096441}
   starsText: {fileID: 473299541}
