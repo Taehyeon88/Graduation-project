@@ -51,7 +51,7 @@ Assets/Game/
 ├─ PlayerSkills/           # PlayerSkill(Models/) 서브클래스 — PlayerSkillData가 [SerializeReference]로 조립: SharpDagger
 ├─ StarConditions/         # StarCondition(Models/) 서브클래스 — StageData.SpecialStarCondition(★3)이 [SerializeReference]로 조립: RoundLimit / WithoutHero / BaseHeroesOnly / KillEnemy (~StarCondition)
 ├─ SubSystems/             # Singleton 파사드가 위임하는 실행 컴포넌트(TokenMainAPI/TokenServiceAPI/TokenSetup, GridSelector, TooltipTrigger)
-├─ UI/                     # 화면별 UI 컴포넌트(~UI 접미사, SkillsUI/StatusEffectsUI/TurnPopUpUI/TavernUI/RumorSelectUI/RumorSlotUI/DeckViewUI/PromotionUI/GrowthNodeUI·GrowthNodeSlotUI, 전투 HUD: APUI/TurnOrderUI/WaveInfoUI/StarConditionUI/CardFaceUI(카드 앞면 공용)/GraphicTinter(비활성 #9A9A9A 곱 틴트) 등) + AudioMixerController
+├─ UI/                     # 화면별 UI 컴포넌트(~UI 접미사, SkillsUI/StatusEffectsUI/TurnPopUpUI/TavernUI/RumorSelectUI/RumorSlotUI/DeckViewUI/PromotionUI/GrowthNodeUI·GrowthNodeSlotUI, 전투 HUD: APUI/TurnOrderUI/WaveInfoUI/StarConditionUI/CardFaceUI(카드 앞면 공용)/GraphicTinter(비활성 #9A9A9A 곱 틴트), 공용 툴팁: TooltipUI/PinnedTooltipUI/TooltipContent, TopBarLayoutUI(씬별 상단 바 전환) 등) + AudioMixerController
 └─ GameSystem.cs           # 메타 상태(골드/스테이지/영웅 로스터) 전담 Singleton(상세는 convention.md 6절)
 ```
 
@@ -91,7 +91,7 @@ Assets/Game/
 | `Isometrics/` | 4 | `Grid_Tile`, `Side_Tile`, `TestWorld_1`, `TileVisual` |
 | `Models/` | 3 | `EnemyModel`, `HeroModel`, `WallModel` |
 | `Projections/` | 2 | `RatGeneral_Stone`, `Skeleton_BoneArrow` |
-| `UI/` | 12 | `CaptainDetailsUI`(호버한 용병대장 정보 패널), `DisPlayUI`, `FloatingText`(피해 수치 등 월드 공간 3D TMP, `FloatingTextSystem`이 풀링), `GameClearUI`(승리 패널·별 결과·확인 → 스테이지 선택), `CurrencyUI`(상단 별·휘장 표시), `StageInfoPopupUI`·`HeroCardSlotUI`(스테이지 정보 팝업·영웅 카드 선택), `EnemyFlagDetailsUI`(호버한 적 세력 깃발 정보 패널), `EnemyUI`, `SettingUI`, `StatusEffectUI`, `StatusEffectUIAtWorld`, `TerrainDetailsUI`(호버한 지형지물·장애물 정보 패널), `TokenDetailsUI`(호버한 영웅·몬스터 정보 패널), `TraitUI` |
+| `UI/` | 14 | `CaptainDetailsUI`(호버한 용병대장 정보 패널), `DisPlayUI`, `FloatingText`(피해 수치 등 월드 공간 3D TMP, `FloatingTextSystem`이 풀링), `GameClearUI`(승리 패널·별 결과·확인 → 스테이지 선택), `CurrencyUI`(상단 별·휘장 표시), `StageInfoPopupUI`·`HeroCardSlotUI`(스테이지 정보 팝업·영웅 카드 선택), `EnemyFlagDetailsUI`(호버한 적 세력 깃발 정보 패널), `EnemyUI`, `SettingUI`, `StatusEffectUI`, `StatusEffectUIAtWorld`, `TerrainDetailsUI`(호버한 지형지물·장애물 정보 패널), `TokenDetailsUI`(호버한 영웅·몬스터 정보 패널), `TraitUI`, `Tooltip`(공용 툴팁 — `TooltipUI`), `PinnedTooltip`(스테이지 선택 상시 말풍선 — `PinnedTooltipUI`) |
 | `Views/` | 15 | `ArrowView`, `CardArrowView`(카드 → 마우스 화살), `CardView`, `CardViewInPile`, `CombatantViewBase`, `EnemyFlagView`(적 코어), `EnemyView`, `HeroCaptainView`(아군 코어·용병대장), `HeroPreView`, `HeroView`, `ObstacleView`(파괴 가능 장애물), `PopUp_Text_View`, `ProjectionView`, `SkillView`, `TerrainView`(발판 타일) |
 
 ## 5. `4_Medias/` — 스프라이트/이미지 (98개 png)
@@ -99,8 +99,9 @@ Assets/Game/
 | 폴더 | 개수 | 비고 |
 |---|---|---|
 | `1.Samples/` | 9 | 초기 샘플용 영웅/몬스터 아이콘 |
-| `2.HUDUI/` | 35 (+ `BattleHUD/` 56) | 가장 큰 폴더 — HUD/UI 스프라이트(그리드 아이콘, 코인 등). `BattleHUD/{Frames,Buttons,Icons}`는 2026-12-07 전투 HUD 교체용 2x PNG(PPU 200, 9-slice 대상은 Sliced) — 원본·가이드는 repo 밖 `Art/BattleHUD/`(README·layout.json) |
+| `2.HUDUI/` | 35 (+ `BattleHUD/` 56) | 가장 큰 폴더 — HUD/UI 스프라이트(그리드 아이콘, 코인 등). `BattleHUD/{Frames,Buttons,Icons}`는 2026-12-07 전투 HUD 교체용 2x PNG(PPU 200, 9-slice 대상은 Sliced) — 원본·가이드는 repo 밖 `Art/BattleHUD/`(README·layout.json). `HeroPromote/{Frames,Buttons,Icons}`는 2026-12-07 영웅 승급 창 교체용 2x PNG 25개(같은 임포트 규칙) — 가이드 `Art/HeroPromote/` |
 | `3.Skills/` | 3 | 스킬 아이콘 |
+| `UI/` | 40 | **UI 리소스 신규 위치(2026-12-07 사용자 지정: UI 리소스는 `4_Medias/UI/` 아래, 화면별 하위 폴더)**. `StageSelect/{Map,Blocks,Props,Frames,Buttons,Icons}`(스테이지 선택 2x PNG — 월드 스프라이트(Blocks·Props·marker_*)는 PPU ≈105.37·pivot 지정, UI 스프라이트는 PPU 200·9-slice), `Tooltip/`(툴팁 카드·라벨·화살표 4방향·라벨 화살표 — 임시 아트, 코드로 생성). 원본·가이드는 repo 밖 `Art/StageSelect/`. 기존 `2.HUDUI/BattleHUD`는 이동 여부 미정 |
 | `Enemies/` | 5 | 몬스터 스프라이트 |
 | `Heroes/Core/` | 2 | 코어 스프라이트 — `영웅 대장`(용병대장), `적 진영 깃발`(적 코어). `Heroes/` 루트는 영웅 스프라이트 |
 | `Projections/` | 2 | 투사체 스프라이트 |

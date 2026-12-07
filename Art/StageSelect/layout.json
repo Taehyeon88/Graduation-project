@@ -1,0 +1,1186 @@
+{
+ "screen": [
+  1920,
+  1080
+ ],
+ "background": "#41443E",
+ "note": "배열 순서 = 그리기 순서. x,y = 1x 이미지 왼쪽 위. pivot = 1x 이미지 안 기준점(px).",
+ "assets": {
+  "map_stage_base": {
+   "folder": "Map",
+   "size1x": [
+    1126,
+    876
+   ],
+   "size2x": [
+    2252,
+    1752
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "marker_stage_open": {
+   "folder": "Map",
+   "size1x": [
+    66,
+    167
+   ],
+   "size2x": [
+    132,
+    334
+   ],
+   "border1x": null,
+   "pivot1x": [
+    33,
+    157
+   ]
+  },
+  "marker_stage_locked": {
+   "folder": "Map",
+   "size1x": [
+    66,
+    167
+   ],
+   "size2x": [
+    132,
+    334
+   ],
+   "border1x": null,
+   "pivot1x": [
+    33,
+    157
+   ]
+  },
+  "marker_cart": {
+   "folder": "Map",
+   "size1x": [
+    159,
+    186
+   ],
+   "size2x": [
+    318,
+    372
+   ],
+   "border1x": null,
+   "pivot1x": [
+    71,
+    161
+   ]
+  },
+  "tooltip_stage": {
+   "folder": "Frames",
+   "size1x": [
+    245,
+    58
+   ],
+   "size2x": [
+    490,
+    116
+   ],
+   "border1x": [
+    28,
+    27,
+    27,
+    31
+   ],
+   "pivot1x": null
+  },
+  "tooltip_tail": {
+   "folder": "Frames",
+   "size1x": [
+    27,
+    16
+   ],
+   "size2x": [
+    54,
+    32
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "pill_topbar_stage": {
+   "folder": "Frames",
+   "size1x": [
+    192,
+    62
+   ],
+   "size2x": [
+    384,
+    124
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "slot_relic": {
+   "folder": "Frames",
+   "size1x": [
+    78,
+    83
+   ],
+   "size2x": [
+    156,
+    166
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "badge_count": {
+   "folder": "Frames",
+   "size1x": [
+    35,
+    34
+   ],
+   "size2x": [
+    70,
+    68
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "btn_nav": {
+   "folder": "Frames",
+   "size1x": [
+    238,
+    91
+   ],
+   "size2x": [
+    476,
+    182
+   ],
+   "border1x": [
+    25,
+    25,
+    25,
+    30
+   ],
+   "pivot1x": null
+  },
+  "btn_settings": {
+   "folder": "Buttons",
+   "size1x": [
+    58,
+    62
+   ],
+   "size2x": [
+    116,
+    124
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "icon_emblem_38": {
+   "folder": "Icons",
+   "size1x": [
+    30,
+    36
+   ],
+   "size2x": [
+    60,
+    72
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "icon_star_filled_38": {
+   "folder": "Icons",
+   "size1x": [
+    36,
+    34
+   ],
+   "size2x": [
+    72,
+    68
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "icon_star_empty_24": {
+   "folder": "Icons",
+   "size1x": [
+    24,
+    23
+   ],
+   "size2x": [
+    48,
+    46
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "icon_relic_cloak_58": {
+   "folder": "Icons",
+   "size1x": [
+    50,
+    54
+   ],
+   "size2x": [
+    100,
+    108
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "icon_hero_44": {
+   "folder": "Icons",
+   "size1x": [
+    34,
+    34
+   ],
+   "size2x": [
+    68,
+    68
+   ],
+   "border1x": null,
+   "pivot1x": null
+  },
+  "icon_tree_44": {
+   "folder": "Icons",
+   "size1x": [
+    40,
+    41
+   ],
+   "size2x": [
+    80,
+    82
+   ],
+   "border1x": null,
+   "pivot1x": null
+  }
+ },
+ "instances": [
+  {
+   "asset": "map_stage_base",
+   "x": 617,
+   "y": 110
+  },
+  {
+   "asset": "marker_stage_locked",
+   "x": 1547,
+   "y": 15
+  },
+  {
+   "asset": "marker_stage_locked",
+   "x": 1387,
+   "y": 243
+  },
+  {
+   "asset": "marker_stage_locked",
+   "x": 1067,
+   "y": 357
+  },
+  {
+   "asset": "marker_stage_open",
+   "x": 907,
+   "y": 585
+  },
+  {
+   "asset": "marker_cart",
+   "x": 709,
+   "y": 691
+  },
+  {
+   "asset": "tooltip_stage",
+   "x": 817,
+   "y": 523
+  },
+  {
+   "asset": "icon_star_empty_24",
+   "x": 966,
+   "y": 537
+  },
+  {
+   "asset": "icon_star_empty_24",
+   "x": 992,
+   "y": 537
+  },
+  {
+   "asset": "icon_star_empty_24",
+   "x": 1018,
+   "y": 537
+  },
+  {
+   "asset": "tooltip_tail",
+   "x": 926,
+   "y": 571
+  },
+  {
+   "asset": "btn_settings",
+   "x": 19,
+   "y": 29
+  },
+  {
+   "asset": "pill_topbar_stage",
+   "x": 87,
+   "y": 29
+  },
+  {
+   "asset": "icon_emblem_38",
+   "x": 107,
+   "y": 40
+  },
+  {
+   "asset": "icon_star_filled_38",
+   "x": 194,
+   "y": 40
+  },
+  {
+   "asset": "slot_relic",
+   "x": 25,
+   "y": 123
+  },
+  {
+   "asset": "icon_relic_cloak_58",
+   "x": 39,
+   "y": 136
+  },
+  {
+   "asset": "badge_count",
+   "x": 75,
+   "y": 175
+  },
+  {
+   "asset": "btn_nav",
+   "x": 25,
+   "y": 959
+  },
+  {
+   "asset": "btn_nav",
+   "x": 279,
+   "y": 959
+  },
+  {
+   "asset": "icon_hero_44",
+   "x": 58,
+   "y": 981
+  },
+  {
+   "asset": "icon_tree_44",
+   "x": 309,
+   "y": 978
+  }
+ ],
+ "stages": [
+  {
+   "stage": 1,
+   "pivot": [
+    940,
+    742
+   ],
+   "state": "open"
+  },
+  {
+   "stage": 2,
+   "pivot": [
+    1100,
+    514
+   ],
+   "state": "locked"
+  },
+  {
+   "stage": 3,
+   "pivot": [
+    1420,
+    400
+   ],
+   "state": "locked"
+  },
+  {
+   "stage": 4,
+   "pivot": [
+    1580,
+    172
+   ],
+   "state": "locked"
+  }
+ ],
+ "cart": {
+  "pivot": [
+   780,
+   852
+  ]
+ },
+ "tooltipOffsetFromFlagPivot": {
+  "body": [
+   -123,
+   -219
+  ],
+  "tail": [
+   -14,
+   -171
+  ]
+ },
+ "mapBlocks": {
+  "blockSize1x": [
+   166,
+   192
+  ],
+  "pivot1x": [
+   83,
+   60
+  ],
+  "centerFormula": "x=1500+(a-b)*80, y=113+(a+b)*57",
+  "drawOrder": "a+b ascending, then props by pivot y",
+  "blocks": [
+   {
+    "name": "block_01_grass",
+    "conn": []
+   },
+   {
+    "name": "block_02_path_straight_ne_sw",
+    "conn": [
+     "NE",
+     "SW"
+    ]
+   },
+   {
+    "name": "block_03_path_straight_nw_se",
+    "conn": [
+     "NW",
+     "SE"
+    ]
+   },
+   {
+    "name": "block_04_path_corner_ne_se",
+    "conn": [
+     "NE",
+     "SE"
+    ]
+   },
+   {
+    "name": "block_05_path_corner_nw_sw",
+    "conn": [
+     "NW",
+     "SW"
+    ]
+   },
+   {
+    "name": "block_06_path_corner_ne_nw",
+    "conn": [
+     "NE",
+     "NW"
+    ]
+   },
+   {
+    "name": "block_07_path_corner_se_sw",
+    "conn": [
+     "SE",
+     "SW"
+    ]
+   },
+   {
+    "name": "block_08_path_end_ne",
+    "conn": [
+     "NE"
+    ]
+   },
+   {
+    "name": "block_09_path_end_sw",
+    "conn": [
+     "SW"
+    ]
+   },
+   {
+    "name": "block_10_path_end_nw",
+    "conn": [
+     "NW"
+    ]
+   },
+   {
+    "name": "block_11_path_end_se",
+    "conn": [
+     "SE"
+    ]
+   },
+   {
+    "name": "block_12_grass_with_tuft",
+    "conn": [],
+    "prop": "prop_grass_tuft",
+    "propOffsetFromCenter1x": [
+     -10,
+     4
+    ]
+   },
+   {
+    "name": "block_13_grass_with_bush",
+    "conn": [],
+    "prop": "prop_bush",
+    "propOffsetFromCenter1x": [
+     0,
+     8
+    ]
+   },
+   {
+    "name": "block_14_grass_with_rock",
+    "conn": [],
+    "prop": "prop_rock",
+    "propOffsetFromCenter1x": [
+     -10,
+     6
+    ]
+   }
+  ],
+  "cells": [
+   {
+    "a": 0,
+    "b": 1,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 0,
+    "block": "block_09_path_end_sw"
+   },
+   {
+    "a": 0,
+    "b": 2,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 1,
+    "block": "block_02_path_straight_ne_sw"
+   },
+   {
+    "a": 2,
+    "b": 0,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 0,
+    "b": 3,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "block": "block_04_path_corner_ne_se"
+   },
+   {
+    "a": 2,
+    "b": 1,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 0,
+    "b": 4,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 3,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 2,
+    "b": 2,
+    "block": "block_05_path_corner_nw_sw"
+   },
+   {
+    "a": 0,
+    "b": 5,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 4,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "block": "block_02_path_straight_ne_sw"
+   },
+   {
+    "a": 0,
+    "b": 6,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 5,
+    "block": "block_07_path_corner_se_sw"
+   },
+   {
+    "a": 2,
+    "b": 4,
+    "block": "block_02_path_straight_ne_sw"
+   },
+   {
+    "a": 3,
+    "b": 3,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 0,
+    "b": 7,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 6,
+    "block": "block_02_path_straight_ne_sw"
+   },
+   {
+    "a": 2,
+    "b": 5,
+    "block": "block_06_path_corner_ne_nw"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 0,
+    "b": 8,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 7,
+    "block": "block_02_path_straight_ne_sw"
+   },
+   {
+    "a": 2,
+    "b": 6,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 3,
+    "b": 5,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 0,
+    "b": 9,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 8,
+    "block": "block_04_path_corner_ne_se"
+   },
+   {
+    "a": 2,
+    "b": 7,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 3,
+    "b": 6,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 9,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 2,
+    "b": 8,
+    "block": "block_05_path_corner_nw_sw"
+   },
+   {
+    "a": 3,
+    "b": 7,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 10,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 2,
+    "b": 9,
+    "block": "block_02_path_straight_ne_sw"
+   },
+   {
+    "a": 3,
+    "b": 8,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 1,
+    "b": 11,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 2,
+    "b": 10,
+    "block": "block_02_path_straight_ne_sw"
+   },
+   {
+    "a": 3,
+    "b": 9,
+    "block": "block_01_grass"
+   },
+   {
+    "a": 2,
+    "b": 11,
+    "block": "block_08_path_end_ne"
+   },
+   {
+    "a": 3,
+    "b": 10,
+    "block": "block_01_grass"
+   }
+  ],
+  "props": [
+   {
+    "asset": "prop_grass_tuft",
+    "tile": [
+     0,
+     1
+    ],
+    "offset": [
+     -22,
+     4
+    ],
+    "pivotScreen": [
+     1398,
+     174
+    ]
+   },
+   {
+    "asset": "prop_grass_tuft",
+    "tile": [
+     2,
+     0
+    ],
+    "offset": [
+     -22,
+     14
+    ],
+    "pivotScreen": [
+     1638,
+     241
+    ]
+   },
+   {
+    "asset": "prop_grass_tuft",
+    "tile": [
+     1,
+     3
+    ],
+    "offset": [
+     -10,
+     4
+    ],
+    "pivotScreen": [
+     1330,
+     345
+    ]
+   },
+   {
+    "asset": "prop_grass_tuft",
+    "tile": [
+     0,
+     4
+    ],
+    "offset": [
+     20,
+     4
+    ],
+    "pivotScreen": [
+     1200,
+     345
+    ]
+   },
+   {
+    "asset": "prop_grass_tuft",
+    "tile": [
+     3,
+     3
+    ],
+    "offset": [
+     20,
+     14
+    ],
+    "pivotScreen": [
+     1520,
+     469
+    ]
+   },
+   {
+    "asset": "prop_grass_tuft",
+    "tile": [
+     0,
+     8
+    ],
+    "offset": [
+     -10,
+     4
+    ],
+    "pivotScreen": [
+     850,
+     573
+    ]
+   },
+   {
+    "asset": "prop_grass_tuft",
+    "tile": [
+     3,
+     5
+    ],
+    "offset": [
+     -22,
+     14
+    ],
+    "pivotScreen": [
+     1318,
+     583
+    ]
+   },
+   {
+    "asset": "prop_grass_tuft",
+    "tile": [
+     2,
+     6
+    ],
+    "offset": [
+     12,
+     14
+    ],
+    "pivotScreen": [
+     1192,
+     583
+    ]
+   },
+   {
+    "asset": "prop_grass_tuft",
+    "tile": [
+     1,
+     9
+    ],
+    "offset": [
+     -10,
+     4
+    ],
+    "pivotScreen": [
+     850,
+     687
+    ]
+   },
+   {
+    "asset": "prop_grass_tuft",
+    "tile": [
+     1,
+     10
+    ],
+    "offset": [
+     -22,
+     10
+    ],
+    "pivotScreen": [
+     758,
+     750
+    ]
+   },
+   {
+    "asset": "prop_rock",
+    "tile": [
+     0,
+     3
+    ],
+    "offset": [
+     -10,
+     6
+    ],
+    "pivotScreen": [
+     1250,
+     290
+    ]
+   },
+   {
+    "asset": "prop_rock",
+    "tile": [
+     2,
+     1
+    ],
+    "offset": [
+     -22,
+     12
+    ],
+    "pivotScreen": [
+     1558,
+     296
+    ]
+   },
+   {
+    "asset": "prop_rock",
+    "tile": [
+     0,
+     5
+    ],
+    "offset": [
+     -22,
+     6
+    ],
+    "pivotScreen": [
+     1078,
+     404
+    ]
+   },
+   {
+    "asset": "prop_rock",
+    "tile": [
+     3,
+     4
+    ],
+    "offset": [
+     -10,
+     12
+    ],
+    "pivotScreen": [
+     1410,
+     524
+    ]
+   },
+   {
+    "asset": "prop_rock",
+    "tile": [
+     3,
+     9
+    ],
+    "offset": [
+     20,
+     6
+    ],
+    "pivotScreen": [
+     1040,
+     803
+    ]
+   },
+   {
+    "asset": "prop_rock",
+    "tile": [
+     1,
+     11
+    ],
+    "offset": [
+     -22,
+     16
+    ],
+    "pivotScreen": [
+     678,
+     813
+    ]
+   },
+   {
+    "asset": "prop_bush",
+    "tile": [
+     0,
+     2
+    ],
+    "offset": [
+     12,
+     8
+    ],
+    "pivotScreen": [
+     1352,
+     235
+    ]
+   },
+   {
+    "asset": "prop_bush",
+    "tile": [
+     0,
+     9
+    ],
+    "offset": [
+     20,
+     8
+    ],
+    "pivotScreen": [
+     800,
+     634
+    ]
+   },
+   {
+    "asset": "prop_bush",
+    "tile": [
+     3,
+     7
+    ],
+    "offset": [
+     20,
+     8
+    ],
+    "pivotScreen": [
+     1200,
+     691
+    ]
+   },
+   {
+    "asset": "marker_stage_locked",
+    "tile": [
+     1,
+     0
+    ],
+    "offset": [
+     0,
+     2
+    ],
+    "pivotScreen": [
+     1580,
+     172
+    ]
+   },
+   {
+    "asset": "marker_stage_locked",
+    "tile": [
+     2,
+     3
+    ],
+    "offset": [
+     0,
+     2
+    ],
+    "pivotScreen": [
+     1420,
+     400
+    ]
+   },
+   {
+    "asset": "marker_stage_locked",
+    "tile": [
+     1,
+     6
+    ],
+    "offset": [
+     0,
+     2
+    ],
+    "pivotScreen": [
+     1100,
+     514
+    ]
+   },
+   {
+    "asset": "marker_stage_open",
+    "tile": [
+     2,
+     9
+    ],
+    "offset": [
+     0,
+     2
+    ],
+    "pivotScreen": [
+     940,
+     742
+    ]
+   },
+   {
+    "asset": "marker_cart",
+    "tile": [
+     2,
+     11
+    ],
+    "offset": [
+     0,
+     -2
+    ],
+    "pivotScreen": [
+     780,
+     852
+    ]
+   }
+  ],
+  "propPivots1x": {
+   "prop_grass_tuft": [
+    19,
+    27
+   ],
+   "prop_rock": [
+    26,
+    24
+   ],
+   "prop_bush": [
+    43,
+    62
+   ]
+  }
+ },
+ "texts": [
+  {
+   "text": "스테이지 1",
+   "rect": [
+    838,
+    531,
+    118,
+    37
+   ],
+   "font": "Noto Sans KR",
+   "size": 26,
+   "weight": 700,
+   "color": "#5A4030"
+  },
+  {
+   "text": "0",
+   "rect": [
+    147,
+    40,
+    15,
+    37
+   ],
+   "font": "Noto Sans KR",
+   "size": 26,
+   "weight": 700,
+   "color": "#5A4030"
+  },
+  {
+   "text": "0",
+   "rect": [
+    237,
+    40,
+    15,
+    37
+   ],
+   "font": "Noto Sans KR",
+   "size": 26,
+   "weight": 700,
+   "color": "#5A4030"
+  },
+  {
+   "text": "1",
+   "rect": [
+    88,
+    178,
+    9,
+    24
+   ],
+   "font": "Noto Sans KR",
+   "size": 16,
+   "weight": 700,
+   "color": "#5A4030"
+  },
+  {
+   "text": "영웅 관리",
+   "rect": [
+    109,
+    976,
+    127,
+    46
+   ],
+   "font": "Noto Sans KR",
+   "size": 32,
+   "weight": 700,
+   "color": "#5A4030"
+  },
+  {
+   "text": "공용 트리",
+   "rect": [
+    363,
+    976,
+    127,
+    46
+   ],
+   "font": "Noto Sans KR",
+   "size": 32,
+   "weight": 700,
+   "color": "#5A4030"
+  }
+ ]
+}

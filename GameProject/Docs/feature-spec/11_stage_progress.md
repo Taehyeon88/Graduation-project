@@ -91,8 +91,8 @@
 | 모델 | `Models/StageProgress` | 클리어 여부, 별 3칸 달성, 휘장 지급 여부, 지난 선택. `RecordStars`는 새로 달성한 수 반환 |
 | 시스템 | `GameSystem` | 구조물별 `StageProgress`, 총 `Stars`·`Insignias`, 보유 `Deck` + 시작 `BattleDeck`, `EnterStage`/`RetryStage`/`ReturnToStageSelect`/`MarkCurrentCleared`/`GetSelectSlotCount`/`GetEffectiveSlotCount`/`CanSelect`/`GetAutoSelection`(디버그 진입용). 클리어 기록은 `GameClearGA` Performer 안에서(첫 클리어 판정 → 별·휘장 지급 → 보상 용병은 첫 클리어만) |
 | 시스템 | `StarSystem`(GameDemoScene `--- SYSTEMS ---`) | `KillGA` **PRE**로 몬스터별 처치 집계(토큰 제거 전), `PlayCardGA` POST로 배치 영웅 기록, `EvaluateStars()`를 `GameClearGA` Performer가 토큰 정리 전에 호출 |
-| 시스템 | `StageSelectSystem` | `IsUnlocked`(이전 스테이지 클리어) 기준 선택, 전투 구조물 클릭 → 팝업 / 비전투 구조물 → 바로 진입, 팝업 열림 중 월드 입력 잠금 |
-| 뷰 | `StructureView` | `SetState(unlocked, progress)` — 잠김(어둡게+자물쇠) / 선택 가능(빈 별 3) / 클리어(획득 별 채움), 비전투는 별 숨김 |
+| 시스템 | `StageSelectSystem` | `IsUnlocked`(이전 스테이지 클리어) 기준 선택, 전투 구조물 클릭 → 팝업 / 비전투 구조물 → 바로 진입, 팝업 열림 중 월드 입력 잠금. (2026-12-07) 깃발 위치 = `pathPoints[stagePathIndices[i]]`, 수레(`StageHeroView`)는 길 칸을 한 칸씩 이동, 호버 툴팁(열린 깃발/잠김/재도전 불가/수레) + 상시 말풍선(진행할 스테이지, 호버한 열린 깃발로 이동, 팝업·이동 중 숨김) |
+| 뷰 | `StructureView` | (2026-12-07) `SetState(unlocked, replayLocked)` — 열림(`marker_stage_open`) / 잠김·재도전 불가(`marker_stage_locked`) 스프라이트 교체, `IsSelectable`. 별 표시는 말풍선·호버 툴팁이 담당(전투 구조물만, 비전투는 별 없음). ~~이전: 어둡게+자물쇠+월드 별 3칸~~ |
 | UI | `UI/StageInfoPopupUI` + `UI/HeroCardSlotUI` | 2-2 표 전체. 카드 표시는 `CardViewInPile` 프리팹 재사용. 별 조건 문구는 `StarSystem.GetStarDescription`(정적, 승리 UI와 공용) |
 | UI | `UI/GameClearUI` | `GameSystem.LastAchievedStars`·`LastGainedStars`로 별 결과 표시, 확인 → `ReturnToStageSelect` |
 | UI | `UI/CurrencyUI`(`--- GAMEMASTER ---` `Top Canvas/DisPlayUI`) | 별·휘장 보유량 표시 (골드 칸을 별로 교체 + 휘장 칸 추가) |
@@ -103,8 +103,8 @@
 ### 3-1. 씬·에셋 설정 (2026-11-16)
 - GameDemoScene `--- SYSTEMS ---/StarSystem` (인스펙터 연결 없음)
 - StageScene `--- UI ---/StageInfo Canvas` (sortingOrder 100, 1920×1080) — `StageInfoPopupUI` 필드 전부 연결, `StageSelectSystem.stageInfoPopup` 연결. 배치·색은 임시
-- `StructureView.prefab`: `Lock`, `Stars/Star1~3` 자식 + 임시 스프라이트 `4_Medias/2.HUDUI/Temp_StarFilled·Temp_StarEmpty·Temp_Lock.png`
-- 스테이지 구성(`StageSelectSystem.stageStructures`): `일반 전투 1~4` → `정예 전투` (총 5). 주점은 목록에서 제외(에셋·Tavern 씬은 유지). 일반 전투 1~4는 진행 기록이 `StructureData` 키라 에셋을 4개로 분리했고, 같은 `StageData`(일반전투)를 공유한다
+- `StructureView.prefab`: (2026-12-07) `Model` 하나만 남김(`Lock`·`Stars`·`Highlight`·`IsoObject` 제거). `Temp_StarFilled·Temp_StarEmpty·Temp_Lock.png`는 StageInfo 팝업이 계속 사용
+- 스테이지 구성(`StageSelectSystem.stageStructures`): `일반 전투 1~4` → `정예 전투` (2026-11-16 당시 총 5, 현재 6개 — 튜토리얼 전투 → 일반 1·2 → 늪지 행렬 → 광신의 북소리 → 정예 전투). 주점은 목록에서 제외(에셋·Tavern 씬은 유지). 일반 전투 1~4는 진행 기록이 `StructureData` 키라 에셋을 4개로 분리했고, 같은 `StageData`(일반전투)를 공유한다
 - 스테이지 에셋 값: 일반전투·정예전투 모두 용병대장 체력 10, 덱 크기 5, 기본 제공 카드 없음, 휘장 1, ★2 체력 5 이상. ★3 = 일반전투 5라운드 / 정예전투 7라운드 안에 승리
 
 ## 4. 구현 전 코드 상태 (기록, 2026-11-16)

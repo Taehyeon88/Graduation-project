@@ -2976,6 +2976,7 @@ GameObject:
   - component: {fileID: 1152875661490324483}
   - component: {fileID: 4364145608280735533}
   - component: {fileID: 5812389430634609629}
+  - component: {fileID: 1107520394071760053}
   m_Layer: 0
   m_Name: DisPlayUI
   m_TagString: Untagged
@@ -3048,6 +3049,26 @@ MonoBehaviour:
   stageText: {fileID: 3226462682878132336}
   starText: {fileID: 627706476338471769}
   insigniaText: {fileID: 7832210990114013323}
+--- !u!114 &1107520394071760053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7714133441965481727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1b0225b7b3a0184682a5cd5335838cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TopBarLayoutUI
+  background: {fileID: 523587114258233646}
+  otherBackground: {fileID: 21300000, guid: 51a8465fced348d46bc9310da3ed391e, type: 3}
+  otherWidth: 192
+  stageGroup: {fileID: 2264147814489378122}
+  insignia: {fileID: 5514433643840193904}
+  star: {fileID: 1839474478532754603}
+  otherInsigniaX: 103
+  otherStarX: 190
 --- !u!1 &7734579983778445039
 GameObject:
   m_ObjectHideFlags: 0

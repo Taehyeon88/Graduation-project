@@ -38,7 +38,7 @@ public class PerkUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         if (perk == null) return;
 
-        TooltipSystem.Instance.Show(rectTransform, perk.Description, perk.Title, true);
+        TooltipSystem.Instance.Show(rectTransform, new TooltipContent { Title = perk.Title, Description = perk.Description }, TooltipSide.Right, TooltipAlign.Start);   //유물 칸 오른쪽, 위쪽 가장자리 정렬 (프로토타입)
     }
 
     public void OnPointerExit(PointerEventData eventData)

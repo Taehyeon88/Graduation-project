@@ -174,7 +174,7 @@
 | `GameClearUI` | **본 게임 공통**: 조건 3줄을 ★1→★2→★3 순서로 확정하는 체크 연출(연출 중 확인 버튼 비활성), 첫 클리어 시 "휘장 +N" 표시 |
 | `GameSystem` | `TutorialBattle` 프로퍼티, `InitializeGameData` 끝에서 `TutorialSystem.ResetProgress()` |
 | `StageSelectSystem` | 안내 중 월드 입력 차단(스테이지 클릭 단계는 목표 스테이지만 허용), 씬 준비 후 `NotifySceneEntered(StageSelect)`, 팝업 열림 알림, `TryGetStructureView`, **클리어한 튜토리얼 스테이지 재진입 잠금**(`IsReplayLocked`) |
-| `StructureView` | `SetState(unlocked, progress, replayLocked)`(별은 보이되 어둡게+자물쇠), `ModelBounds` |
+| `StructureView` | `SetState(unlocked, replayLocked)`(재도전 불가는 잠김 깃발로 표시), `ModelBounds` (2026-12-07 시그니처 변경) |
 | `StageInfoPopupUI`, `PromotionUI` | 런타임 생성 카드·버튼에 `TutorialTarget.Configure`로 ID 부여 |
 | `GrowthNodeSystem`, `PromotionSystem` | 정적 이벤트 `Purchased(node)`, `PromotionCompleted(hero)` (튜토리얼 시스템이 씬을 넘나들어 인스턴스 이벤트로는 구독이 끊기기 때문) |
 

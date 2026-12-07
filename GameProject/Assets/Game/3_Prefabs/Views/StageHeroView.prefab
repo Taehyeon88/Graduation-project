@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 4898188498890260940}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.14, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8903563982890443029}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 2be8b22dda33e704598151878f13c5e9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a4b5a9f839ce28c49bdc9ddc06709f9c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -192,7 +192,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6228765008868148134}
-  - component: {fileID: 299729469013473949}
   - component: {fileID: 8019467584690783291}
   m_Layer: 0
   m_Name: StageHeroView
@@ -217,22 +216,6 @@ Transform:
   - {fileID: 6254175539437956538}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &299729469013473949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8883972598676711035}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a9c584f9a39449438abc7ba59a68778, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IsoTools.IsoObject
-  _size: {x: 1, y: 1, z: 1}
-  _position: {x: 0, y: 0, z: 1}
-  _renderersMode: 0
-  _cachedRenderers: 0
 --- !u!114 &8019467584690783291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,6 +228,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5edb13d5dcd9ee94ab33e4dfbdc91856, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageHeroView
-  isoObject: {fileID: 299729469013473949}
-  moveDuration: 1
-  fadeDuration: 0.5
+  model: {fileID: 5923852122868606965}
+  stepDuration: 0.3
