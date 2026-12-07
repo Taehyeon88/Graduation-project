@@ -93,7 +93,7 @@
 | 시스템 | `StarSystem`(GameDemoScene `--- SYSTEMS ---`) | `KillGA` **PRE**로 몬스터별 처치 집계(토큰 제거 전), `PlayCardGA` POST로 배치 영웅 기록, `EvaluateStars()`를 `GameClearGA` Performer가 토큰 정리 전에 호출 |
 | 시스템 | `StageSelectSystem` | `IsUnlocked`(이전 스테이지 클리어) 기준 선택, 전투 구조물 클릭 → 팝업 / 비전투 구조물 → 바로 진입, 팝업 열림 중 월드 입력 잠금. (2026-12-07) 깃발 위치 = `pathPoints[stagePathIndices[i]]`, 수레(`StageHeroView`)는 길 칸을 한 칸씩 이동, 호버 툴팁(열린 깃발/잠김/재도전 불가/수레) + 상시 말풍선(진행할 스테이지, 호버한 열린 깃발로 이동, 팝업·이동 중 숨김) |
 | 뷰 | `StructureView` | (2026-12-07) `SetState(unlocked, replayLocked)` — 열림(`marker_stage_open`) / 잠김·재도전 불가(`marker_stage_locked`) 스프라이트 교체, `IsSelectable`. 별 표시는 말풍선·호버 툴팁이 담당(전투 구조물만, 비전투는 별 없음). ~~이전: 어둡게+자물쇠+월드 별 3칸~~ |
-| UI | `UI/StageInfoPopupUI` + `UI/HeroCardSlotUI` | 2-2 표 전체. 카드 표시는 `CardViewInPile` 프리팹 재사용. 별 조건 문구는 `StarSystem.GetStarDescription`(정적, 승리 UI와 공용) |
+| UI | `UI/StageInfoPopupUI` + `UI/HeroCardSlotUI` | 2-2 표 전체. 카드 표시는 `StagePrepCardView` 프리팹(`CardViewInPile` 컴포넌트). 별 조건 문구는 `StarSystem.GetStarDescription`(정적, 승리 UI와 공용) |
 | UI | `UI/GameClearUI` | `GameSystem.LastAchievedStars`·`LastGainedStars`로 별 결과 표시, 확인 → `ReturnToStageSelect` |
 | UI | `UI/CurrencyUI`(`--- GAMEMASTER ---` `Top Canvas/DisPlayUI`) | 별·휘장 보유량 표시 (골드 칸을 별로 교체 + 휘장 칸 추가) |
 | 정리 | `CardSystem` | 드로우 더미를 `BattleDeck`으로 |
@@ -102,7 +102,10 @@
 
 ### 3-1. 씬·에셋 설정 (2026-11-16)
 - GameDemoScene `--- SYSTEMS ---/StarSystem` (인스펙터 연결 없음)
-- StageScene `--- UI ---/StageInfo Canvas` (sortingOrder 100, 1920×1080) — `StageInfoPopupUI` 필드 전부 연결, `StageSelectSystem.stageInfoPopup` 연결. 배치·색은 임시
+- StageScene `--- UI ---/StageInfo Canvas` (sortingOrder 100, 1920×1080) — `StageInfoPopupUI` 필드 전부 연결, `StageSelectSystem.stageInfoPopup` 연결
+- (2026-12-07) **스테이지 준비 화면 교체** — 가이드 `Art/StagePrep/`(README·layout.json), 리소스 `4_Medias/UI/StagePrep/{Frames,Cards,Icons,Buttons,Map}`(2x, PPU 200, 9-slice 9장). 구성: `Panel/Dim`(막, 누르면 닫기) + `Panel/Window`(`panel_prep`, 좌상단 앵커 (149,69), 자식 좌표 = 가이드 화면좌표 − (149,69)). 출전 덱 받침 = `DeckRow`(HLG) 안에 `BaseCardContent` + `Divider` + `PickedCardContent`(선택 변경마다 고른 카드 + 빈 자리 재생성), 보유 카드 = `OwnedCardContent`(Grid, 7열). 템플릿(`CardSlotTemplate`·`EmptySlotTemplate`·`MonsterTemplate`·`MapCellTemplate`)은 Window 안 비활성 오브젝트
+- 변경점: `Open(structure, stageNumber, onEnter)` — 스테이지 번호 인자 추가(태그 "스테이지 N"·맵 그림 선택). 맵 미리보기는 스테이지 데이터로 **동적 생성** — `UI/StageMapPreviewUI`가 4×4 아이소 판(+x 오른쪽 위, +y 왼쪽 위, (0,0)=아래 꼭짓점)을 `map_tile` 마름모로 그리고, 아군/적 배치 칸(`TokenSetup.CalcSetupPoses`와 같은 규칙: 중립지대면 한 칸 앞으로)·중립지대는 색, 발판·장애물은 `TerrainData`/`ObstacleData.Sprite`를 피벗 기준으로 얹는다(가로 4유닛=88px). 고정 그림(`map_board_base`·`map_arrow`·`map_flag_hex`)은 `Art/StagePrep` 맵 그림에서 좌표·색을 역산해 파이썬으로 생성한 PNG(가이드 원본 아님). 호버 툴팁(`UI/TooltipHoverUI`, 프로토타입 문구): 배치 칸·적 등장 칸(카드형 — 라벨형은 0.4초 지연이 있어 즉시 뜨게 하려고 사용 안 함), 중립지대, 발판·장애물(데이터의 이름·설명), 아군/적 깃발, 등장 몬스터 칩(공/체/속·특성·처음 등장 라운드 — `WaveSystem`과 같은 계산). `map_preview_stage1.png`는 더 이상 쓰지 않음 카드는 신규 프리팹 `3_Prefabs/Views/StagePrepCardView`(0.8× 카드, `CardViewInPile`+`CardFaceUI` 컴포넌트 재사용). 몬스터 칩 폭 = 65 + 이름 글자 폭. ★3이 `BaseHeroesOnlyStarCondition`일 때만 빨간 경고 태그("보유 카드 N장 넣음")·하단 안내 표시
+- 유지한 규칙(가이드와 다름): 출전 버튼은 **슬롯을 모두 채워야 활성**(가이드는 항상 활성) — 비활성은 `GraphicTinter` + 버튼 위 경고 문구. 긴 누름 상세창은 미구현(가이드 미설계). TutorialTarget 10종은 새 오브젝트로 이동(`stage_slots` = 고른 카드 알약)
 - `StructureView.prefab`: (2026-12-07) `Model` 하나만 남김(`Lock`·`Stars`·`Highlight`·`IsoObject` 제거). `Temp_StarFilled·Temp_StarEmpty·Temp_Lock.png`는 StageInfo 팝업이 계속 사용
 - 스테이지 구성(`StageSelectSystem.stageStructures`): `일반 전투 1~4` → `정예 전투` (2026-11-16 당시 총 5, 현재 6개 — 튜토리얼 전투 → 일반 1·2 → 늪지 행렬 → 광신의 북소리 → 정예 전투). 주점은 목록에서 제외(에셋·Tavern 씬은 유지). 일반 전투 1~4는 진행 기록이 `StructureData` 키라 에셋을 4개로 분리했고, 같은 `StageData`(일반전투)를 공유한다
 - 스테이지 에셋 값: 일반전투·정예전투 모두 용병대장 체력 10, 덱 크기 5, 기본 제공 카드 없음, 휘장 1, ★2 체력 5 이상. ★3 = 일반전투 5라운드 / 정예전투 7라운드 안에 승리
