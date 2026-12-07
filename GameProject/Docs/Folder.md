@@ -94,21 +94,21 @@ Assets/Game/
 | `UI/` | 14 | `CaptainDetailsUI`(호버한 용병대장 정보 패널), `DisPlayUI`, `FloatingText`(피해 수치 등 월드 공간 3D TMP, `FloatingTextSystem`이 풀링), `GameClearUI`(승리 패널·별 결과·확인 → 스테이지 선택), `CurrencyUI`(상단 별·휘장 표시), `StageInfoPopupUI`·`HeroCardSlotUI`(스테이지 정보 팝업·영웅 카드 선택), `EnemyFlagDetailsUI`(호버한 적 세력 깃발 정보 패널), `EnemyUI`, `SettingUI`, `StatusEffectUI`, `StatusEffectUIAtWorld`, `TerrainDetailsUI`(호버한 지형지물·장애물 정보 패널), `TokenDetailsUI`(호버한 영웅·몬스터 정보 패널), `TraitUI`, `Tooltip`(공용 툴팁 — `TooltipUI`), `PinnedTooltip`(스테이지 선택 상시 말풍선 — `PinnedTooltipUI`) |
 | `Views/` | 16 | `ArrowView`, `CardArrowView`(카드 → 마우스 화살), `CardView`, `CardViewInPile`, `StagePrepCardView`(스테이지 준비 화면 0.8× 카드), `CombatantViewBase`, `EnemyFlagView`(적 코어), `EnemyView`, `HeroCaptainView`(아군 코어·용병대장), `HeroPreView`, `HeroView`, `ObstacleView`(파괴 가능 장애물), `PopUp_Text_View`, `ProjectionView`, `SkillView`, `TerrainView`(발판 타일) |
 
-## 5. `4_Medias/` — 스프라이트/이미지 (98개 png)
+## 5. `4_Medias/` — 스프라이트/이미지 (2026-12-08 정리 반영 — 개수는 대략)
 
 | 폴더 | 개수 | 비고 |
 |---|---|---|
-| `1.Samples/` | 9 | 초기 샘플용 영웅/몬스터 아이콘 |
-| `2.HUDUI/` | 35 (+ `BattleHUD/` 56) | 가장 큰 폴더 — HUD/UI 스프라이트(그리드 아이콘, 코인 등). `BattleHUD/{Frames,Buttons,Icons}`는 2026-12-07 전투 HUD 교체용 2x PNG(PPU 200, 9-slice 대상은 Sliced) — 가이드는 `Art/BattleHUD/README.md`(기획↔Unity 연결 문서 — 원본 PNG·layout.json은 2026-12-08 삭제). `HeroPromote/{Frames,Buttons,Icons}`는 2026-12-07 영웅 승급 창 교체용 2x PNG 25개(같은 임포트 규칙) — 가이드 `Art/HeroPromote/` |
+| `1.Samples/` | 63 | 샘플 스프라이트 원본 — Enemies·Heroes·Perks·StatusEffects·Structures·Terrains·Tiles·Traits (2026-12-08 미사용 정리, UI는 `UI/BattleHUD/Overlays`로 이동) |
+| `2.HUDUI/` | 0 | 2026-12-08 삭제 — 사용 중 파일은 `UI/BattleHUD/`·`UI/HeroPromote/`로 이동(미사용은 삭제) |
 | `3.Skills/` | 3 | 스킬 아이콘 |
-| `UI/` | 192 | **UI 리소스 신규 위치(2026-12-07 사용자 지정: UI 리소스는 `4_Medias/UI/` 아래, 화면별 하위 폴더)**. `StagePrep/{Frames,Cards,Icons,Buttons,Map}`(스테이지 준비 화면, 2x PNG 40개·PPU 200·9-slice 9장, 가이드 `Art/StagePrep/`. `Map/`의 `map_tile`·`map_board_base`·`map_flag_hex`·`map_arrow`는 동적 맵 미리보기용으로 생성한 PNG). `StageSelect/{Map,Blocks,Props,Frames,Buttons,Icons}`(스테이지 선택 2x PNG — 월드 스프라이트(Blocks·Props·marker_*)는 PPU ≈105.37·pivot 지정, UI 스프라이트는 PPU 200·9-slice), `Tooltip/`(툴팁 카드·라벨·화살표 4방향·라벨 화살표 — 임시 아트, 코드로 생성), `BattleMap/`(전투 바닥 타일 4장 — `block_01_grass` 일반 / `block_12·13·14` 중립, **PPU 80**·pivot (0.5, 0.6875) = 윗면 마름모 중심, 지도용 `StageSelect/Blocks`(PPU 105.37)와 같은 PNG의 별도 복사본). `SharedTree/{Nodes,Icons,Lines,Frames,Buttons}`(공용 트리 화면 2x PNG 94개 — PPU 200, 9-slice·점선 Tiled는 `Editor/SharedTreeSpriteImporter`가 임포트 때 적용, 가이드 `Art/SharedTree/`). 가이드는 `Art/<화면>/README.md` 6개(BattleHUD·HeroPromote·SharedTree·StagePrep·StageSelect·StartScreen) — 각 화면의 Unity 위치·구성·동작을 적은 연결 문서이고, 스크린샷은 `Art/<화면>/Reference/`, 원본 PNG·layout.json은 2026-12-08 삭제. `StartScreen/{Backgrounds,Logo,Buttons,Icons}`(시작 화면 12장 — 배경 `bg_start_ref`(PPU 100, 시안에서 전경을 지운 한 장)·로고·버튼 9-slice 2종·아이콘 3종은 2x PPU 200, 가이드 `Art/StartScreen/`. `bg_board_blur`·`overlay_start_topfade`·`overlay_start_vignette`는 지금 안 쓰임). 기존 `2.HUDUI/BattleHUD`는 이동 여부 미정 |
+| `UI/` | 약 300 | `BattleHUD/{Buttons,Frames,Icons}`(2026-12-07 전투 HUD 2x PNG, PPU 200, 9-slice 대상 Sliced — 구 `2.HUDUI/BattleHUD`에서 이동)·`BattleHUD/Legacy/`(구 `2.HUDUI` 루트 낱개 21개)·`BattleHUD/Overlays/`(구 `1.Samples/UIs` 7개), `HeroPromote/{Frames,Buttons,Icons}`(영웅 승급 창 2x PNG 25개).  **UI 리소스 신규 위치(2026-12-07 사용자 지정: UI 리소스는 `4_Medias/UI/` 아래, 화면별 하위 폴더)**. `StagePrep/{Frames,Cards,Icons,Buttons,Map}`(스테이지 준비 화면, 2x PNG 40개·PPU 200·9-slice 9장, 가이드 `Art/StagePrep/`. `Map/`의 `map_tile`·`map_board_base`·`map_flag_hex`·`map_arrow`는 동적 맵 미리보기용으로 생성한 PNG). `StageSelect/{Map,Blocks,Props,Frames,Buttons,Icons}`(스테이지 선택 2x PNG — 월드 스프라이트(Blocks·Props·marker_*)는 PPU ≈105.37·pivot 지정, UI 스프라이트는 PPU 200·9-slice), `Tooltip/`(툴팁 카드·라벨·화살표 4방향·라벨 화살표 — 임시 아트, 코드로 생성), `BattleMap/`(전투 바닥 타일 4장 — `block_01_grass` 일반 / `block_12·13·14` 중립, **PPU 80**·pivot (0.5, 0.6875) = 윗면 마름모 중심, 지도용 `StageSelect/Blocks`(PPU 105.37)와 같은 PNG의 별도 복사본). `SharedTree/{Nodes,Icons,Lines,Frames,Buttons}`(공용 트리 화면 2x PNG 94개 — PPU 200, 9-slice·점선 Tiled는 `Editor/SharedTreeSpriteImporter`가 임포트 때 적용, 가이드 `Art/SharedTree/`). 가이드는 `Art/<화면>/README.md` 6개(BattleHUD·HeroPromote·SharedTree·StagePrep·StageSelect·StartScreen) — 각 화면의 Unity 위치·구성·동작을 적은 연결 문서이고, 스크린샷은 `Art/<화면>/Reference/`, 원본 PNG·layout.json은 2026-12-08 삭제. `StartScreen/{Backgrounds,Logo,Buttons,Icons}`(시작 화면 12장 — 배경 `bg_start_ref`(PPU 100, 시안에서 전경을 지운 한 장)·로고·버튼 9-slice 2종·아이콘 3종은 2x PPU 200, 가이드 `Art/StartScreen/`. `bg_board_blur`·`overlay_start_topfade`·`overlay_start_vignette`는 지금 안 쓰임). |
 | `Enemies/` | 5 | 몬스터 스프라이트 |
 | `Heroes/Core/` | 2 | 코어 스프라이트 — `영웅 대장`(용병대장), `적 진영 깃발`(적 코어). `Heroes/` 루트는 영웅 스프라이트 |
 | `Projections/` | 2 | 투사체 스프라이트 |
 | `SlayTheSpireTuto/` | 11 | 이름상 타 프로젝트 튜토리얼 참고용 샘플 이미지로 보임 |
 | `StatusEffects/` | 8 | 상태이상 아이콘 |
 | `Traps/` | 2 | 함정 스프라이트 |
-| `VisualGrids/` | 11 | 그리드 하이라이트 스프라이트 |
+| `VisualGrids/` | 2 | 그리드 하이라이트 스프라이트 |
 
 ## 6. `5_Materials/` — 머티리얼 (6개)
 
