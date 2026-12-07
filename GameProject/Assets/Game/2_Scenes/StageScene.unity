@@ -7587,6 +7587,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 260752837}
+  - component: {fileID: 1900000003}
   m_Layer: 0
   m_Name: Nodes
   m_TagString: Untagged
@@ -15577,6 +15578,7 @@ GameObject:
   - component: {fileID: 510951481}
   - component: {fileID: 510951483}
   - component: {fileID: 510951482}
+  - component: {fileID: 1900000002}
   m_Layer: 0
   m_Name: StarPill
   m_TagString: Untagged
@@ -41392,6 +41394,7 @@ GameObject:
   - component: {fileID: 1463165065}
   - component: {fileID: 1463165064}
   - component: {fileID: 1463165063}
+  - component: {fileID: 1900000001}
   m_Layer: 0
   m_Name: ResetButton
   m_TagString: Untagged
@@ -53868,6 +53871,7 @@ GameObject:
   - component: {fileID: 1922099186}
   - component: {fileID: 1922099185}
   - component: {fileID: 1922099184}
+  - component: {fileID: 1900000004}
   m_Layer: 0
   m_Name: ExitButton
   m_TagString: Untagged
@@ -61091,3 +61095,59 @@ SceneRoots:
   - {fileID: 99683840}
   - {fileID: 830014050}
   - {fileID: 1245011994}
+--- !u!114 &1900000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1463165061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa19afb39bcf6904ab5337dd2b44bfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialTarget
+  id: growth_reset
+  hideUntilRevealed: 0
+--- !u!114 &1900000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 510951480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa19afb39bcf6904ab5337dd2b44bfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialTarget
+  id: growth_stars
+  hideUntilRevealed: 0
+--- !u!114 &1900000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 260752836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa19afb39bcf6904ab5337dd2b44bfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialTarget
+  id: growth_tree
+  hideUntilRevealed: 0
+--- !u!114 &1900000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922099182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa19afb39bcf6904ab5337dd2b44bfc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialTarget
+  id: growth_close
+  hideUntilRevealed: 0

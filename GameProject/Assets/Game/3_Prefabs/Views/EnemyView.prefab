@@ -221,6 +221,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3929977625183424053, guid: 888032aeab9a6884482de47824ac3084, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -6.2
+      objectReference: {fileID: 0}
     - target: {fileID: 5852694261199636689, guid: 888032aeab9a6884482de47824ac3084, type: 3}
       propertyPath: m_Name
       value: CombatantViewBase
@@ -232,6 +236,14 @@ PrefabInstance:
     - target: {fileID: 6153208304832231854, guid: 888032aeab9a6884482de47824ac3084, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6619834159730662333, guid: 888032aeab9a6884482de47824ac3084, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -6.19998
+      objectReference: {fileID: 0}
+    - target: {fileID: 6620579996700157765, guid: 888032aeab9a6884482de47824ac3084, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -6.19998
       objectReference: {fileID: 0}
     - target: {fileID: 7092967490798036849, guid: 888032aeab9a6884482de47824ac3084, type: 3}
       propertyPath: m_LocalPosition.x

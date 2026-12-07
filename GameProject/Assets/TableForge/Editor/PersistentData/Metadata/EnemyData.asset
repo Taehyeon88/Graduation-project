@@ -23,7 +23,7 @@ MonoBehaviour:
   itemGUIDs:
     values: []
   cellAnchorMetadata:
-    mKeys: d2acf9c891feaaf3224fa0365b10dc5f3460c122a0776ef000000000
+    mKeys: d2acf9c891feaaf3224fa0365b10dc5f3460c122a0776ef00000000034e537a868c2af9ca5a4a8c19351049f
     mValues:
     - position: 5
       size: {x: 0, y: 25}
@@ -39,6 +39,14 @@ MonoBehaviour:
       size: {x: 61, y: 0}
     - position: 0
       size: {x: 136, y: 0}
+    - position: 6
+      size: {x: 0, y: 0}
+    - position: 7
+      size: {x: 0, y: 0}
+    - position: 8
+      size: {x: 0, y: 0}
+    - position: 9
+      size: {x: 0, y: 0}
   functions:
     mKeys: 
     mValues: []
