@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TraitData
   <Id>k__BackingField: 3022
   <OwnerType>k__BackingField: 0
-  <Image>k__BackingField: {fileID: 21300000, guid: c3d79b38b3a23a045bf4b2e5f3ec865e, type: 3}
+  <Image>k__BackingField: {fileID: 21300000, guid: 748c6c55211d39f45a13e1d499b0534c, type: 3}
   <Description>k__BackingField: "\uBC30\uCE58 \uC2DC \uBC14\uB85C \uC55E\uC5D0 \uC801
     \uC6A9\uBCD1\uC774 \uC5C6\uB2E4\uBA74 \uACF5\uACA9\uB825+2, \uC18D\uB3C4+2\uB97C
     \uC5BB\uC2B5\uB2C8\uB2E4."
