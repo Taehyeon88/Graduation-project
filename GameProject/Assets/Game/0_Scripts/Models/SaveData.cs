@@ -31,6 +31,8 @@ public class SavedPromotion
     public int level;
     public int[] baseTraitIds;   //칸별 원래 특성 Id (빈 칸 -1)
     public bool[] enhanced;
+    public int[] historySlots;       //단계별 선택 기록: 적용한 칸 (없으면 null = 기록 도입 전 세이브)
+    public bool[] historyEnhance;    //단계별 선택 기록: 강화 여부
 }
 
 [Serializable]

@@ -22,6 +22,9 @@ public class HeroPromotion   // 영웅 종류 1개의 승급 상태 (GameSystem�
     private readonly int slotCount = CombatantView.MaxTraitCount;   //특성 칸 수 (전투 규칙의 유닛당 최대 특성 수)
     private readonly TraitData[] baseTraits;   //칸별 원래 특성 (강화 전)
     private readonly bool[] enhanced;          //칸별 강화 여부 (특성마다 1회)
+    private readonly List<PromotionOption> history = new();   //단계별 선택 기록 (순서 = 승급 단계, 승급 창의 단계별 칸 표시용)
+
+    public IReadOnlyList<PromotionOption> History => history;
 
     public HeroPromotion(HeroData data)
     {
@@ -57,14 +60,25 @@ public class HeroPromotion   // 영웅 종류 1개의 승급 상태 (GameSystem�
     public int GetCompletionBonus(StatType type)
         => Level >= PromotionSystem.MaxLevel && data.CompletionBonusStat == type ? data.CompletionBonusAmount : 0;
 
-    //저장된 상태로 되돌림 (불러오기 전용, 칸 수가 다르면 겹치는 칸만)
-    public void Restore(int level, TraitData[] traits, bool[] enhancedFlags)
+    //저장된 상태로 되돌림 (불러오기 전용, 칸 수가 다르면 겹치는 칸만). 선택 기록이 없는 이전 세이브는 기록 없이 복원
+    public void Restore(int level, TraitData[] traits, bool[] enhancedFlags, int[] historySlots, bool[] historyEnhance)
     {
         Level = level;
         for (int i = 0; i < slotCount; i++)
         {
             baseTraits[i] = i < traits.Length ? traits[i] : null;
             enhanced[i] = i < enhancedFlags.Length && enhancedFlags[i];
+        }
+
+        history.Clear();
+        if (historySlots == null || historyEnhance == null) return;
+        for (int i = 0; i < historySlots.Length && i < historyEnhance.Length; i++)
+        {
+            int slot = historySlots[i];
+            if (slot < 0 || slot >= slotCount || baseTraits[slot] == null) continue;
+            history.Add(historyEnhance[i]
+                ? new PromotionOption(true, slot, baseTraits[slot], baseTraits[slot].Enhanced)
+                : new PromotionOption(false, slot, null, baseTraits[slot]));
         }
     }
 
@@ -100,6 +114,7 @@ public class HeroPromotion   // 영웅 종류 1개의 승급 상태 (GameSystem�
         else
             baseTraits[option.SlotIndex] = option.After;
 
+        history.Add(option);
         Level++;
     }
 }

@@ -132,6 +132,8 @@ public class SaveSystem : Singleton<SaveSystem>   //GAMEMASTER 하위에서 씬�
                 level = promotion.Level,
                 baseTraitIds = new int[promotion.SlotCount],
                 enhanced = new bool[promotion.SlotCount],
+                historySlots = promotion.History.Select(option => option.SlotIndex).ToArray(),
+                historyEnhance = promotion.History.Select(option => option.IsEnhance).ToArray(),
             };
             for (int i = 0; i < promotion.SlotCount; i++)
             {
@@ -177,7 +179,7 @@ public class SaveSystem : Singleton<SaveSystem>   //GAMEMASTER 하위에서 씬�
             HeroData heroData = Require(catalog.FindHero(saved.heroId), "영웅", saved.heroId);
             TraitData[] traits = saved.baseTraitIds.Select(id => id < 0 ? null : Require(catalog.FindTrait(id), "특성", id)).ToArray();
             HeroPromotion promotion = new(heroData);
-            promotion.Restore(saved.level, traits, saved.enhanced);
+            promotion.Restore(saved.level, traits, saved.enhanced, saved.historySlots, saved.historyEnhance);
             promotions[heroData] = promotion;
         }
 

@@ -67,7 +67,7 @@ Stove 빌드 테스트에서 "스테이지 도중 일시정지 → 메인 화면
 
 ## 7. 복원 순서 (`SaveSystem.Restore` → `GameSystem.RestoreState`)
 1. 카탈로그로 덱 영웅·승급 특성·트리 노드·구조물을 조회 (못 찾으면 예외 → 세이브 손상 처리).
-2. 승급은 `new HeroPromotion(data)` 후 `Restore(...)`로 값 주입.
+2. 승급은 `new HeroPromotion(data)` 후 `Restore(level, traits, enhanced, historySlots, historyEnhance)`로 값 주입. 선택 기록(`SavedPromotion.historySlots/historyEnhance`, 2026-12-07 추가)이 없는 이전 세이브는 null로 읽혀 기록 없이 복원되고, 승급 창의 완료 칸은 "승급 완료"만 표시한다(세이브 버전은 올리지 않음).
 3. `RestoreState`: `InitializeGameData()` 후 별·휘장·`CurrentStageLevel`·`CurrentStructure`·승급·덱·트리 레벨 주입 (`CurrentStructure`가 있어야 `StageSelectSystem`이 대장 위치를 잡는다).
 4. 영웅 소문(`AddRumor`), 스테이지별 기록(`StageProgress.Restore`, 지난 선택은 덱 인덱스로 복원).
 5. 복귀 후 파생 상태는 기존 코드가 그대로 계산: 해금(`IsUnlocked`), 튜토리얼 재진입 잠금(`IsReplayLocked`), 대장 위치.

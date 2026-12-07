@@ -102,11 +102,11 @@
 |---|---|
 | `5.Data/TraitData.cs` | `Enhanced` — 강화형 "특성+" 에셋 (비면 강화 불가) |
 | `5.Data/HeroData.cs` | `PromotionTraits` — 승급으로 얻을 수 있는 특성 (고유 있음 1개 / 없음 2개) |
-| `Models/HeroPromotion.cs` | 영웅 종류 1개의 승급 상태: `Level`, 칸별 원래 특성·강화 여부, `GetCompletionBonus(type)`, `GetOptions()`, `Apply(option)`. 비용·단계 상한은 검사하지 않음 |
+| `Models/HeroPromotion.cs` | 영웅 종류 1개의 승급 상태: `Level`, 칸별 원래 특성·강화 여부, `History`(단계별 선택 기록 — 승급 창의 "승급 1/2 특성" 칸 표시용, 2026-12-07 추가), `GetCompletionBonus(type)`, `GetOptions()`, `Apply(option)`(기록 추가). 비용·단계 상한은 검사하지 않음 |
 | `Models/PromotionOption.cs` | 선택지 1개: `IsEnhance`, `SlotIndex`, `Before`, `After` |
 | `GameSystem.cs` | **저장**: `Dictionary<HeroData, HeroPromotion>`, `GetPromotion(HeroData)`(없으면 생성), `TrySpendInsignias(int)`. `InitializeGameData`에서 초기화. 보유 영웅 생성(`InitializeGameData`·`AddHeroToDeck`) 때 승급 상태 연결 |
 | `1.Systems/PromotionSystem.cs` | **규칙 판단·실행** (`Singleton`, StageScene `--- SYSTEMS ---`): `GetOwnedHeroes`, `GetLevel`, `IsMaxLevel`, `GetCost`, `GetOptions`, `CanPromote`(보유 + 단계 남음 + 휘장 충분 + 선택지 ≥1), `Promote`(지금 고를 수 있는 선택지인지 확인 → 휘장 차감 → 적용 → `Promoted` 이벤트). `levelCosts`[1,2]는 `[SerializeField]`, `MaxLevel = 2`는 `const`. 전투 밖 메타 로직이라 GameAction은 쓰지 않음 |
-| `UI/PromotionUI.cs` | **화면** (StageScene `--- UI ---/Promotion Canvas`): 좌하단 "영웅 관리" 버튼 → 보유 영웅 목록(승급 n/2) → 영웅 상세(체력·공격력·속도·AP, 특성 칸 2개) → 승급 버튼(비용 표시, 불가 이유 표시) → 2택1 팝업 → "되돌릴 수 없습니다" 확인 → `Promote`. 보유 휘장 표시 |
+| `UI/PromotionUI.cs` | **화면** (StageScene `--- UI ---/Promotion Canvas`, 2026-12-07 `Art/HeroPromote` 시안으로 교체): 좌하단 "영웅 관리" 버튼 → 어두운 막 + 승급 창 → 보유 영웅 줄(이름·빈 마름모 2개, 선택 줄은 스프라이트 교체, `ScrollRect`) → 영웅 상세(수치 칸 4개 공격력·체력·속도·비용, "아군" 태그, 승급 "n/2" 글자, 완성 보너스 문구) → 승급 특성 칸 "승급 1/2"(마친 단계 = 고른 특성, 다음 단계 = 열림, 그 뒤 = 잠김) → 승급 버튼(비용 알약) + 부족 안내("휘장이 N개 부족합니다") → 2택1 팝업 → "되돌릴 수 없습니다" 확인 → `Promote`. 닫기 버튼·창 바깥 막 클릭으로 닫기. **시안에 없는 것은 만들지 않음**: 활성 승급 버튼 이미지(활성이어도 비활성 이미지 그대로), 채워진 마름모(단계는 글자로), 완료 칸 전용 틀(실선 틀+빈 아이콘 상자로 대체). 2택1·확인 팝업은 시안 밖이라 기존 모양 유지 |
 | `1.Systems/StageSelectSystem.cs` | `promotionUI.IsOpen`이면 월드 입력(구조물 클릭·카메라 드래그) 잠금 |
 
 ### 5-3. 승급 특성 데이터 (기획서 예시 4명, `1_Datas/3.Traits/`, Id 3016~3027)

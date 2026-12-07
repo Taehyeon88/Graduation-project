@@ -1,0 +1,1082 @@
+{
+ "screen": [
+  1920,
+  1080
+ ],
+ "underlay": "../StageSelect (stage select screen)",
+ "dim": {
+  "color": "#1C1E1A",
+  "opacity": 0.72
+ },
+ "assets": {
+  "panel_promote": {
+   "folder": "Frames",
+   "size1x": [
+    1462,
+    887
+   ],
+   "size2x": [
+    2924,
+    1774
+   ],
+   "border1x": [
+    21,
+    104,
+    21,
+    26
+   ]
+  },
+  "pill_emblem": {
+   "folder": "Frames",
+   "size1x": [
+    104,
+    62
+   ],
+   "size2x": [
+    208,
+    124
+   ],
+   "border1x": [
+    30,
+    29,
+    29,
+    33
+   ]
+  },
+  "btn_close": {
+   "folder": "Buttons",
+   "size1x": [
+    62,
+    66
+   ],
+   "size2x": [
+    124,
+    132
+   ],
+   "border1x": null
+  },
+  "hero_row_selected": {
+   "folder": "Frames",
+   "size1x": [
+    450,
+    102
+   ],
+   "size2x": [
+    900,
+    204
+   ],
+   "border1x": [
+    25,
+    25,
+    25,
+    25
+   ]
+  },
+  "hero_row": {
+   "folder": "Frames",
+   "size1x": [
+    442,
+    94
+   ],
+   "size2x": [
+    884,
+    188
+   ],
+   "border1x": [
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  "portrait_frame_64": {
+   "folder": "Frames",
+   "size1x": [
+    66,
+    66
+   ],
+   "size2x": [
+    132,
+    132
+   ],
+   "border1x": null
+  },
+  "pip_empty_34": {
+   "folder": "Icons",
+   "size1x": [
+    32,
+    34
+   ],
+   "size2x": [
+    64,
+    68
+   ],
+   "border1x": null
+  },
+  "portrait_frame_200": {
+   "folder": "Frames",
+   "size1x": [
+    202,
+    207
+   ],
+   "size2x": [
+    404,
+    414
+   ],
+   "border1x": null
+  },
+  "tag_ally": {
+   "folder": "Frames",
+   "size1x": [
+    66,
+    37
+   ],
+   "size2x": [
+    132,
+    74
+   ],
+   "border1x": [
+    18,
+    18,
+    18,
+    21
+   ]
+  },
+  "pip_empty_42": {
+   "folder": "Icons",
+   "size1x": [
+    38,
+    40
+   ],
+   "size2x": [
+    76,
+    80
+   ],
+   "border1x": null
+  },
+  "stat_box": {
+   "folder": "Frames",
+   "size1x": [
+    155,
+    56
+   ],
+   "size2x": [
+    310,
+    112
+   ],
+   "border1x": [
+    13,
+    13,
+    14,
+    13
+   ]
+  },
+  "icon_attack_30": {
+   "folder": "Icons",
+   "size1x": [
+    27,
+    27
+   ],
+   "size2x": [
+    54,
+    54
+   ],
+   "border1x": null
+  },
+  "icon_health_30": {
+   "folder": "Icons",
+   "size1x": [
+    26,
+    24
+   ],
+   "size2x": [
+    52,
+    48
+   ],
+   "border1x": null
+  },
+  "icon_speed_30": {
+   "folder": "Icons",
+   "size1x": [
+    25,
+    27
+   ],
+   "size2x": [
+    50,
+    54
+   ],
+   "border1x": null
+  },
+  "icon_cost_30": {
+   "folder": "Icons",
+   "size1x": [
+    28,
+    30
+   ],
+   "size2x": [
+    56,
+    60
+   ],
+   "border1x": null
+  },
+  "trait_slot_open": {
+   "folder": "Frames",
+   "size1x": [
+    430,
+    134
+   ],
+   "size2x": [
+    860,
+    268
+   ],
+   "border1x": [
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  "trait_slot_locked": {
+   "folder": "Frames",
+   "size1x": [
+    428,
+    134
+   ],
+   "size2x": [
+    856,
+    268
+   ],
+   "border1x": [
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  "trait_icon_box_open": {
+   "folder": "Frames",
+   "size1x": [
+    68,
+    68
+   ],
+   "size2x": [
+    136,
+    136
+   ],
+   "border1x": null
+  },
+  "trait_icon_box_locked": {
+   "folder": "Frames",
+   "size1x": [
+    68,
+    68
+   ],
+   "size2x": [
+    136,
+    136
+   ],
+   "border1x": null
+  },
+  "icon_lock_30": {
+   "folder": "Icons",
+   "size1x": [
+    20,
+    26
+   ],
+   "size2x": [
+    40,
+    52
+   ],
+   "border1x": null
+  },
+  "btn_promote_disabled": {
+   "folder": "Buttons",
+   "size1x": [
+    442,
+    105
+   ],
+   "size2x": [
+    884,
+    210
+   ],
+   "border1x": [
+    31,
+    31,
+    31,
+    38
+   ]
+  },
+  "badge_cost_disabled": {
+   "folder": "Frames",
+   "size1x": [
+    83,
+    52
+   ],
+   "size2x": [
+    166,
+    104
+   ],
+   "border1x": [
+    27,
+    26,
+    27,
+    26
+   ]
+  },
+  "icon_emblem_30": {
+   "folder": "Icons",
+   "size1x": [
+    24,
+    28
+   ],
+   "size2x": [
+    48,
+    56
+   ],
+   "border1x": null
+  },
+  "icon_emblem_34": {
+   "folder": "Icons",
+   "size1x": [
+    26,
+    32
+   ],
+   "size2x": [
+    52,
+    64
+   ],
+   "border1x": null
+  },
+  "icon_warning_24": {
+   "folder": "Icons",
+   "size1x": [
+    22,
+    22
+   ],
+   "size2x": [
+    44,
+    44
+   ],
+   "border1x": null
+  }
+ },
+ "instances": [
+  {
+   "asset": "panel_promote",
+   "x": 229,
+   "y": 99
+  },
+  {
+   "asset": "pill_emblem",
+   "x": 1476,
+   "y": 122
+  },
+  {
+   "asset": "icon_emblem_34",
+   "x": 1498,
+   "y": 134
+  },
+  {
+   "asset": "btn_close",
+   "x": 1598,
+   "y": 120
+  },
+  {
+   "asset": "hero_row_selected",
+   "x": 264,
+   "y": 281
+  },
+  {
+   "asset": "hero_row",
+   "x": 268,
+   "y": 391
+  },
+  {
+   "asset": "hero_row",
+   "x": 268,
+   "y": 497
+  },
+  {
+   "asset": "hero_row",
+   "x": 268,
+   "y": 603
+  },
+  {
+   "asset": "hero_row",
+   "x": 268,
+   "y": 709
+  },
+  {
+   "asset": "portrait_frame_64",
+   "x": 283,
+   "y": 403
+  },
+  {
+   "asset": "portrait_frame_64",
+   "x": 284,
+   "y": 297
+  },
+  {
+   "asset": "portrait_frame_64",
+   "x": 283,
+   "y": 509
+  },
+  {
+   "asset": "portrait_frame_64",
+   "x": 283,
+   "y": 615
+  },
+  {
+   "asset": "portrait_frame_64",
+   "x": 283,
+   "y": 721
+  },
+  {
+   "asset": "pip_empty_34",
+   "x": 616,
+   "y": 419
+  },
+  {
+   "asset": "pip_empty_34",
+   "x": 653,
+   "y": 419
+  },
+  {
+   "asset": "pip_empty_34",
+   "x": 615,
+   "y": 313
+  },
+  {
+   "asset": "pip_empty_34",
+   "x": 652,
+   "y": 313
+  },
+  {
+   "asset": "pip_empty_34",
+   "x": 616,
+   "y": 525
+  },
+  {
+   "asset": "pip_empty_34",
+   "x": 653,
+   "y": 525
+  },
+  {
+   "asset": "pip_empty_34",
+   "x": 616,
+   "y": 631
+  },
+  {
+   "asset": "pip_empty_34",
+   "x": 653,
+   "y": 631
+  },
+  {
+   "asset": "pip_empty_34",
+   "x": 616,
+   "y": 737
+  },
+  {
+   "asset": "pip_empty_34",
+   "x": 653,
+   "y": 737
+  },
+  {
+   "asset": "portrait_frame_200",
+   "x": 776,
+   "y": 234
+  },
+  {
+   "asset": "tag_ally",
+   "x": 1211,
+   "y": 284
+  },
+  {
+   "asset": "pip_empty_42",
+   "x": 1566,
+   "y": 281
+  },
+  {
+   "asset": "pip_empty_42",
+   "x": 1611,
+   "y": 281
+  },
+  {
+   "asset": "stat_box",
+   "x": 1004,
+   "y": 340
+  },
+  {
+   "asset": "stat_box",
+   "x": 1168,
+   "y": 340
+  },
+  {
+   "asset": "stat_box",
+   "x": 1333,
+   "y": 340
+  },
+  {
+   "asset": "stat_box",
+   "x": 1498,
+   "y": 340
+  },
+  {
+   "asset": "icon_attack_30",
+   "x": 1019,
+   "y": 354
+  },
+  {
+   "asset": "icon_health_30",
+   "x": 1184,
+   "y": 357
+  },
+  {
+   "asset": "icon_speed_30",
+   "x": 1349,
+   "y": 354
+  },
+  {
+   "asset": "icon_cost_30",
+   "x": 1512,
+   "y": 353
+  },
+  {
+   "asset": "trait_slot_open",
+   "x": 776,
+   "y": 541
+  },
+  {
+   "asset": "trait_slot_locked",
+   "x": 1224,
+   "y": 541
+  },
+  {
+   "asset": "trait_icon_box_open",
+   "x": 800,
+   "y": 574
+  },
+  {
+   "asset": "trait_icon_box_locked",
+   "x": 1247,
+   "y": 574
+  },
+  {
+   "asset": "icon_lock_30",
+   "x": 1271,
+   "y": 594
+  },
+  {
+   "asset": "btn_promote_disabled",
+   "x": 993,
+   "y": 798
+  },
+  {
+   "asset": "badge_cost_disabled",
+   "x": 1221,
+   "y": 817
+  },
+  {
+   "asset": "icon_emblem_30",
+   "x": 1236,
+   "y": 829
+  },
+  {
+   "asset": "icon_warning_24",
+   "x": 1095,
+   "y": 914
+  }
+ ],
+ "rects": {
+  "verticalDivider": {
+   "rect": [
+    741,
+    235,
+    4,
+    706
+   ],
+   "color": "#E3C9A6",
+   "radius": 2
+  },
+  "horizontalDivider": {
+   "rect": [
+    777,
+    457,
+    874,
+    4
+   ],
+   "color": "#E3C9A6",
+   "radius": 2
+  },
+  "characterSlots": {
+   "portrait64_first": [
+    285,
+    298,
+    64,
+    64
+   ],
+   "portrait200": [
+    777,
+    235,
+    200,
+    200
+   ]
+  }
+ },
+ "texts": [
+  {
+   "text": "영웅 승급",
+   "rect": [
+    269,
+    116,
+    190,
+    70
+   ],
+   "font": "Noto Sans KR",
+   "size": 48,
+   "weight": 700,
+   "color": "#FFFFFF",
+   "outline": {
+    "cssWidth": 9.0,
+    "color": "#5A4030"
+   }
+  },
+  {
+   "text": "0",
+   "rect": [
+    1538,
+    128,
+    18,
+    44
+   ],
+   "font": "Noto Sans KR",
+   "size": 30,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "보유 영웅",
+   "rect": [
+    269,
+    235,
+    103,
+    37
+   ],
+   "font": "Noto Sans KR",
+   "size": 26,
+   "weight": 700,
+   "color": "#8A6A52",
+   "outline": null
+  },
+  {
+   "text": "견습기사",
+   "rect": [
+    365,
+    308,
+    110,
+    44
+   ],
+   "font": "Noto Sans KR",
+   "size": 30,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "?",
+   "rect": [
+    308,
+    414,
+    15,
+    44
+   ],
+   "font": "Noto Sans KR",
+   "size": 30,
+   "weight": 700,
+   "color": "#A08770",
+   "outline": null
+  },
+  {
+   "text": "짐꾼",
+   "rect": [
+    364,
+    414,
+    55,
+    44
+   ],
+   "font": "Noto Sans KR",
+   "size": 30,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "?",
+   "rect": [
+    308,
+    520,
+    15,
+    44
+   ],
+   "font": "Noto Sans KR",
+   "size": 30,
+   "weight": 700,
+   "color": "#A08770",
+   "outline": null
+  },
+  {
+   "text": "대장장이",
+   "rect": [
+    364,
+    520,
+    110,
+    44
+   ],
+   "font": "Noto Sans KR",
+   "size": 30,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "?",
+   "rect": [
+    308,
+    626,
+    15,
+    44
+   ],
+   "font": "Noto Sans KR",
+   "size": 30,
+   "weight": 700,
+   "color": "#A08770",
+   "outline": null
+  },
+  {
+   "text": "매복자",
+   "rect": [
+    364,
+    626,
+    83,
+    44
+   ],
+   "font": "Noto Sans KR",
+   "size": 30,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "?",
+   "rect": [
+    308,
+    732,
+    15,
+    44
+   ],
+   "font": "Noto Sans KR",
+   "size": 30,
+   "weight": 700,
+   "color": "#A08770",
+   "outline": null
+  },
+  {
+   "text": "기병",
+   "rect": [
+    364,
+    732,
+    55,
+    44
+   ],
+   "font": "Noto Sans KR",
+   "size": 30,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "견습기사",
+   "rect": [
+    1005,
+    263,
+    191,
+    75
+   ],
+   "font": "Noto Sans KR",
+   "size": 52,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "아군",
+   "rect": [
+    1227,
+    287,
+    33,
+    26
+   ],
+   "font": "Noto Sans KR",
+   "size": 18,
+   "weight": 700,
+   "color": "#2A5DB2",
+   "outline": null
+  },
+  {
+   "text": "승급",
+   "rect": [
+    1514,
+    285,
+    40,
+    32
+   ],
+   "font": "Noto Sans KR",
+   "size": 22,
+   "weight": 700,
+   "color": "#8A6A52",
+   "outline": null
+  },
+  {
+   "text": "공격력",
+   "rect": [
+    1055,
+    354,
+    55,
+    29
+   ],
+   "font": "Noto Sans KR",
+   "size": 20,
+   "weight": 700,
+   "color": "#8A6A52",
+   "outline": null
+  },
+  {
+   "text": "2",
+   "rect": [
+    1127,
+    345,
+    19,
+    46
+   ],
+   "font": "Noto Sans KR",
+   "size": 32,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "체력",
+   "rect": [
+    1220,
+    354,
+    37,
+    29
+   ],
+   "font": "Noto Sans KR",
+   "size": 20,
+   "weight": 700,
+   "color": "#8A6A52",
+   "outline": null
+  },
+  {
+   "text": "3",
+   "rect": [
+    1291,
+    345,
+    19,
+    46
+   ],
+   "font": "Noto Sans KR",
+   "size": 32,
+   "weight": 700,
+   "color": "#2A5DB2",
+   "outline": null
+  },
+  {
+   "text": "속도",
+   "rect": [
+    1384,
+    354,
+    37,
+    29
+   ],
+   "font": "Noto Sans KR",
+   "size": 20,
+   "weight": 700,
+   "color": "#8A6A52",
+   "outline": null
+  },
+  {
+   "text": "1",
+   "rect": [
+    1456,
+    345,
+    19,
+    46
+   ],
+   "font": "Noto Sans KR",
+   "size": 32,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "비용",
+   "rect": [
+    1549,
+    354,
+    37,
+    29
+   ],
+   "font": "Noto Sans KR",
+   "size": 20,
+   "weight": 700,
+   "color": "#8A6A52",
+   "outline": null
+  },
+  {
+   "text": "2",
+   "rect": [
+    1620,
+    345,
+    19,
+    46
+   ],
+   "font": "Noto Sans KR",
+   "size": 32,
+   "weight": 700,
+   "color": "#2A5DB2",
+   "outline": null
+  },
+  {
+   "text": "승급 특성",
+   "rect": [
+    777,
+    483,
+    103,
+    37
+   ],
+   "font": "Noto Sans KR",
+   "size": 26,
+   "weight": 700,
+   "color": "#8A6A52",
+   "outline": null
+  },
+  {
+   "text": "?",
+   "rect": [
+    825,
+    584,
+    18,
+    49
+   ],
+   "font": "Noto Sans KR",
+   "size": 34,
+   "weight": 700,
+   "color": "#3F7BDE",
+   "outline": null
+  },
+  {
+   "text": "승급 1 특성",
+   "rect": [
+    883,
+    574,
+    126,
+    37
+   ],
+   "font": "Noto Sans KR",
+   "size": 26,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "승급하면 두 특성 중 하나를 고릅니다",
+   "rect": [
+    883,
+    614,
+    289,
+    27
+   ],
+   "font": "Noto Sans KR",
+   "size": 19,
+   "weight": 700,
+   "color": "#8A6A52",
+   "outline": null
+  },
+  {
+   "text": "승급 2 특성",
+   "rect": [
+    1330,
+    574,
+    126,
+    37
+   ],
+   "font": "Noto Sans KR",
+   "size": 26,
+   "weight": 700,
+   "color": "#A08770",
+   "outline": null
+  },
+  {
+   "text": "승급 1을 마치면 열립니다",
+   "rect": [
+    1330,
+    614,
+    202,
+    27
+   ],
+   "font": "Noto Sans KR",
+   "size": 19,
+   "weight": 700,
+   "color": "#A08770",
+   "outline": null
+  },
+  {
+   "text": "승급",
+   "rect": [
+    1125,
+    811,
+    81,
+    64
+   ],
+   "font": "Noto Sans KR",
+   "size": 44,
+   "weight": 700,
+   "color": "#FBEFDD",
+   "outline": {
+    "cssWidth": 8.0,
+    "color": "#6E625A"
+   }
+  },
+  {
+   "text": "1",
+   "rect": [
+    1269,
+    823,
+    17,
+    40
+   ],
+   "font": "Noto Sans KR",
+   "size": 28,
+   "weight": 700,
+   "color": "#5A4030",
+   "outline": null
+  },
+  {
+   "text": "휘장이 1개 부족합니다",
+   "rect": [
+    1126,
+    909,
+    207,
+    32
+   ],
+   "font": "Noto Sans KR",
+   "size": 22,
+   "weight": 700,
+   "color": "#DB413B",
+   "outline": null
+  }
+ ]
+}
