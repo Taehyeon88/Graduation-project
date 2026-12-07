@@ -1,11 +1,11 @@
 using TMPro;
 using UnityEngine;
 
-//라운드·단계 패널: "라운드 N" 표시 + 배치 › 자동 전투 › 종료 중 지금 단계를 배지로 강조 (배지는 현재 단어 뒤로 이동)
+//라운드·단계 패널: "라운드 N" 표시 + 내 턴 › 자동 전투 › 적 턴 중 지금 단계를 배지로 강조 (배지는 현재 단어 뒤로 이동)
 public class TurnOrderUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text roundText;
-    [SerializeField] private TMP_Text[] phaseTexts;        //배치, 자동 전투, 종료 순서
+    [SerializeField] private TMP_Text[] phaseTexts;        //내 턴, 자동 전투, 적 턴 순서
     [SerializeField] private TMP_Text[] separatorTexts;    //단어 사이의 › (phaseTexts보다 1개 적음)
     [SerializeField] private RectTransform phaseBadge;
 
@@ -36,7 +36,7 @@ public class TurnOrderUI : MonoBehaviour
     }
 
     //Privates
-    //배치 = 내 턴, 자동 전투, 종료 = 적 턴. 그 밖의 턴(게임 준비 등)은 강조 없음
+    //내 턴 = Player, 자동 전투 = AutoBattle, 적 턴 = Enemy. 그 밖의 턴(게임 준비 등)은 강조 없음
     private int GetPhaseIndex(TurnType turn) => turn switch
     {
         TurnType.Player => 0,

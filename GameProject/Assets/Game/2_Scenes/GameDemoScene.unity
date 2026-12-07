@@ -7232,7 +7232,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC885\uB8CC"
+  m_text: "\uC801 \uD134"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 79755ee3a428f664d8fa4e9ae2fcdaf9, type: 2}
   m_sharedMaterial: {fileID: -3306129544235759553, guid: 79755ee3a428f664d8fa4e9ae2fcdaf9, type: 2}
@@ -8613,7 +8613,7 @@ MonoBehaviour:
   activeFontSize: 18
   idleFontSize: 15
   activeColor: {r: 1, g: 0.85, b: 0.3, a: 1}
-  idleColor: {r: 1, g: 1, b: 1, a: 0.35}
+  idleColor: {r: 0.545, g: 0.42, b: 0.322, a: 1}
   roundNumberColor: {r: 0.851, g: 0.51, b: 0.165, a: 1}
   firstWordX: 257
   badgePadding: 18
@@ -16265,7 +16265,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uBC30\uCE58"
+  m_text: "\uB0B4 \uD134"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 79755ee3a428f664d8fa4e9ae2fcdaf9, type: 2}
   m_sharedMaterial: {fileID: -3306129544235759553, guid: 79755ee3a428f664d8fa4e9ae2fcdaf9, type: 2}
