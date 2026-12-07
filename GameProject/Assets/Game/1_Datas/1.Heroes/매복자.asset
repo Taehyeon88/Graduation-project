@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "\uB9E4\uBCF5\uC790"
   m_EditorClassIdentifier: Assembly-CSharp::HeroData
   <Id>k__BackingField: 1004
-  <Sprite>k__BackingField: {fileID: 21300000, guid: 243b5012fe6e7b74b897fdef063f5f98, type: 3}
+  <Sprite>k__BackingField: {fileID: 21300000, guid: b1a3356e71624afb8b94b1222082b4b6, type: 3}
   <Damage>k__BackingField: 1
   <Health>k__BackingField: 1
   <Speed>k__BackingField: 3

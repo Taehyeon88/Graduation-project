@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "\uAD11\uC2E0\uB3C4"
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   <Id>k__BackingField: 2008
-  <Sprite>k__BackingField: {fileID: 21300000, guid: def19b0e757cb6b4a9fad881501f6bb3, type: 3}
+  <Sprite>k__BackingField: {fileID: 21300000, guid: 1236aa7faa6f40e8b9d29a3cb2106a49, type: 3}
   <Damage>k__BackingField: 3
   <Health>k__BackingField: 2
   <Speed>k__BackingField: 2
