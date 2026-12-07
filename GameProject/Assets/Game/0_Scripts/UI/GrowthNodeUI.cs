@@ -1,42 +1,73 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-//스테이지 선택 씬의 공용 트리 화면: 본부 중심 노드 그물(한 화면) · 노드 클릭 = 1레벨 구매 · 호버 = 효과·선행 조건 · 전체 초기화
-//노드 슬롯은 씬에 직접 배치, 연결선은 열 때 슬롯 위치로 생성 (규칙 판단·실행은 GrowthNodeSystem)
+//스테이지 선택 씬의 공용 트리 화면 (Art/SharedTree 시안): 본부 중심 노드 그물 · 노드 클릭 = 1레벨 구매 · 호버 = 우측 패널에 효과·선행 조건 · 전체 초기화
+//슬롯·연결선·패널은 GrowthTreeBuilder가 씬에 만들어 두고, 여기서는 상태에 맞게 스프라이트·색만 바꾼다 (규칙 판단·실행은 GrowthNodeSystem)
 public class GrowthNodeUI : MonoBehaviour
 {
+    private const string TopStatusName = "DisPlayUI";
+
+    private enum Visual { TAKEN, AVAILABLE, LOCKED }
+
+    [System.Serializable]
+    private class LineView
+    {
+        public Image Image;
+        public GrowthNodeSlotUI From;   //null이면 본부
+        public GrowthNodeSlotUI To;
+        public bool Dashed;             //한쪽이 유물·최종 마름모
+    }
+
     [SerializeField] private Button openButton;   //화면 열기 (항상 표시)
     [SerializeField] private Button[] lockedOpenButtons;   //공용 트리 화면이 열려 있는 동안 비활성화할 다른 화면의 열기 버튼 (영웅 승급)
     [SerializeField] private GameObject panel;
     [SerializeField] private Button closeButton;
-    [SerializeField] private TMP_Text starsText;
+    [SerializeField] private Button settingsButton;
     [SerializeField] private Button resetButton;
 
+    [Header("좌상단 HUD")]
+    [SerializeField] private TMP_Text starsText;        //남은 별
+    [SerializeField] private TMP_Text totalStarsText;   //"/ 획득한 별"
+    [SerializeField] private Canvas topCanvas;          //유물 칸이 있는 Top Canvas — 열려 있는 동안 패널 위로 올려 유물 칸만 보이게 함
+    [SerializeField] private int topCanvasOpenOrder = 92;
+
     [Header("트리")]
-    [SerializeField] private GrowthNodeSlotUI[] slots;        //씬에 배치한 노드 슬롯 (같은 부모 안)
-    [SerializeField] private RectTransform headquarters;      //본부 (선행 조건 없는 노드의 연결선 시작점)
-    [SerializeField] private RectTransform lineContent;       //연결선 부모 (슬롯과 같은 좌표계, 슬롯보다 뒤)
-    [SerializeField] private Image lineTemplate;
-    [SerializeField] private float lineWidth = 4f;
-    [SerializeField] private Color lineSatisfiedColor = new(0.85f, 0.75f, 0.35f, 1f);
-    [SerializeField] private Color lineUnsatisfiedColor = new(0.35f, 0.35f, 0.4f, 1f);
+    [SerializeField] private GrowthNodeSlotUI[] slots;
+    [SerializeField] private LineView[] lines;
 
-    [Header("노드 색")]
-    [SerializeField] private Color tacticsColor = new(0.6f, 0.5f, 0.2f, 1f);
-    [SerializeField] private Color dealerColor = new(0.6f, 0.25f, 0.25f, 1f);
-    [SerializeField] private Color tankColor = new(0.25f, 0.4f, 0.65f, 1f);
-    [SerializeField] private Color supporterColor = new(0.25f, 0.55f, 0.3f, 1f);
-    [SerializeField] private Color relicColor = new(0.45f, 0.3f, 0.6f, 1f);
-    [SerializeField] private Color lockedColor = new(0.22f, 0.22f, 0.26f, 1f);
-    [SerializeField] private Color notImplementedColor = new(0.15f, 0.15f, 0.17f, 1f);
-    [SerializeField] private float notEnoughStarsDim = 0.6f;   //별 부족일 때 가지 색 밝기
+    [Header("노드 틀 (상태별)")]
+    [SerializeField] private Sprite nodeTaken;
+    [SerializeField] private Sprite nodeAvailable;
+    [SerializeField] private Sprite nodeLocked;
+    [SerializeField] private Sprite nodeLockedTrait;
+    [SerializeField] private Color iconTakenColor = new(0.984f, 0.937f, 0.867f, 1f);       //#FBEFDD
+    [SerializeField] private Color iconAvailableColor = new(0.353f, 0.251f, 0.188f, 1f);   //#5A4030
+    [SerializeField] private Color iconLockedColor = new(0.243f, 0.255f, 0.231f, 1f);      //#3E413B
+    [SerializeField] private Color hoverRingColor = new(0.984f, 0.937f, 0.867f, 1f);       //#FBEFDD — 호버한 노드 테두리 (시안의 금색 선택 테두리와 구분)
 
-    [Header("노드 정보 (호버)")]
-    [SerializeField] private TMP_Text infoText;
+    [Header("연결선 (상태별: 찍음 · 찍을 수 있음 · 잠김)")]
+    [SerializeField] private Sprite[] lineSolid = new Sprite[3];
+    [SerializeField] private Sprite[] lineDashed = new Sprite[3];
+    [SerializeField] private float[] lineWidths = { 6f, 5f, 4f };
+
+    [Header("정보 패널 (호버)")]
+    [SerializeField] private TMP_Text infoTitle;
+    [SerializeField] private RectTransform infoTag;
+    [SerializeField] private TMP_Text infoTagText;
+    [SerializeField] private GameObject infoIconFrame;
+    [SerializeField] private Image infoIcon;
+    [SerializeField] private TMP_Text infoDescription;
+    [SerializeField] private GameObject infoCostRow;
+    [SerializeField] private TMP_Text infoCostText;
+    [SerializeField] private GameObject infoPrerequisiteRow;
+    [SerializeField] private TMP_Text infoPrerequisiteText;
+    [SerializeField] private TMP_Text infoStatusText;
+    [SerializeField] private string satisfiedMark = "✓";
+    [SerializeField] private float infoTagPadding = 32f;
+    [SerializeField] private float infoTitleGap = 8f;
 
     [Header("초기화 확인")]
     [SerializeField] private GameObject confirmPanel;
@@ -46,8 +77,9 @@ public class GrowthNodeUI : MonoBehaviour
 
     public bool IsOpen => panel.activeSelf;
 
-    private readonly List<(Image line, GrowthNodePrerequisite? prerequisite)> lines = new();   //prerequisite가 없으면 본부 연결
     private GrowthNodeSlotUI hoveredSlot;
+    private int topCanvasOriginalOrder;
+    private CanvasGroup topStatusGroup;   //Top Canvas의 기본 상단 알약 묶음(DisPlayUI) — 열려 있는 동안 숨김
 
     private GrowthNodeSystem Growth => GrowthNodeSystem.Instance;
 
@@ -55,13 +87,13 @@ public class GrowthNodeUI : MonoBehaviour
     {
         panel.SetActive(false);
         confirmPanel.SetActive(false);
-        lineTemplate.gameObject.SetActive(false);
     }
 
     private void OnEnable()
     {
         openButton.onClick.AddListener(Open);
         closeButton.onClick.AddListener(Close);
+        settingsButton.onClick.AddListener(OpenSettings);
         resetButton.onClick.AddListener(OpenConfirm);
         confirmButton.onClick.AddListener(ConfirmReset);
         confirmCancelButton.onClick.AddListener(CloseConfirm);
@@ -77,6 +109,7 @@ public class GrowthNodeUI : MonoBehaviour
     {
         openButton.onClick.RemoveListener(Open);
         closeButton.onClick.RemoveListener(Close);
+        settingsButton.onClick.RemoveListener(OpenSettings);
         resetButton.onClick.RemoveListener(OpenConfirm);
         confirmButton.onClick.RemoveListener(ConfirmReset);
         confirmCancelButton.onClick.RemoveListener(CloseConfirm);
@@ -90,6 +123,7 @@ public class GrowthNodeUI : MonoBehaviour
         {
             Growth.Changed -= Refresh;
             SetLockedOpenButtons(true);
+            SetTopHud(false);
         }
     }
 
@@ -101,7 +135,7 @@ public class GrowthNodeUI : MonoBehaviour
         Growth.Changed += Refresh;
         panel.SetActive(true);
         SetLockedOpenButtons(false);
-        if (lines.Count == 0) CreateLines();
+        SetTopHud(true);
         hoveredSlot = null;
         Refresh();
     }
@@ -114,36 +148,119 @@ public class GrowthNodeUI : MonoBehaviour
         CloseConfirm();
         panel.SetActive(false);
         SetLockedOpenButtons(true);
+        SetTopHud(false);
     }
 
     //Privates
-    private void SetLockedOpenButtons(bool interactable)
+    //시안의 초기화 버튼이 영웅 관리 버튼과 같은 자리라, 열려 있는 동안 영웅 관리 버튼은 숨긴다 (닫으면 복구)
+    private void SetLockedOpenButtons(bool visible)
     {
-        foreach (Button button in lockedOpenButtons) button.interactable = interactable;
+        foreach (Button button in lockedOpenButtons) button.gameObject.SetActive(visible);
+    }
+
+    //Top Canvas(order 0)는 패널(90)에 가려지므로 열려 있는 동안만 위로 올리고, 상단 알약은 숨겨 유물 칸만 보이게 한다
+    private void SetTopHud(bool open)
+    {
+        if (topCanvas == null) return;
+
+        if (open) topCanvasOriginalOrder = topCanvas.sortingOrder;
+        topCanvas.sortingOrder = open ? topCanvasOpenOrder : topCanvasOriginalOrder;
+        if (topStatusGroup == null)
+        {
+            Transform display = topCanvas.transform.Find(TopStatusName);
+            if (display == null) return;
+            topStatusGroup = display.GetComponent<CanvasGroup>();
+            if (topStatusGroup == null) topStatusGroup = display.gameObject.AddComponent<CanvasGroup>();
+        }
+
+        topStatusGroup.alpha = open ? 0f : 1f;
+        topStatusGroup.blocksRaycasts = !open;
+    }
+
+    private void OpenSettings()
+    {
+        SettingUI.Instance.OpenFromHUD();
     }
 
     private void Refresh()
     {
-        starsText.SetText($"남은 별 {Growth.AvailableStars}  /  획득 {GameSystem.Instance.Stars}");
+        starsText.SetText(Growth.AvailableStars.ToString());
+        totalStarsText.SetText($"/ {GameSystem.Instance.Stars}");
         resetButton.interactable = Growth.SpentStars > 0;
 
         foreach (GrowthNodeSlotUI slot in slots)
         {
-            GrowthNodeState state = Growth.GetState(slot.Node);
-            slot.SetView(Growth.GetLevel(slot.Node), GetStateSuffix(state), GetStateColor(slot.Node, state));
+            Visual visual = GetVisual(slot.Node);
+            slot.SetView(GetFrame(slot, visual), GetIconColor(slot, visual));
         }
 
-        foreach (var (line, prerequisite) in lines)
-            line.color = prerequisite == null || Growth.IsSatisfied(prerequisite.Value) ? lineSatisfiedColor : lineUnsatisfiedColor;
+        foreach (LineView line in lines)
+        {
+            int state = (int)GetLineState(line);
+            line.Image.sprite = (line.Dashed ? lineDashed : lineSolid)[state];
+            line.Image.rectTransform.sizeDelta = new Vector2(line.Image.rectTransform.sizeDelta.x, lineWidths[state]);
+        }
 
         RefreshInfo();
     }
 
+    private Visual GetVisual(GrowthNodeData node)
+    {
+        if (Growth.GetLevel(node) > 0) return Visual.TAKEN;
+
+        GrowthNodeState state = Growth.GetState(node);
+        return state is GrowthNodeState.PURCHASABLE or GrowthNodeState.NOT_ENOUGH_STARS ? Visual.AVAILABLE : Visual.LOCKED;
+    }
+
+    //유물·최종은 시안에 잠김 틀만 있어 틀은 그대로 둔다
+    private Sprite GetFrame(GrowthNodeSlotUI slot, Visual visual)
+    {
+        if (slot.Shape is GrowthSlotShape.RELIC or GrowthSlotShape.FINAL) return null;
+
+        return visual switch
+        {
+            Visual.TAKEN => nodeTaken,
+            Visual.AVAILABLE => nodeAvailable,
+            _ => slot.IsTrait ? nodeLockedTrait : nodeLocked,
+        };
+    }
+
+    private Color GetIconColor(GrowthNodeSlotUI slot, Visual visual)
+    {
+        if (slot.Shape is GrowthSlotShape.RELIC or GrowthSlotShape.FINAL) return iconLockedColor;
+
+        return visual switch
+        {
+            Visual.TAKEN => iconTakenColor,
+            Visual.AVAILABLE => iconAvailableColor,
+            _ => iconLockedColor,
+        };
+    }
+
+    //양 끝이 모두 찍힘 = 찍음 / 한쪽만 = 찍을 수 있음 / 둘 다 아님 = 잠김 (본부는 항상 찍힘)
+    private Visual GetLineState(LineView line)
+    {
+        bool fromTaken = line.From == null || Growth.GetLevel(line.From.Node) > 0;
+        bool toTaken = Growth.GetLevel(line.To.Node) > 0;
+        if (fromTaken && toTaken) return Visual.TAKEN;
+        return fromTaken || toTaken ? Visual.AVAILABLE : Visual.LOCKED;
+    }
+
     private void RefreshInfo()
     {
-        if (hoveredSlot == null)
+        bool hasNode = hoveredSlot != null;
+        infoTag.gameObject.SetActive(hasNode);
+        infoIconFrame.SetActive(hasNode);
+        infoIcon.gameObject.SetActive(hasNode);
+        infoCostRow.SetActive(hasNode);
+        infoPrerequisiteRow.SetActive(hasNode);
+
+        if (!hasNode)
         {
-            infoText.SetText("노드에 마우스를 올리면 효과와 선행 조건이 보입니다.\n\n노드를 클릭하면 별을 써서 구매합니다.");
+            infoTitle.SetText("--- 확인 불가 ---");
+            infoTitle.rectTransform.sizeDelta = new Vector2(340f, infoTitle.rectTransform.sizeDelta.y);
+            infoDescription.SetText(string.Empty);
+            infoStatusText.SetText(string.Empty);
             return;
         }
 
@@ -151,23 +268,45 @@ public class GrowthNodeUI : MonoBehaviour
         int level = Growth.GetLevel(node);
         GrowthNodeState state = Growth.GetState(node);
 
+        infoTitle.SetText(node.Title);
+        infoTagText.SetText(GetTagText(hoveredSlot));
+        infoTagText.ForceMeshUpdate();
+        infoTag.sizeDelta = new Vector2(infoTagText.preferredWidth + infoTagPadding, infoTag.sizeDelta.y);
+        RectTransform titleRect = infoTitle.rectTransform;   //제목은 태그 왼쪽까지만 쓴다
+        titleRect.sizeDelta = new Vector2(infoTag.anchoredPosition.x - infoTag.sizeDelta.x - infoTitleGap - titleRect.anchoredPosition.x, titleRect.sizeDelta.y);
+        infoIcon.sprite = hoveredSlot.InfoIcon;
+        infoIcon.SetNativeSize();
+        infoDescription.SetText(GrowthNodeSystem.GetEffectText(node, Mathf.Max(level, 1)));
+        infoCostText.SetText(node.Cost.ToString());
+        infoPrerequisiteText.SetText(GetPrerequisiteText(node));
+        infoStatusText.SetText(GetStateMessage(state, node.Cost));
+    }
+
+    private string GetPrerequisiteText(GrowthNodeData node)
+    {
+        if (node.Prerequisites.Count == 0) return "본부";
+
         StringBuilder sb = new();
-        sb.AppendLine($"<size=120%>{node.Code} {node.Title}</size>");
-        sb.AppendLine($"레벨 {level} / {node.MaxLevel}   비용 별 {node.Cost}");
-        sb.AppendLine();
-        sb.AppendLine($"현재: {GrowthNodeSystem.GetEffectText(node, level) ?? "없음"}");
-        if (level < node.MaxLevel) sb.AppendLine($"다음: {GrowthNodeSystem.GetEffectText(node, level + 1)}");
-        sb.AppendLine();
-        sb.AppendLine("선행 조건");
-        if (node.Prerequisites.Count == 0) sb.AppendLine("  본부 (없음)");
         foreach (GrowthNodePrerequisite prerequisite in node.Prerequisites)
         {
-            string mark = Growth.IsSatisfied(prerequisite) ? "<color=#8f8>[충족]</color>" : "<color=#f88>[미충족]</color>";   //폰트에 체크 기호가 없을 수 있어 글자로 표시
-            sb.AppendLine($"  {mark} {prerequisite.Node.Code} {prerequisite.Node.Title} {prerequisite.Level}+ (현재 {Growth.GetLevel(prerequisite.Node)})");
+            if (sb.Length > 0) sb.Append(", ");
+            sb.Append(prerequisite.Node.Title);
+            if (Growth.IsSatisfied(prerequisite)) sb.Append($" <color=#3F7BDE>{satisfiedMark}</color>");   //아직 안 찍었으면 표시 없음 (시안)
         }
-        sb.AppendLine();
-        sb.Append(GetStateMessage(state, node.Cost));
-        infoText.SetText(sb.ToString());
+        return sb.ToString();
+    }
+
+    private static string GetTagText(GrowthNodeSlotUI slot)
+    {
+        string branch = slot.Node.Branch switch
+        {
+            GrowthBranchType.TACTICS => "전술·자원",
+            GrowthBranchType.DEALER => "딜러",
+            GrowthBranchType.TANK => "탱커",
+            GrowthBranchType.SUPPORTER => "서포터",
+            _ => "유물",
+        };
+        return slot.IsTrait ? $"{branch} · 특성 강화" : branch;
     }
 
     private void OnSlotClicked(GrowthNodeSlotUI slot)
@@ -178,11 +317,13 @@ public class GrowthNodeUI : MonoBehaviour
     private void OnSlotHoverEntered(GrowthNodeSlotUI slot)
     {
         hoveredSlot = slot;
+        slot.SetHovered(true, hoverRingColor);
         if (IsOpen) RefreshInfo();
     }
 
     private void OnSlotHoverExited(GrowthNodeSlotUI slot)
     {
+        slot.SetHovered(false, hoverRingColor);
         if (hoveredSlot != slot) return;
         hoveredSlot = null;
         if (IsOpen) RefreshInfo();
@@ -207,73 +348,12 @@ public class GrowthNodeUI : MonoBehaviour
         Growth.ResetAll();   //Changed로 갱신
     }
 
-    //선행 노드(없으면 본부) → 노드 연결선. 슬롯 위치가 고정이라 처음 열 때 한 번만 생성
-    private void CreateLines()
-    {
-        Dictionary<GrowthNodeData, RectTransform> positions = slots.ToDictionary(slot => slot.Node, slot => slot.RectTransform);
-        foreach (GrowthNodeSlotUI slot in slots)
-        {
-            if (slot.Node.Prerequisites.Count == 0)
-            {
-                lines.Add((CreateLine(headquarters.anchoredPosition, slot.RectTransform.anchoredPosition), null));
-                continue;
-            }
-
-            foreach (GrowthNodePrerequisite prerequisite in slot.Node.Prerequisites)
-            {
-                if (!positions.TryGetValue(prerequisite.Node, out RectTransform from)) continue;
-                lines.Add((CreateLine(from.anchoredPosition, slot.RectTransform.anchoredPosition), prerequisite));
-            }
-        }
-    }
-
-    private Image CreateLine(Vector2 from, Vector2 to)
-    {
-        Image line = Instantiate(lineTemplate, lineContent);
-        line.gameObject.SetActive(true);
-        RectTransform rect = line.rectTransform;
-        Vector2 delta = to - from;
-        rect.anchoredPosition = (from + to) * 0.5f;
-        rect.sizeDelta = new Vector2(delta.magnitude, lineWidth);
-        rect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
-        return line;
-    }
-
-    private Color GetStateColor(GrowthNodeData node, GrowthNodeState state)
-    {
-        Color branchColor = GetBranchColor(node.Branch);
-        return state switch
-        {
-            GrowthNodeState.NOT_IMPLEMENTED => notImplementedColor,
-            GrowthNodeState.LOCKED => lockedColor,
-            GrowthNodeState.NOT_ENOUGH_STARS => new Color(branchColor.r * notEnoughStarsDim, branchColor.g * notEnoughStarsDim, branchColor.b * notEnoughStarsDim, 1f),
-            _ => branchColor,   //구매 가능·최대
-        };
-    }
-
-    private Color GetBranchColor(GrowthBranchType branch) => branch switch
-    {
-        GrowthBranchType.TACTICS => tacticsColor,
-        GrowthBranchType.DEALER => dealerColor,
-        GrowthBranchType.TANK => tankColor,
-        GrowthBranchType.SUPPORTER => supporterColor,
-        _ => relicColor,
-    };
-
-    private static string GetStateSuffix(GrowthNodeState state) => state switch
-    {
-        GrowthNodeState.NOT_IMPLEMENTED => "  준비 중",
-        GrowthNodeState.LOCKED => "  잠김",
-        GrowthNodeState.MAX => "  최대",
-        _ => "",
-    };
-
     private static string GetStateMessage(GrowthNodeState state, int cost) => state switch
     {
-        GrowthNodeState.NOT_IMPLEMENTED => "<color=#aaa>효과 준비 중 — 아직 구매할 수 없습니다</color>",
-        GrowthNodeState.LOCKED => "<color=#f88>선행 조건을 모두 채우면 열립니다</color>",
-        GrowthNodeState.MAX => "<color=#fd8>최대 레벨입니다</color>",
-        GrowthNodeState.NOT_ENOUGH_STARS => $"<color=#f88>별이 부족합니다 (필요 {cost})</color>",
-        _ => $"<color=#8f8>클릭하면 별 {cost}개로 구매합니다</color>",
+        GrowthNodeState.NOT_IMPLEMENTED => "효과 준비 중 — 아직 구매할 수 없습니다",
+        GrowthNodeState.LOCKED => "선행 조건을 모두 채우면 열립니다",
+        GrowthNodeState.MAX => "이미 찍은 노드입니다",
+        GrowthNodeState.NOT_ENOUGH_STARS => $"별이 부족합니다 (필요 {cost})",
+        _ => $"클릭하면 별 {cost}개로 구매합니다",
     };
 }
