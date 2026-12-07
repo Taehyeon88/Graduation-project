@@ -7,6 +7,7 @@ public class PlayerSkillSystem : Singleton<PlayerSkillSystem>
     [SerializeField] private PlayerSkillData skillData;   //플레이어 스킬은 1개만 존재
 
     public PlayerSkillData SkillData => skillData;
+    public int MaxUses { get; private set; }         //이번 전투의 최대 사용 횟수 (HUD 표시용)
     public int RemainingUses { get; private set; }
     private bool usedThisTurn;   //플레이어 스킬은 한 턴에 1번만
 
@@ -54,7 +55,8 @@ public class PlayerSkillSystem : Singleton<PlayerSkillSystem>
     {
         if (turnGA.Type == TurnType.StartBattle)
         {
-            RemainingUses = skillData.MaxUses + GameSystem.Instance.GetGrowthBonus(GrowthNodeType.DAGGER_USES);   //공용 트리 단도 보급
+            MaxUses = skillData.MaxUses + GameSystem.Instance.GetGrowthBonus(GrowthNodeType.DAGGER_USES);   //공용 트리 단도 보급
+            RemainingUses = MaxUses;
             usedThisTurn = false;
         }
         else if (turnGA.Type == TurnType.Player)

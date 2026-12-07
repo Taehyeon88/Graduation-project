@@ -6,8 +6,12 @@ using UnityEngine;
 public class HandView : MonoBehaviour
 {
     [Range(0f, 2f)]
-    [SerializeField] private float spacingRate = 1.15f;     //카드 간격 비율 (비율 * 카드 너비, 1 초과면 카드 사이에 여유)
+    [SerializeField] private float spacingRate = 0.92f;     //카드 간격 비율 (비율 * 카드 너비, 1 미만이면 카드끼리 겹침)
     [SerializeField] private float layoutDuration = 0.15f;
+
+    [Header("Fan")]
+    [SerializeField] private float fanAngle = 2f;           //양끝 카드의 기울기 (왼쪽은 반시계, 오른쪽은 시계)
+    [SerializeField] private float fanDrop = 3f;            //양끝 카드가 아래로 내려가는 거리 (px)
 
     private readonly List<CardView> cards = new();
 
@@ -39,9 +43,13 @@ public class HandView : MonoBehaviour
             RectTransform card = cards[i].GetComponent<RectTransform>();
 
             float moveDistance = (i - (cardCount - 1) / 2f) * spacingRate * card.rect.width;
+            float t = cardCount > 1 ? i / (float)(cardCount - 1) : 0.5f;
+            float edge = Mathf.Abs(t - 0.5f) * 2f;                  //가운데 0, 양끝 1
+            float angle = Mathf.Lerp(fanAngle, -fanAngle, t);
 
-            card.DOAnchorPos(new Vector2(moveDistance, 0f), duration);
-            card.DORotateQuaternion(Quaternion.identity, duration);
+            card.SetSiblingIndex(i);                                //오른쪽 카드가 위에 그려짐
+            card.DOAnchorPos(new Vector2(moveDistance, -fanDrop * edge), duration);
+            card.DORotateQuaternion(Quaternion.Euler(0f, 0f, angle), duration);
         }
         yield return new WaitForSeconds(duration);
     }

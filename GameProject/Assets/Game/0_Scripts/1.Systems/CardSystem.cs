@@ -307,7 +307,8 @@ public class CardSystem : Singleton<CardSystem>
 
     private Vector3 GetCardWorldPosition(CardView cardView)
     {
-        Vector3 screenPos = cardView.GetComponent<RectTransform>().position;   //Overlay 캔버스라 화면 좌표
+        RectTransform rect = cardView.GetComponent<RectTransform>();
+        Vector3 screenPos = rect.TransformPoint(rect.rect.center);             //Overlay 캔버스라 화면 좌표 (피벗이 아니라 카드 중심)
         screenPos.z = Mathf.Abs(Camera.main.transform.position.z);             //월드 z=0 평면
         return Camera.main.ScreenToWorldPoint(screenPos);
     }

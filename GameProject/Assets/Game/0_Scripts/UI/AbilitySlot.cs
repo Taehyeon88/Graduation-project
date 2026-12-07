@@ -4,8 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [Serializable]
-public class AbilitySlot   //정보 패널의 특성·소문 공용 슬롯 (비면 Null_Text만 켠다)
+public class AbilitySlot   //정보 패널의 특성·소문 공용 슬롯 (비면 root를 통째로 숨기고, root가 없으면 Null_Text만 켠다)
 {
+    [SerializeField] private GameObject root;   //슬롯 전체 묶음. 지정하면 빈 슬롯을 통째로 숨김
     [SerializeField] private Image icon;   //소문 슬롯은 비워 둔다
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text description;
@@ -13,6 +14,7 @@ public class AbilitySlot   //정보 패널의 특성·소문 공용 슬롯 (비�
 
     public void SetUp(string name, string desc, Sprite sprite)
     {
+        if (root != null) root.SetActive(true);
         if (icon != null)
         {
             icon.gameObject.SetActive(true);
@@ -21,13 +23,19 @@ public class AbilitySlot   //정보 패널의 특성·소문 공용 슬롯 (비�
         }
         nameText.gameObject.SetActive(true);
         description.gameObject.SetActive(true);
-        nullText.gameObject.SetActive(false);
+        if (nullText != null) nullText.gameObject.SetActive(false);
         nameText.text = RichTextFormatter.Format(name);
         description.text = RichTextFormatter.Format(desc);
     }
 
     public void Clear()
     {
+        if (root != null)
+        {
+            root.SetActive(false);
+            return;
+        }
+
         if (icon != null) icon.gameObject.SetActive(false);
         nameText.gameObject.SetActive(false);
         description.gameObject.SetActive(false);

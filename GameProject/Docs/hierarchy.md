@@ -32,8 +32,8 @@
 | GameObject | 자식 수 | 비고 |
 |---|---|---|
 | Left Canvas | 3 | Canvas, CanvasScaler, GraphicRaycaster |
-| Bottom Canvas | 6 | 〃 |
-| Right Canvas | 2 | 〃, Layer 5 |
+| Bottom Canvas | 13 | 〃 (2026-12-07 전투 HUD 교체로 6→13, 아래 5절) |
+| Right Canvas | 4 | 〃, Layer 5. 자식은 호버 정보 패널 4종(`TokenDetailsUI`·`TerrainDetailsUI`·`CaptainDetailsUI`·`EnemyFlagDetailsUI`) — 이전 표기 "2"는 낡은 값이었음 |
 | Tooltip Canvas | 2 | Canvas, CanvasScaler (GraphicRaycaster 없음) |
 | Middle Canvas | 1 | Canvas, CanvasScaler, GraphicRaycaster |
 | Canvas | 1 | **비활성(`activeSelf: false`)**. 자식이 스크립트 없는 일반 `Image` 하나뿐 — 3절 참고 |
@@ -150,4 +150,11 @@
 - 다른 씬 메모 (이 문서 조사 범위 밖): StageScene `--- UI ---`에 `StageInfo Canvas`(스테이지 정보 팝업, `StageInfoPopupUI`) 추가 — 상세는 `feature-spec/11_stage_progress.md` 3-1.
 - StageScene 영웅 승급 (2026-11-16): `--- SYSTEMS ---/PromotionSystem`(`PromotionSystem`), `--- UI ---/Promotion Canvas`(`PromotionUI`, Canvas sortingOrder 90 — StageInfo Canvas(100) 아래. 자식: 좌하단 `OpenButton`("영웅 관리"), `Panel`(기본 비활성) 아래 `Window`·`HeroButtonTemplate`·`ChoicePanel`(+`OptionTemplate`)·`ConfirmPanel`). `StageSelectSystem.promotionUI`에 연결 — 상세는 `feature-spec/13_growth.md` §5.
 - StageScene 공용 트리 (2026-11-17): `--- SYSTEMS ---/GrowthNodeSystem`(`GrowthNodeSystem`, `nodes`에 노드 에셋 27개), `--- UI ---/GrowthNode Canvas`(`GrowthNodeUI`, Canvas sortingOrder 90 — Promotion Canvas 바로 아래. 자식: 좌하단 `OpenButton`("공용 트리", "영웅 관리" 오른쪽), `Panel`(기본 비활성) 아래 `Window`(`Title`·`StarsText`·`ResetButton`·`CloseButton`·`Tree`(`Lines`+`LineTemplate`·`Headquarters`·`Node_코드` 27개)·`InfoPanel`)·`ConfirmPanel`). `StageSelectSystem.growthNodeUI`에 연결 — 상세는 `feature-spec/13_growth.md` §6.
-- GameDemoScene 적 AI·웨이브 HUD·패배 사유 (2026-12-07): `--- PROCESSORS ---/EnemyAIProcessor`(`EnemyAIProcessor`), `--- UI ---` 안 `TurnOrderUI`와 같은 부모 아래 `WaveInfoUI`(`WaveInfoUI`+TMP, 앵커 우측 중앙 y -245, `waveText` 자기 TMP 연결), `GameOverUI/ReasonText`(TMP, `GameOverUI.reasonText`에 연결). 씬 YAML을 직접 편집해 추가했으므로 에디터에서 위치·색 확인 필요.
+- GameDemoScene 적 AI·웨이브 HUD·패배 사유 (2026-12-07): `--- PROCESSORS ---/EnemyAIProcessor`(`EnemyAIProcessor`), `--- UI ---` 안 `TurnOrderUI`와 같은 부모 아래 `WaveInfoUI`(`WaveInfoUI`+TMP, `waveText` 자기 TMP 연결 — 위치는 2026-12-07 전투 HUD 교체로 상단 중앙 알약(`pill`)으로 이동, 아래 항목 참고), `GameOverUI/ReasonText`(TMP, `GameOverUI.reasonText`에 연결). 씬 YAML을 직접 편집해 추가했으므로 에디터에서 위치·색 확인 필요.
+- GameDemoScene 전투 HUD 교체 (2026-12-07, 기준 = `Art/BattleHUD` 가이드, 표시 계층만 변경):
+  - Canvas 스케일: Right Canvas를 `ConstantPixelSize 800×600` → `ScaleWithScreenSize 1920×1080 match 0.5`로 변경해 Left/Bottom/Middle/Right/Tooltip과 통일. GAMEMASTER의 Top·Cheat·SettingUI Canvas는 `match 0` 유지(16:9에서는 동일).
+  - `Bottom Canvas` 자식(13): `BottomGradient`, `TurnEndButtonUI`(`TurnEndUI`+`GraphicTinter`), `AP_UI`(`APUI` — 보석 칸은 `GemTemplate` 복제, `ConnectionLine`), `Select_Grid_UI_Range`, `HandView`, `DrawPilePoint`, `DiscardPilePoint`, `PileofCardUI`, `DrawCardUI`(+`GraphicTinter`), `UseSkillUI`(+`GraphicTinter`, 자식 `ChargeTemplate` = 단도 남은 횟수 견본), `TurnOrderUI`(라운드 번호·단계 배지 3단어, 읽기 전용), `WaveInfoUI`(상단 중앙 알약), `StarConditionUI`(우상단 별 조건 3줄, 읽기 전용, 신규).
+  - `Right Canvas`의 정보 패널 4종은 모두 같은 새 틀(`panel_unitinfo`)로 통일, 우상단 고정 위치.
+  - GAMEMASTER `Top Canvas`: `DisPlayUI`의 HorizontalLayoutGroup은 꺼 두고 `TopBarBG`·`Setting`·`Stage`·`Insignia`·`Star` 를 절대 좌표 배치. 이 프리팹은 StageScene·StartScene·Tavern·MapTestScene과 공유 — 해당 씬 인스턴스의 옛 위치 오버라이드는 제거함.
+  - 유닛 월드 Canvas: `CombatantViewBase`의 `Canvas` z 회전 36° → 0°(수치판을 화면과 평행하게). 구조는 `StatsPlate`(`Plate`·`AtkIcon`·`HpIcon`·`SpdIcon`·`DamageText`·`HPText`·`SpeedText`·`Traits`)로 교체. `EnemyView`·`ObstacleView`는 이 중첩 프리팹 위의 오버라이드(적 판 스프라이트 / 장애물 1칸). 깃발(`EnemyFlagView`·`HeroCaptainView`)은 `HP` 육각.
+  - 안 쓰게 된 비활성 요소(삭제 보류, 목록만): `AP_UI`의 `Fill Area`·`APUIText`·Slider, `TurnOrderUI`의 옛 `Player`·`AutoBattle`·`Enemy`와 꺼진 HorizontalLayoutGroup, `DisPlayUI`의 꺼진 HorizontalLayoutGroup, `TurnEndButtonUI/TurnEndUIText`, `DrawCardUI/Text (TMP)`, 더미 버튼 2개의 `Label`.

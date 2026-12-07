@@ -6,8 +6,7 @@ public class CardViewInPile : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 {
     public Card Card { get; private set; }
 
-    [SerializeField] private Transform manas;   //코스트 슬롯 부모 (코스트 개수만큼 하위 슬롯 활성화)
-    [SerializeField] private Image image;
+    [SerializeField] private CardFaceUI face;   //카드 앞면 (이름·비용·그림·수치·특성 아이콘)
 
     private RectTransform rectTransform;
     private bool isHovered = false;
@@ -22,9 +21,7 @@ public class CardViewInPile : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         Card = card;
         rectTransform = GetComponent<RectTransform>();
-        SetCost(card.APCost);
-        image.sprite = card.Image;
-        image.preserveAspect = true;   //틀은 1:1 고정, 스프라이트 비율 유지
+        face.SetUp(card);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -41,12 +38,6 @@ public class CardViewInPile : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     }
 
     //Privates
-    private void SetCost(int cost)
-    {
-        for (int i = 0; i < manas.childCount; i++)
-            manas.GetChild(i).gameObject.SetActive(i < cost);
-    }
-
     private void HideTooltip()
     {
         if (!isHovered) return;

@@ -279,7 +279,7 @@ public interface IHaveDamage { float Damage_Amount { get; } }
       [field: SerializeField] public int MovePoint { get; private set; }
   }
   ```
-- `~Data` 클래스 목록: `TokenData`(공통 베이스), `CombatantData`(→ `TokenData` 상속, 추상) → `HeroData`/`EnemyData`/`ObstacleData`/`EnemyFlagData`/`HeroCaptainData`, `TerrainData`(토큰이 아닌 발판 데이터, `ScriptableObject` 직접 상속), `SkillData`(휴면), `PlayerSkillData`, `TraitData`, `StageData`, `WaveData`, `StatusEffectData`, `SoundData`, `VisualGridData`, `RumorData`(전부 `5.Data/`, 총 17개). `StageData`는 `NeutralPositions`/`ObstacleSpawns`/`TerrainSpawns`로 지형 배치를 들고 있다([feature-spec/08_terrain_obstacle.md](feature-spec/08_terrain_obstacle.md)). `RumorData`와 `PlayerSkillData`는 `TraitData`처럼 `[field: SerializeReference, SR]`로 추상 `PlayerSkill`(`Models/`) 서브클래스(`PlayerSkills/`)를 조립한다.
+- `~Data` 클래스 목록: `TokenData`(공통 베이스), `CombatantData`(→ `TokenData` 상속, 추상) → `HeroData`/`EnemyData`/`ObstacleData`/`EnemyFlagData`/`HeroCaptainData`, `TerrainData`(토큰이 아닌 발판 데이터, `ScriptableObject` 직접 상속; 선택 필드 `Marker` = 칸 앞 모서리 표시 스프라이트, 풀숲만 사용 — 2026-12-07 추가, `TerrainView.marker`가 표시), `SkillData`(휴면), `PlayerSkillData`, `TraitData`, `StageData`, `WaveData`, `StatusEffectData`, `SoundData`, `VisualGridData`, `RumorData`(전부 `5.Data/`, 총 17개). `StageData`는 `NeutralPositions`/`ObstacleSpawns`/`TerrainSpawns`로 지형 배치를 들고 있다([feature-spec/08_terrain_obstacle.md](feature-spec/08_terrain_obstacle.md)). `RumorData`와 `PlayerSkillData`는 `TraitData`처럼 `[field: SerializeReference, SR]`로 추상 `PlayerSkill`(`Models/`) 서브클래스(`PlayerSkills/`)를 조립한다.
 - **SO는 데이터만 들고, 동작은 넣지 않는다.** 예외: `VisualGridData.cs`는 중첩 `abstract class VisualGridType`(`FillType`/`BorderType`/`SymbolType`)에 실제 로직을 갖고 있다 — 이번 작업에서 리팩터링하지 않고 11절에 위반으로만 기록한다.
 
 <a id="sec-11"></a>

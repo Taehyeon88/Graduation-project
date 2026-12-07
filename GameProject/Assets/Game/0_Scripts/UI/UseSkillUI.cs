@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using IsoTools;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 //버튼을 드래그해서 대상 위에 놓으면 플레이어 스킬 사용
 public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
@@ -13,12 +15,38 @@ public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     [SerializeField] private IsoObject coreHighlight;       //그리드 밖 적 코어용 하이라이트
     [SerializeField] private Vector3 coreHighlightIsoPosition;
 
+    [SerializeField] private GraphicTinter tinter;          //사용할 수 없을 때 어둡게 (버튼 그림만)
+
+    [Header("Charges")]
+    [SerializeField] private Image chargeTemplate;      //남은 횟수 아이콘 1개 견본 (비활성 자식, 복제해서 최대 횟수만큼 만듦)
+    [SerializeField] private float chargePitch = 32f;   //아이콘 왼쪽 끝 사이 간격
+    [SerializeField] private float chargeOffsetY = -6f; //버튼 아래쪽 모서리 기준 위쪽 모서리 위치 (아래가 음수)
+
+    private readonly List<Image> charges = new();
+    private int shownMax = -1;       //마지막으로 표시한 값 (바뀔 때만 갱신)
+    private int shownRemaining = -1;
+
     private bool isDragging;
     private Token snapTarget;
 
     private void OnDisable()
     {
         ResetDrag();
+    }
+
+    private void LateUpdate()
+    {
+        if (PlayerSkillSystem.Instance == null) return;
+
+        if (tinter != null) tinter.SetDisabled(!PlayerSkillSystem.Instance.CanUse());
+
+        int max = PlayerSkillSystem.Instance.MaxUses;
+        int remaining = PlayerSkillSystem.Instance.RemainingUses;
+        if (max == shownMax && remaining == shownRemaining) return;
+
+        shownMax = max;
+        shownRemaining = remaining;
+        RefreshCharges(max, remaining);
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -57,6 +85,21 @@ public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     }
 
     //Privates
+    //버튼 아래 가운데 정렬, 쓴 만큼 오른쪽부터 숨김
+    private void RefreshCharges(int max, int remaining)
+    {
+        while (charges.Count < max)
+            charges.Add(Instantiate(chargeTemplate, chargeTemplate.transform.parent));
+
+        float firstX = -((max - 1) * chargePitch) / 2f;
+        for (int i = 0; i < charges.Count; i++)
+        {
+            Image charge = charges[i];
+            charge.gameObject.SetActive(i < remaining);
+            charge.rectTransform.anchoredPosition = new Vector2(firstX + i * chargePitch, chargeOffsetY);
+        }
+    }
+
     private Token GetTokenUnderMouse()
     {
         //그리드 밖에 있는 적 코어(적 깃발)는 스프라이트 영역으로 판정

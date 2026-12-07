@@ -8,8 +8,8 @@ public class CardView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
 {
     public Card Card { get; private set; }
 
-    [SerializeField] private Transform manas;   //코스트 슬롯 부모 (코스트 개수만큼 하위 슬롯 활성화)
-    [SerializeField] private Image image;
+    [SerializeField] private CardFaceUI face;   //카드 앞면 (이름·비용·그림·수치·특성 아이콘)
+    [SerializeField] private GraphicTinter tinter;   //낼 수 없을 때 어둡게
 
     [Header("Select Direct Element")]
     [SerializeField] private float selectedScale = 1.15f;
@@ -17,6 +17,13 @@ public class CardView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
 
     private RectTransform rectTransform;
     private bool isHovered = false;
+
+    private void LateUpdate()
+    {
+        if (Card == null || tinter == null || CardSystem.Instance == null) return;
+
+        tinter.SetDisabled(!CardSystem.Instance.CanPlay(Card));   //AP 부족·튜토리얼 제한이면 어둡게
+    }
 
     private void OnDestroy()
     {
@@ -29,9 +36,7 @@ public class CardView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
     {
         Card = card;
         rectTransform = GetComponent<RectTransform>();
-        SetCost(card.APCost);
-        image.sprite = card.Image;
-        image.preserveAspect = true;   //틀은 1:1 고정, 스프라이트 비율 유지
+        face.SetUp(card);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -53,12 +58,6 @@ public class CardView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
     public void SetSelected(bool selected)
     {
         transform.DOScale(selected ? selectedScale : 1f, selectDuration);
-    }
-
-    private void SetCost(int cost)
-    {
-        for (int i = 0; i < manas.childCount; i++)
-            manas.GetChild(i).gameObject.SetActive(i < cost);
     }
 
     public void OnPointerClick(PointerEventData eventData)

@@ -52,6 +52,7 @@ MonoBehaviour:
   speedText: {fileID: 5705215741738359352}
   statusEffectsUI: {fileID: 3335590562542979427}
   traitsUI: {fileID: 7824565847360239685}
+  maxCriticalStack: 1
 --- !u!114 &7742585303409925659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272,6 +273,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7227877467790263161, guid: 888032aeab9a6884482de47824ac3084, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 31b8f7f6995a9544cbf1770e888e20cd, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 1913706566191870194, guid: 888032aeab9a6884482de47824ac3084, type: 3}

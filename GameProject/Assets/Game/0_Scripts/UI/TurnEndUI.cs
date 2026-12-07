@@ -3,7 +3,15 @@ using UnityEngine.UI;
 
 public class TurnEndUI : MonoBehaviour
 {
-    
+    [SerializeField] private GraphicTinter tinter;   //플레이어 턴이 아니거나 튜토리얼이 막을 때 어둡게
+
+    private void LateUpdate()
+    {
+        if (tinter == null || TurnSystem.Instance == null) return;
+
+        tinter.SetDisabled(TurnSystem.Instance.CurrentTurn != TurnType.Player || !TutorialSystem.AllowsTurnEnd());
+    }
+
     private void OnEnable()
     {
         var button = GetComponent<Button>();
