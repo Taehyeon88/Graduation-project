@@ -9,7 +9,9 @@ public class TokenGrid : MonoBehaviour
     [SerializeField] private Transform gridTransform;
     [SerializeField] private Transform gridTilePool;
     [SerializeField] private IsoObject sideTilePrefab;
+    [SerializeField] private Sprite heroSideTileSprite;    //비우면 프리팹 기본 이미지
     [SerializeField] private Vector3 heroSideTilePosition;
+    [SerializeField] private Sprite enemySideTileSprite;
     [SerializeField] private Vector3 enemySideTilePosition;
     [field: SerializeField] public int width { get; private set; }
     [field: SerializeField] public int height { get; private set; }
@@ -60,17 +62,19 @@ public class TokenGrid : MonoBehaviour
             }
         }
 
-        CreateSideTile(heroSideTilePosition);
-        CreateSideTile(enemySideTilePosition);
+        CreateSideTile(heroSideTilePosition, heroSideTileSprite);
+        CreateSideTile(enemySideTilePosition, enemySideTileSprite);
     }
 
     //그리드 양옆(아군/적 진영) 타일 생성
-    private void CreateSideTile(Vector3 isoPosition)
+    private void CreateSideTile(Vector3 isoPosition, Sprite sprite)
     {
         if (sideTilePrefab == null) return;   //프리팹이 비어 있으면 사이드 타일 없이 생성 (주점 등)
 
         IsoObject sideTile = Instantiate(sideTilePrefab, TokenSystem.Instance.IsoWorld.transform);
         sideTile.position = isoPosition;
+
+        if (sprite != null) sideTile.GetComponentInChildren<SpriteRenderer>().sprite = sprite;
     }
 
     //중립지대 등록 (토큰 없이 칸만 막고 바닥 타일은 랜덤 중립 스프라이트로 교체, 스프라이트 미할당 시 숨김)

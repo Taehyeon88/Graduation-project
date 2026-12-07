@@ -3543,8 +3543,10 @@ MonoBehaviour:
   gridTransform: {fileID: 2039442282}
   gridTilePool: {fileID: 255451089}
   sideTilePrefab: {fileID: 0}
-  heroSideTilePosition: {x: -1.1, y: 0, z: -0.3}
-  enemySideTilePosition: {x: 4.1, y: 0, z: 0.3}
+  heroSideTileSprite: {fileID: 21300000, guid: 4ac6a55de89737649859b47ae27a7252, type: 3}
+  heroSideTilePosition: {x: -1, y: 0, z: 0}
+  enemySideTileSprite: {fileID: 21300000, guid: 009b4c812092b0e47bf32e77f125ff9c, type: 3}
+  enemySideTilePosition: {x: 4, y: 0, z: 0}
   <width>k__BackingField: 1
   <height>k__BackingField: 1
   neutralTileSprites:

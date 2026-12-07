@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: "\uC9C0\uADF8\uBA3C\uD2B8"
   m_EditorClassIdentifier: Assembly-CSharp::HeroCaptainData
   <Id>k__BackingField: 9001
-  <Sprite>k__BackingField: {fileID: 21300000, guid: 2be8b22dda33e704598151878f13c5e9, type: 3}
-  <Health>k__BackingField: 10
+  <Sprite>k__BackingField: {fileID: 21300000, guid: bcbcda658d3073642bbba0df0bf699f3, type: 3}
   <Damage>k__BackingField: 0
+  <Health>k__BackingField: 10
   <Speed>k__BackingField: -1
   <Traits>k__BackingField: []
   <RetaliateTrait>k__BackingField: {fileID: 11400000, guid: 55f01799b9055614ba3654d7e66a281c, type: 2}

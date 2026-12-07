@@ -376,6 +376,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (18)
@@ -555,6 +559,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (19)
@@ -624,6 +632,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (29)
@@ -904,6 +916,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (50)
@@ -1149,6 +1165,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (49)
@@ -1534,6 +1554,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (22)
@@ -1613,6 +1637,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (56)
@@ -2445,6 +2473,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (33)
@@ -2957,6 +2989,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (40)
@@ -3218,6 +3254,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (45)
@@ -3419,6 +3459,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (21)
@@ -4469,6 +4513,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (13)
@@ -4600,6 +4648,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (5)
@@ -5055,6 +5107,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (20)
@@ -5129,6 +5185,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (60)
@@ -5317,6 +5377,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (42)
@@ -5546,6 +5610,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (46)
@@ -5752,6 +5820,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (62)
@@ -6089,6 +6161,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (4)
@@ -6225,6 +6301,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (54)
@@ -6870,6 +6950,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (37)
@@ -7288,6 +7372,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (55)
@@ -7361,6 +7449,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1
@@ -7430,6 +7522,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (34)
@@ -8054,6 +8150,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (63)
@@ -8159,6 +8259,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (6)
@@ -9302,14 +9406,16 @@ MonoBehaviour:
   gridTransform: {fileID: 1500705106}
   gridTilePool: {fileID: 255451089}
   sideTilePrefab: {fileID: 6177144786803250448, guid: eba554f9986ea044987883ddb1b9fd0b, type: 3}
-  heroSideTilePosition: {x: -1.1, y: 0, z: -0.3}
-  enemySideTilePosition: {x: 4.1, y: 0, z: 0.3}
+  heroSideTileSprite: {fileID: 21300000, guid: 4ac6a55de89737649859b47ae27a7252, type: 3}
+  heroSideTilePosition: {x: -1, y: 0, z: -0.4}
+  enemySideTileSprite: {fileID: 21300000, guid: 009b4c812092b0e47bf32e77f125ff9c, type: 3}
+  enemySideTilePosition: {x: 4, y: 0, z: 0.4}
   <width>k__BackingField: 4
   <height>k__BackingField: 4
   neutralTileSprites:
-  - {fileID: 21300000, guid: 2f954bfac9553334397567cd2a7120e6, type: 3}
-  - {fileID: 21300000, guid: b7953a37cb4b86a4290cadac29cb9777, type: 3}
-  - {fileID: 21300000, guid: eee96101463a13547b82c5c573351a1a, type: 3}
+  - {fileID: 21300000, guid: 35a2d7e7651c4734299e25a9b7f6b271, type: 3}
+  - {fileID: 21300000, guid: f0757dce0cafddf499511a00cfbee48a, type: 3}
+  - {fileID: 21300000, guid: 19e901a4eee37dc4b9ae814dd944aefa, type: 3}
 --- !u!114 &769043864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9611,6 +9717,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (38)
@@ -10381,6 +10491,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (48)
@@ -10450,6 +10564,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (44)
@@ -10581,6 +10699,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 19e901a4eee37dc4b9ae814dd944aefa, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (2)
@@ -11030,6 +11152,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 35a2d7e7651c4734299e25a9b7f6b271, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (11)
@@ -12261,6 +12387,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (31)
@@ -12420,6 +12550,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (17)
@@ -13047,6 +13181,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (15)
@@ -13798,6 +13936,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (1)
@@ -14851,6 +14993,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (27)
@@ -15125,6 +15271,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (52)
@@ -15520,6 +15670,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (53)
@@ -15656,6 +15810,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (47)
@@ -16289,6 +16447,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (14)
@@ -17029,6 +17191,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (24)
@@ -17217,6 +17383,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (35)
@@ -17708,6 +17878,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (26)
@@ -18086,6 +18260,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (43)
@@ -18798,6 +18976,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (30)
@@ -18872,6 +19054,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (10)
@@ -18941,6 +19127,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (57)
@@ -19015,6 +19205,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 35a2d7e7651c4734299e25a9b7f6b271, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (12)
@@ -19311,6 +19505,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (16)
@@ -20358,6 +20556,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (3)
@@ -20432,6 +20634,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (23)
@@ -20734,6 +20940,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (59)
@@ -20940,6 +21150,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (51)
@@ -21009,6 +21223,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (8)
@@ -22641,6 +22859,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 35a2d7e7651c4734299e25a9b7f6b271, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (7)
@@ -23089,6 +23311,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (61)
@@ -23599,6 +23825,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (32)
@@ -25079,6 +25309,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (41)
@@ -25280,6 +25514,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (28)
@@ -25563,6 +25801,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (39)
@@ -25803,6 +26045,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (58)
@@ -25872,6 +26118,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (9)
@@ -25990,6 +26240,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (36)
@@ -26209,6 +26463,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8349450777730181904, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e4b949f7da59a6545a1abdd8f272223b, type: 3}
     - target: {fileID: 8804744866661475381, guid: 216766530c0c7c14ba95d2686381b37c, type: 3}
       propertyPath: m_Name
       value: TestTile_1 (25)

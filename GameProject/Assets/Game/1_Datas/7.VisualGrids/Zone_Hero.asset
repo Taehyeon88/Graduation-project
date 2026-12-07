@@ -22,4 +22,4 @@ MonoBehaviour:
       data:
         sortingOrder: 30
         Color: {r: 1, g: 1, b: 1, a: 1}
-        sprite: {fileID: 21300000, guid: 43da13274ec9fcb49902652f4799b144, type: 3}
+        sprite: {fileID: 21300000, guid: 8b1700f6824f3f7499a1958abb8c8de2, type: 3}
