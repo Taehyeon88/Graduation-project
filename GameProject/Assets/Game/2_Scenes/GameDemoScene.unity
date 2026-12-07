@@ -9307,9 +9307,9 @@ MonoBehaviour:
   <width>k__BackingField: 4
   <height>k__BackingField: 4
   neutralTileSprites:
-  - {fileID: 21300000, guid: 7448af2f7e415ae47be90aff98bb07ed, type: 3}
-  - {fileID: 21300000, guid: 44e35b0346c9aff47a896935a9a374ca, type: 3}
-  - {fileID: 21300000, guid: c186a64c5f2dee74b8683b21e3c4e676, type: 3}
+  - {fileID: 21300000, guid: 2f954bfac9553334397567cd2a7120e6, type: 3}
+  - {fileID: 21300000, guid: b7953a37cb4b86a4290cadac29cb9777, type: 3}
+  - {fileID: 21300000, guid: eee96101463a13547b82c5c573351a1a, type: 3}
 --- !u!114 &769043864
 MonoBehaviour:
   m_ObjectHideFlags: 0
