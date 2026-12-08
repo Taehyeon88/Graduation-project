@@ -1,11 +1,12 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class GridSelector : MonoBehaviour
 {
     [SerializeField] private TokenDetailsUI tokenDetailsUI;   //호버한 영웅·몬스터 정보 패널
     [SerializeField] private TerrainDetailsUI terrainDetailsUI;   //호버한 지형지물·장애물 정보 패널
-    [SerializeField] private StatusEffectDetailsListUI statusEffectDetailsUI;   //호버한 영웅·몬스터의 상태효과 목록
+    [SerializeField] private StatusTooltipUI statusTooltip;   //상태 아이콘 호버 시 그 효과, 영웅·몬스터 호버 시 모든 효과를 쌓아 보여 주는 툴팁
     [SerializeField] private CaptainDetailsUI captainDetailsUI;   //호버한 용병대장 정보 패널
     [SerializeField] private EnemyFlagDetailsUI enemyFlagDetailsUI;   //호버한 적 세력 깃발 정보 패널
 
@@ -17,6 +18,11 @@ public class GridSelector : MonoBehaviour
     private Token hoveredCore;   //마우스가 올라간 코어 (없으면 null)
     private bool clearHandled;   //승리 후 토큰 정리에 맞춰 호버 갱신을 한 번 처리했는지
     private bool selectingHandled;   //보상 선택 시작·종료에 맞춰 호버 갱신을 한 번 처리했는지
+
+    private CombatantView hoveredBodyToken;   //마우스가 올라간 칸의 영웅·몬스터 (상태효과 툴팁용, 없으면 null)
+    private CombatantView statusTooltipView;  //지금 툴팁이 보여 주는 유닛
+    private StatusEffectType? statusTooltipType;   //지금 툴팁이 보여 주는 효과 (null이면 유닛의 모든 효과)
+    private string statusTooltipSignature;    //툴팁 내용이 바뀌었는지 비교용 (효과 종류·중첩 수)
 
     private void OnEnable()
     {
@@ -36,6 +42,8 @@ public class GridSelector : MonoBehaviour
             selectingHandled = RewardSelectSystem.Instance.IsSelecting;
             hoveredGrid = Vector2Int.down;
         }
+
+        UpdateStatusTooltip();
 
         //그리드 밖의 코어(용병대장·적 깃발)는 타일이 아니라 스프라이트 영역으로 호버 판정 (호버 중에는 타일 호버 처리 생략)
         Token core = FindHoveredCore();
@@ -145,7 +153,7 @@ public class GridSelector : MonoBehaviour
         SoundSystem.Instance.PlaySound(HoverSoundId);
         if (tokenDetailsUI != null) tokenDetailsUI.Hide();
         if (terrainDetailsUI != null) terrainDetailsUI.Hide();
-        if (statusEffectDetailsUI != null) statusEffectDetailsUI.Hide();
+        hoveredBodyToken = null;
         if (core is HeroCaptainView captain)
         {
             captainDetailsUI.Show(captain);
@@ -207,10 +215,108 @@ public class GridSelector : MonoBehaviour
             else terrainDetailsUI.Hide();
         }
 
-        if (statusEffectDetailsUI != null)
+        hoveredBodyToken = showToken ? (CombatantView)token : null;
+    }
+
+    //상태효과 툴팁: 상태 아이콘 위면 그 효과만, 아니면 호버한 유닛의 모든 효과 (카드 조준·더미 창이 열려 있으면 숨김)
+    private void UpdateStatusTooltip()
+    {
+        if (statusTooltip == null) return;
+
+        CombatantView view = null;
+        StatusEffectType? type = null;
+        if (!Interactions.Instance.IsCardTargetMode && !Interactions.Instance.IsPileViewOpen)
         {
-            if (showToken) statusEffectDetailsUI.Show((CombatantView)token);
-            else statusEffectDetailsUI.Hide();
+            if (TryFindHoveredIcon(out CombatantView iconView, out StatusEffectType iconType))
+            {
+                view = iconView;
+                type = iconType;
+            }
+            else if (hoveredBodyToken != null && hoveredBodyToken.StatusEffectsUI != null && hoveredBodyToken.GetStatusEffects().Length > 0)
+            {
+                view = hoveredBodyToken;
+            }
         }
+
+        if (view == null)
+        {
+            if (statusTooltipView != null) statusTooltip.Hide();
+            statusTooltipView = null;
+            statusTooltipType = null;
+            statusTooltipSignature = null;
+            return;
+        }
+
+        string signature = GetStatusSignature(view, type);
+        if (view == statusTooltipView && type == statusTooltipType && signature == statusTooltipSignature) return;
+
+        statusTooltipView = view;
+        statusTooltipType = type;
+        statusTooltipSignature = signature;
+        ShowStatusTooltip(view, type);
+    }
+
+    private bool TryFindHoveredIcon(out CombatantView view, out StatusEffectType type)
+    {
+        Camera camera = Camera.main;
+        Vector2 mouse = Input.mousePosition;
+        foreach (CombatantView candidate in TokenSystem.Instance.HeroViews.Cast<CombatantView>().Concat(TokenSystem.Instance.EnemyViews))
+        {
+            if (candidate == null || !candidate.gameObject.activeInHierarchy || candidate.StatusEffectsUI == null) continue;
+            if (!candidate.StatusEffectsUI.TryGetIconAt(mouse, camera, out type)) continue;
+
+            view = candidate;
+            return true;
+        }
+
+        view = null;
+        type = default;
+        return false;
+    }
+
+    private static string GetStatusSignature(CombatantView view, StatusEffectType? type)
+    {
+        return string.Join(",", view.GetStatusEffects().Select(effect => $"{effect}:{view.GetStatusEffectStacks(effect)}")) + (type.HasValue ? $"|{type.Value}" : string.Empty);
+    }
+
+    private void ShowStatusTooltip(CombatantView view, StatusEffectType? onlyType)
+    {
+        StatusEffectType[] types = onlyType.HasValue ? new[] { onlyType.Value } : view.GetStatusEffects();
+        List<StatusTooltipUI.Entry> entries = types
+            .Select(effect => new StatusTooltipUI.Entry(StatusEffectSystem.Instance.GetData(effect), view.GetStatusEffectStacks(effect)))
+            .ToList();
+        int extra = Mathf.Max(0, entries.Count - StatusTooltipUI.MaxCards);
+
+        statusTooltip.Show(entries, extra, () => GetStatusTooltipTarget(view, onlyType), GetGridScreenRect, onlyType.HasValue);
+    }
+
+    //그리드 전체의 화면 영역 (툴팁이 유닛을 가리지 않도록 이 바깥에 놓음). 타일 중심이 정수든 +0.5든 덮도록 한 칸 여유
+    private static Rect GetGridScreenRect()
+    {
+        var isoWorld = TokenSystem.Instance.IsoWorld;
+        Camera camera = Camera.main;
+        float width = TokenSystem.Instance.gridWidth;
+        float height = TokenSystem.Instance.gridHeight;
+
+        Vector2 min = new(float.MaxValue, float.MaxValue);
+        Vector2 max = new(float.MinValue, float.MinValue);
+        foreach (Vector2 corner in new[] { new Vector2(-0.5f, -0.5f), new Vector2(width, -0.5f), new Vector2(-0.5f, height), new Vector2(width, height) })
+        {
+            Vector2 point = camera.WorldToScreenPoint(isoWorld.IsoToScreen(new Vector3(corner.x, corner.y, 0f)));
+            min = Vector2.Min(min, point);
+            max = Vector2.Max(max, point);
+        }
+        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+    }
+
+    //툴팁이 붙을 화면 영역: 아이콘 하나 또는 아이콘 줄 전체 (유닛이 사라졌으면 null)
+    private static Rect? GetStatusTooltipTarget(CombatantView view, StatusEffectType? onlyType)
+    {
+        if (view == null || view.StatusEffectsUI == null) return null;
+
+        Camera camera = Camera.main;
+        if (onlyType.HasValue)
+            return view.StatusEffectsUI.TryGetIconRect(onlyType.Value, camera, out Rect iconRect) ? iconRect : null;
+        return view.StatusEffectsUI.TryGetAllIconsRect(camera, out Rect allRect) ? allRect : null;
     }
 }

@@ -8,6 +8,7 @@
 - 데이터: `StatusEffectData`(SO) — `EffectType`, `Discription`, `spriteImage`. 에셋 위치 `Assets/Game/1_Datas/6.StatusEffects/`.
 - 등록: 씬의 `StatusEffectSystem.effectDatas` 배열에 에셋을 넣어야 한다 (`EffectType` 중복 시 `LogError`, 미등록 시 부여 단계에서 `KeyNotFoundException`).
 - 부여: `AddStatusEffectGA` → `StatusEffectSystem` → `CombatantView.AddStatusEffect` (스택 누적, `StatusEffectsUI`가 아이콘+스택 표시).
+- 툴팁: `UI/StatusTooltipUI.cs`가 효과마다 카드 한 장(왼쪽 6px 띠 = 버프 파랑/디버프 빨강, 아이콘·이름·`x중첩` 칩·'버프'/'디버프' 태그, 본문, 점선, 꼬리 줄)을 최대 3장까지 쌓아 상태 아이콘 옆(기본 왼쪽, 자리 없으면 오른쪽)에 붙인다. 넘치면 "외 N개". `GridSelector`가 상태 아이콘 위면 그 효과만(주황 강조 링), 유닛 칸 위면 모든 효과를 보여 준다. 버프/디버프는 `StatusEffectData.IsDebuff`(WEAK·VULNERABLE·STUN = 디버프), 꼬리 줄은 `StatusEffectData.ExpireText`(비우면 점선·꼬리 줄 생략).
 - 감소: 영웅만 `HeroSystem`이 `CombatantView.ReduceSEWhenMyTurnEnd`를 호출한다. 용병은 턴 종료 감소 훅이 없다.
 - 부여 수단: 카드는 `AddStatusEffectEffect`, 특성은 `AddStatusTraitEffect`에서 타입만 고른다.
 

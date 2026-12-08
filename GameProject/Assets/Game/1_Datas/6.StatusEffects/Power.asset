@@ -17,3 +17,4 @@ MonoBehaviour:
     \uCD94\uAC00"
   <spriteImage>k__BackingField: {fileID: 21300000, guid: d179005f43c3cb34ea0b4c4325c6094b, type: 3}
   <Color>k__BackingField: {r: 0.9789943, g: 0.32089198, b: 0.3214452, a: 1}
+  <ExpireText>k__BackingField: "전투 끝까지 유지"

@@ -16,6 +16,7 @@ public class CombatantView : Token, IDamageable
     [SerializeField] private TraitsUI traitsUI;   //특성 UI가 없는 프리팹(장애물 등)은 비워 둔다
 
     protected Dictionary<StatusEffectType, int> statusEffectUIs = new();
+    public StatusEffectsUI StatusEffectsUI => statusEffectsUI;   //상태효과 아이콘 줄 (툴팁 호버 판정용)
     public int MaxHealth
     {
         get { return maxHealth; }
