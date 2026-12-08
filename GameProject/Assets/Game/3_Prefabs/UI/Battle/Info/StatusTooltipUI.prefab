@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &467607787583963176
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7702098768022052669}
+  - component: {fileID: 5245275577366382633}
+  m_Layer: 0
+  m_Name: StatusTooltipUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &7702098768022052669
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 467607787583963176}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &5245275577366382633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 467607787583963176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67193db4f521a07468392192d2c2c373, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusTooltipUI
+  cardSprite: {fileID: 21300000, guid: 93bd5f0e59ce34845905d8f219e817d8, type: 3}
+  bandSprite: {fileID: 21300000, guid: 3d557f82966d405ca0ae3107231ab7ca, type: 3}
+  chipSprite: {fileID: 21300000, guid: e8b98fc97b02458caa30387917c8d961, type: 3}
+  tagSprite: {fileID: 21300000, guid: c705920c8c044237922965e6940de8aa, type: 3}
+  dividerSprite: {fileID: 21300000, guid: a69cee29f478403fb92f75e7149c8268, type: 3}
+  highlightSprite: {fileID: 21300000, guid: aac466ef27ea4398bd775ef4fc764ef8, type: 3}
+  arrowLeft: {fileID: 21300000, guid: 0e90bab3a03f92b46a368cd362974684, type: 3}
+  arrowRight: {fileID: 21300000, guid: c92355b40be22f54f9e200f6df48bcaf, type: 3}
+  font: {fileID: 11400000, guid: 79755ee3a428f664d8fa4e9ae2fcdaf9, type: 2}
+  numberFont: {fileID: 11400000, guid: 31d44bb02b8fa6c4b8eca2e0ee81a4ff, type: 2}
+  titleSize: 17
+  bodySize: 15
+  footerSize: 12
+  chipSize: 12
+  iconSize: 22

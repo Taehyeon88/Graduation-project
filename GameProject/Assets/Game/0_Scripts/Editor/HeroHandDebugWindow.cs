@@ -81,6 +81,8 @@ public class HeroHandDebugWindow : EditorWindow
             EditorGUILayout.LabelField("게임", EditorStyles.boldLabel);
             if (GUILayout.Button("게임 강제 클리어"))
                 ActionSystem.Instance.Perform(new GameClearGA());
+            if (GUILayout.Button("게임 강제 패배"))
+                ActionSystem.Instance.Perform(new GameOverGA());
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("영웅 받기", EditorStyles.boldLabel);
