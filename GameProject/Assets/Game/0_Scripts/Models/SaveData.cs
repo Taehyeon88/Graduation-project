@@ -7,6 +7,7 @@ public class SaveData
 {
     public int version;
     public int treeVersion;         //공용 트리 구성 버전 (없으면 0)
+    public long savedAtTicks;       //마지막 저장 시각 (DateTime.Ticks, 이 필드 도입 전 세이브는 0)
     public int stars;
     public int insignias;
     public int stageLevel;          //대장이 서 있는 스테이지 번호 (마지막으로 클리어한 스테이지)

@@ -77,6 +77,17 @@ public class SaveSystem : Singleton<SaveSystem>   //GAMEMASTER 하위에서 씬�
         GameSystem.Instance.ReturnToStageSelect();
     }
 
+    //이어하기 팝업용 요약 (읽을 수 있는 세이브가 없으면 false)
+    public bool TryGetSummary(out SaveSummary summary)
+    {
+        summary = default;
+        if (!TryRead(out SaveData data)) return false;
+
+        DateTime? savedAt = data.savedAtTicks > 0 ? new DateTime(data.savedAtTicks) : null;
+        summary = new SaveSummary(data.stageLevel, data.currentStructure ?? string.Empty, data.insignias, data.stars, data.deck.Count, savedAt);
+        return true;
+    }
+
     public void DeleteSave()
     {
         try
@@ -114,6 +125,7 @@ public class SaveSystem : Singleton<SaveSystem>   //GAMEMASTER 하위에서 씬�
         {
             version = SaveVersion,
             treeVersion = TreeVersion,
+            savedAtTicks = DateTime.Now.Ticks,
             stars = game.Stars,
             insignias = game.Insignias,
             stageLevel = Mathf.Max(1, heroStageLevel),

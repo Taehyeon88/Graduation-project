@@ -10,11 +10,12 @@ Stove 빌드 테스트에서 "스테이지 도중 일시정지 → 메인 화면
 
 | 파일 | 역할 |
 |---|---|
-| `1.Systems/SaveSystem.cs` | `Singleton<SaveSystem>`, `--- GAMEMASTER ---` 하위(씬을 넘나듦). 파일 입출력, `GameSystem` 상태 ↔ `SaveData` 변환, `HasSave`·`ContinueGame`·`StartNewGame`·`DeleteSave` |
-| `Models/SaveData.cs` | 직렬화용 DTO (`SaveData`, `SavedHero`, `SavedPromotion`, `SavedNode`, `SavedStage`). 순수 데이터 |
+| `1.Systems/SaveSystem.cs` | `Singleton<SaveSystem>`, `--- GAMEMASTER ---` 하위(씬을 넘나듦). 파일 입출력, `GameSystem` 상태 ↔ `SaveData` 변환, `HasSave`·`TryGetSummary`(이어하기 팝업용 요약)·`ContinueGame`·`StartNewGame`·`DeleteSave` |
+| `Models/SaveData.cs` | 직렬화용 DTO (`SaveData`, `SavedHero`, `SavedPromotion`, `SavedNode`, `SavedStage`). 순수 데이터. `savedAtTicks`는 마지막 저장 시각(이 필드 도입 전 세이브는 0 → 요약에서 시각 줄 숨김, 버전은 그대로 1) |
+| `Models/SaveSummary.cs` | 이어하기 팝업에 보여 줄 저장 요약(스테이지 번호·구조물 이름·휘장·별·영웅 수·저장 시각) |
 | `5.Data/SaveCatalog.cs` + `1_Datas/SaveCatalog.asset` | 저장 키(영웅·특성·소문 `Id`, 노드 `Code`, 구조물 에셋 이름) → 데이터 에셋 조회표. 데이터가 `Resources`에 없어서 필요 |
 | `Editor/SaveCatalogBuilder.cs` | 메뉴 `Tools/Save Catalog/Rebuild` — 프로젝트의 모든 해당 에셋을 카탈로그에 채우고 키 중복을 에러로 알림 |
-| `UI/ContinuePopupUI.cs` | 시작 화면 팝업(`계속하기` / `처음부터 다시`), 연타 방지 |
+| `UI/ContinuePopupUI.cs` | 시작 화면 팝업: 저장 요약 표시, `계속하기` / `처음부터 다시`(확인창을 거쳐 `지우고 시작`), ✕·Esc 닫기, 연타 방지. 등장·닫힘 연출은 `UI/PopupAnimator.cs`(어두운 막 0→60%, 패널 0.9→1 / 닫힘 1→0.95, DOTween `SetUpdate(true)`) |
 | `GameSystem.cs` (추가분) | `ProgressChanged` 정적 이벤트, `Progresses`·`Promotions`·`NodeLevels` 읽기 전용 뷰, `RestoreState(...)` |
 | `Models/StageProgress.cs`, `Models/HeroPromotion.cs` (추가분) | 불러오기 전용 `Restore(...)` 메서드 (+ `HeroPromotion.SlotCount`·`GetBaseTrait`) |
 
