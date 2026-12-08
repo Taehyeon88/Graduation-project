@@ -119,7 +119,7 @@ public class GrowthNodeUI : MonoBehaviour
             slot.HoverEntered -= OnSlotHoverEntered;
             slot.HoverExited -= OnSlotHoverExited;
         }
-        if (IsOpen)
+        if (IsOpen && Growth != null)   //씬을 나가는 중이면 Growth가 먼저 파괴돼 있을 수 있음 — 복구할 필요도 없음
         {
             Growth.Changed -= Refresh;
             SetLockedOpenButtons(true);
