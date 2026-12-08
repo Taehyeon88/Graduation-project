@@ -10,4 +10,11 @@ public class KillEnemyStarCondition : StarCondition
 
     public override bool IsMet(StageResult result)
         => targetEnemy != null && result.KillCounts.TryGetValue(targetEnemy, out int kills) && kills >= killCount;
+
+    public override string GetProgressText(StageResult result)
+    {
+        int kills = 0;
+        if (targetEnemy != null) result.KillCounts.TryGetValue(targetEnemy, out kills);
+        return $"{kills} / {killCount}";
+    }
 }

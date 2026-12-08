@@ -5,6 +5,8 @@ public class StarSystem : Singleton<StarSystem>   //전투 씬: 별 조건 판�
     private readonly Dictionary<EnemyData, int> killCounts = new();   //몬스터 종류별 처치 수
     private readonly List<Hero> placedHeroes = new();                 //이번 판에 카드로 배치한 영웅
 
+    public StageResult LastResult { get; private set; }               //마지막 판정에 쓴 기록 (승리 UI가 못 채운 조건의 수치를 보여 줄 때 사용)
+
     private void OnEnable()
     {
         ActionSystem.SubscribeReaction<KillGA>(KillPreReaction, ReactionTiming.PRE);
@@ -22,7 +24,7 @@ public class StarSystem : Singleton<StarSystem>   //전투 씬: 별 조건 판�
     public static string GetStarDescription(StageData stage, int index) => index switch
     {
         0 => "승리",
-        1 => $"용병대장 체력 {stage.CaptainHealthStarThreshold} 이상 남기고 승리",
+        1 => $"아군 깃발 체력 {stage.CaptainHealthStarThreshold} 이상 남기고 승리",
         _ => stage.SpecialStarCondition != null ? stage.SpecialStarCondition.Description : "(조건 없음)"
     };
 
@@ -39,6 +41,7 @@ public class StarSystem : Singleton<StarSystem>   //전투 씬: 별 조건 판�
             game.BattleDeck,
             placedHeroes,
             killCounts);
+        LastResult = result;
 
         return new[]
         {

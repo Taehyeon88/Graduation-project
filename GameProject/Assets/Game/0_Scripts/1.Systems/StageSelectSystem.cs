@@ -62,6 +62,7 @@ public class StageSelectSystem : Singleton<StageSelectSystem>
         StageCameraSystem.Instance.FocusOnStart(previous, GetFrontierStructure());
 
         RefreshPinned();
+        OpenStagePrepIfRequested();
         TutorialSystem.NotifySceneEntered(TutorialScreen.StageSelect);   //구조물·UI가 모두 준비된 뒤 튜토리얼 단계 시작
     }
 
@@ -110,6 +111,16 @@ public class StageSelectSystem : Singleton<StageSelectSystem>
         }
         else
             EnterStructure(selectable, new List<Hero>());
+    }
+
+    //패배 후 덱 바꾸기로 돌아온 경우 — 현재 스테이지의 정보 팝업(스테이지 준비)을 바로 연다
+    private void OpenStagePrepIfRequested()
+    {
+        if (!GameSystem.Instance.ConsumeOpenStagePrep()) return;
+        if (!structureCache.TryGetValue(GameSystem.Instance.CurrentStageLevel, out StructureView structure)) return;
+        if (structure.Data.StageData == null || !IsUnlocked(structure.StageNumber) || IsReplayLocked(structure)) return;
+
+        stageInfoPopup.Open(structure.Data, structure.StageNumber, selection => EnterStructure(structure, selection));
     }
 
     private void EnterStructure(StructureView structure, List<Hero> selection)

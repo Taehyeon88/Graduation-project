@@ -8,4 +8,6 @@ public class RoundLimitStarCondition : StarCondition
     public override string Description => $"{maxRounds}라운드 안에 승리";
 
     public override bool IsMet(StageResult result) => result.Rounds <= maxRounds;
+
+    public override string GetProgressText(StageResult result) => $"{result.Rounds}라운드";
 }

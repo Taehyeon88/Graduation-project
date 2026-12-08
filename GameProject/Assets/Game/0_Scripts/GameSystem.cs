@@ -206,6 +206,22 @@ public class GameSystem : Singleton<GameSystem>
         FadeSystem.Instance.LoadSceneWithFade(CurrentStructure.SceneName);
     }
 
+    public bool OpenStagePrepOnEnter { get; private set; }   //스테이지 선택 진입 직후 현재 스테이지의 준비 화면(정보 팝업)을 바로 열지 (패배 후 덱 바꾸기용, 한 번 읽으면 꺼짐)
+
+    public bool ConsumeOpenStagePrep()
+    {
+        bool open = OpenStagePrepOnEnter;
+        OpenStagePrepOnEnter = false;
+        return open;
+    }
+
+    //패배 후 덱 바꾸기 — 스테이지 선택으로 돌아가 현재 스테이지의 준비 화면까지 바로 연다
+    public void ReturnToStagePrep()
+    {
+        OpenStagePrepOnEnter = true;
+        ReturnToStageSelect();
+    }
+
     public void ReturnToStageSelect()
     {
         IsGameClear = false;
