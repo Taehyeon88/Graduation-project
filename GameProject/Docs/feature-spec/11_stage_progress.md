@@ -91,7 +91,7 @@
 | 모델 | `Models/StageProgress` | 클리어 여부, 별 3칸 달성, 휘장 지급 여부, 지난 선택. `RecordStars`는 새로 달성한 수 반환 |
 | 시스템 | `GameSystem` | 구조물별 `StageProgress`, 총 `Stars`·`Insignias`, 보유 `Deck` + 시작 `BattleDeck`, `EnterStage`/`RetryStage`/`ReturnToStageSelect`/`MarkCurrentCleared`/`GetSelectSlotCount`/`GetEffectiveSlotCount`/`GetAutoSelection`(디버그 진입용). 클리어 기록은 `GameClearGA` Performer 안에서(첫 클리어 판정 → 별·휘장 지급 → 보상 용병은 첫 클리어만) |
 | 시스템 | `StarSystem`(GameDemoScene `--- SYSTEMS ---`) | `KillGA` **PRE**로 몬스터별 처치 집계(토큰 제거 전), `PlayCardGA` POST로 배치 영웅 기록, `EvaluateStars()`를 `GameClearGA` Performer가 토큰 정리 전에 호출 |
-| 시스템 | `StageSelectSystem` | `IsUnlocked`(이전 스테이지 클리어) 기준 선택, 전투 구조물 클릭 → 팝업 / 비전투 구조물 → 바로 진입, 팝업 열림 중 월드 입력 잠금. (2026-12-07) 깃발 위치 = `pathPoints[stagePathIndices[i]]`, 수레(`StageHeroView`)는 길 칸을 한 칸씩 이동, 호버 툴팁(열린 깃발/잠김/재도전 불가/수레) + 상시 말풍선(진행할 스테이지, 호버한 열린 깃발로 이동, 팝업·이동 중 숨김) |
+| 시스템 | `StageSelectSystem` | `IsUnlocked`(이전 스테이지 클리어) 기준 선택, 전투 구조물 클릭 → 팝업 / 비전투 구조물 → 바로 진입, 팝업 열림 중 월드 입력 잠금. (2026-12-07) 깃발 위치 = `pathPoints[stagePathIndices[i]]`, 수레(`StageHeroView`)는 길 칸 중심을 잇는 경로를 등속으로 쭉 이동하며 둠칫둠칫(Model Y 스케일 1↔0.75, 0.3초 주기·눌릴 때 이동 효과음), 호버 툴팁(열린 깃발/잠김/재도전 불가/수레) + 상시 말풍선(진행할 스테이지, 호버한 열린 깃발로 이동, 팝업·이동 중 숨김) |
 | 뷰 | `StructureView` | (2026-12-07) `SetState(unlocked, replayLocked)` — 열림(`marker_stage_open`) / 잠김·재도전 불가(`marker_stage_locked`) 스프라이트 교체, `IsSelectable`. 별 표시는 말풍선·호버 툴팁이 담당(전투 구조물만, 비전투는 별 없음). ~~이전: 어둡게+자물쇠+월드 별 3칸~~ |
 | UI | `UI/StageInfoPopupUI` + `UI/HeroCardSlotUI` | 2-2 표 전체. 카드 표시는 `StagePrepCardView` 프리팹(`CardViewInPile` 컴포넌트). 별 조건 문구는 `StarSystem.GetStarDescription`(정적, 승리 UI와 공용) |
 | UI | `UI/GameClearUI` | `GameSystem.LastAchievedStars`·`LastGainedStars`로 별 결과 표시, 확인 → `ReturnToStageSelect` |

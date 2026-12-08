@@ -8,7 +8,7 @@ public class TokenDetailsUI : MonoBehaviour
     [Header("Token")]
     [SerializeField] private Image portrait;   //DiamondFrame/Masked_Content
     [SerializeField] private TMP_Text title;
-    [SerializeField] private GameObject allyTag;   //제목 옆 "아군" 태그 (영웅일 때만 켬)
+    [SerializeField] private TMP_Text roleText;    //제목 근처 역할 글자 (딜러/탱커/서포터, 역할 있는 영웅일 때만 켬)
 
     [Header("Stats (Amount)")]
     [SerializeField] private TMP_Text attack;
@@ -30,7 +30,12 @@ public class TokenDetailsUI : MonoBehaviour
         health.text = $"{view.CurrentHealth}/{view.MaxHealth}";
         speed.text = view.IsImmobile ? "-" : view.Speed.ToString();
         Hero hero = (view as HeroView)?.Hero;
-        allyTag.SetActive(hero != null);
+        if (roleText != null)
+        {
+            string roleLabel = hero != null ? hero.Data.Role.ToLabel() : "";
+            roleText.gameObject.SetActive(roleLabel.Length > 0);
+            roleText.text = roleLabel;
+        }
         critical.transform.parent.gameObject.SetActive(hero != null);   //몬스터는 치명타 데이터가 없어 슬롯 숨김
         if (hero != null) critical.text = $"{hero.Critical}%";
 

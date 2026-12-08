@@ -6,3 +6,15 @@ public enum HeroRole
     TANK = 2,
     SUPPORTER = 3
 }
+
+public static class HeroRoleExtensions
+{
+    //UI 표기용 역할 이름 (역할 없음 = 빈 문자열)
+    public static string ToLabel(this HeroRole role) => role switch
+    {
+        HeroRole.DEALER => "딜러",
+        HeroRole.TANK => "탱커",
+        HeroRole.SUPPORTER => "서포터",
+        _ => ""
+    };
+}

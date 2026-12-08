@@ -38,6 +38,7 @@ public class PromotionUI : MonoBehaviour
     [Header("영웅 상세")]
     [SerializeField] private Image heroPortraitImage;   //큰 초상 칸 안의 그림 (그림이 없으면 숨김)
     [SerializeField] private TMP_Text heroNameText;
+    [SerializeField] private TMP_Text heroRoleText;   //상세 영역 영웅 이름 위 역할 글자 (딜러/탱커/서포터)
     [SerializeField] private TMP_Text levelText;    //"n/2"
     [SerializeField] private TMP_Text attackText;
     [SerializeField] private TMP_Text healthText;
@@ -76,6 +77,7 @@ public class PromotionUI : MonoBehaviour
 
     private const string RowPortraitArtPath = "Portrait/Art";   //영웅 줄 템플릿 안: 초상 칸의 그림
     private const string RowQuestionPath = "Question";          //영웅 줄 템플릿 안: 그림이 없을 때 "?"
+    private const string RowRolePath = "Role";                  //영웅 줄 템플릿 안: 이름 아래 역할 글자
 
     public bool IsOpen => panel.activeSelf;
 
@@ -171,6 +173,14 @@ public class PromotionUI : MonoBehaviour
             art.enabled = heroData.Sprite != null;
             button.transform.Find(RowQuestionPath).gameObject.SetActive(heroData.Sprite == null);
 
+            Transform roleRoot = button.transform.Find(RowRolePath);   //에디터에서 아직 안 만들었으면 건너뜀
+            if (roleRoot != null)
+            {
+                string roleLabel = heroData.Role.ToLabel();
+                roleRoot.gameObject.SetActive(roleLabel.Length > 0);
+                roleRoot.GetComponent<TMP_Text>().SetText(roleLabel);
+            }
+
             bool isSelected = heroData == selectedHero;
             Image frame = (Image)button.targetGraphic;
             float padding = isSelected ? heroSelectedFramePadding : heroNormalFramePadding;
@@ -197,6 +207,7 @@ public class PromotionUI : MonoBehaviour
         {
             heroPortraitImage.enabled = false;
             heroNameText.SetText("보유 영웅 없음");
+            heroRoleText?.SetText("");
             levelText.SetText("");
             attackText.SetText("");
             healthText.SetText("");
@@ -214,6 +225,7 @@ public class PromotionUI : MonoBehaviour
         heroPortraitImage.sprite = selectedHero.Sprite;
         heroPortraitImage.enabled = selectedHero.Sprite != null;
         heroNameText.SetText(selectedHero.Name);
+        heroRoleText?.SetText(selectedHero.Role.ToLabel());
         levelText.SetText($"{promotion.Level}/{PromotionSystem.MaxLevel}");
         attackText.SetText(hero.Damage.ToString());
         healthText.SetText(hero.MaxHealth.ToString());
