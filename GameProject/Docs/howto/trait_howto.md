@@ -132,11 +132,11 @@ public class DamageAllOpponentsBySpeedEffect : TraitEffect
 - 위치 `Assets/Game/1_Datas/3.Traits/`. `Id`, `Image`, `Description`을 채운다. 파일명은 `번호_이름` 형식이 규칙이지만(`Trait.Title`이 `_` 뒤쪽을 잘라 만든다) 현재 일부 에셋은 이름만 쓰고 있다 — 관찰된 불일치로 보고만 한다.
 - `Condition`/`Effect`는 `[SerializeReference, SR]` 필드라 인스펙터에서 구현체를 드롭다운으로 고른다. 조건을 고르면 그 안의 `reactionTiming`(PRE/POST)도 이 에셋에서 정한다 (§3-3 기준).
 - `ConditionName`/`timing`/`EffectName`은 "작업용 변수" 메모 필드이고 동작에는 쓰이지 않는다. 연결한 클래스명을 함께 적어 둔다.
-- Unity MCP로 연결할 때 `Effect`는 `execute_code`에서 `SerializedObject.FindProperty("<Effect>k__BackingField").managedReferenceValue = new X()` 후 `ApplyModifiedProperties` + `SaveAssets`로 지정할 수 있다 (불경한 빛에서 확인). `reactionTiming` 값을 코드로 쓰는 방법은 검증하지 않았다 — 인스펙터에서 설정한다.
+- Unity MCP로 연결할 때 `Effect`는 `execute_code`에서 `SerializedObject.FindProperty("<Effect>k__BackingField").managedReferenceValue = new X()` 후 `ApplyModifiedProperties` + `SaveAssets`로 지정할 수 있다 (최후의 빛에서 확인). `reactionTiming` 값을 코드로 쓰는 방법은 검증하지 않았다 — 인스펙터에서 설정한다.
 - 연결 후 `.asset` 파일에서 `<Condition>`/`<Effect>`의 `rid`가 올바른 클래스를 가리키는지 확인한다.
 
 ## 6. 카탈로그 갱신
-[trait_catalog.md](../feature-spec/Trait/trait_catalog.md)에 특성 섹션을 추가한다. 형식은 불경한 빛 섹션이 견본이다.
+[trait_catalog.md](../feature-spec/Trait/trait_catalog.md)에 특성 섹션을 추가한다. 형식은 최후의 빛 섹션이 견본이다.
 - 표: Id / 설명 / 조건 / 타이밍 / 효과 / 효과 동작 / 파생 GA / 코드
 - 연결 흐름 도식(GA → `Trait.Reaction` → 조건 → 효과 → 예약 GA)
 - 주의·한계, 에디터 설정

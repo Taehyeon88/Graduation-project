@@ -112,7 +112,7 @@ DealDamageGA → DamageSystem.DealDamageGAPerformer
 ```
 
 **주의·한계**
-- `DealDamageGA` 자체는 실행되므로 `DealDamageCondition`/`AttackedOpponentCondition`을 구독한 특성(공격 신호, 맹공, 반격 등)은 빗나가도 발동한다 (공격자 쪽 반응 유지, 사용자 결정). 피해량에 의존하는 특성은 어색할 수 있다.
+- `DealDamageGA` 자체는 실행되므로 `DealDamageCondition`/`AttackedOpponentCondition`을 구독한 특성(연격, 맹공, 반격 등)은 빗나가도 발동한다 (공격자 쪽 반응 유지, 사용자 결정). 피해량에 의존하는 특성은 어색할 수 있다.
 - `AttackCoreGA`(코어 공격)는 대상이 코어라 회피와 무관하다.
 - "MISS" 표시·회피 연출·사운드는 없다 (아트 제외).
 - 설명문의 "지속시간이 종료되면"은 구현되지 않았다. 지속시간을 두려면 용병 턴 종료 감소 훅이 필요하다 (영웅만 `HeroSystem`이 호출).

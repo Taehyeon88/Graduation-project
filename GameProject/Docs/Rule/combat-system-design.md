@@ -161,7 +161,7 @@
 
 ### 6-3. 추가 공격 (`ExtraAttackGA`)
 
-특성 "공격 신호"가 예약. 이동 없이 현재 위치에서 정면 공격만 다시 예약한다. 기절하면 불가, 승패 확정 시 중단.
+특성 "연격"가 예약. 이동 없이 현재 위치에서 정면 공격만 다시 예약한다. 기절하면 불가, 승패 확정 시 중단.
 
 ---
 
@@ -274,7 +274,7 @@
 | 1 | `WEAK`/`VULNERABLE`의 이름이 서로 뒤바뀐 듯한 표기. 열거형 주석은 `WEAK`="취약", `VULNERABLE`="약화"인데 계산 함수 주석은 `CalculateWeak`="취약 연산"(공격자 ×0.75), `CalculateVulnerable`="약화 연산"(피격자 ×1.5). 일반적인 용어(취약 = 받는 피해 증가, 약화 = 주는 피해 감소)와 **반대**다 | `StatusEffectType.cs`, `DamageCaculator.cs` |
 | 2 | 취약·약화 스택의 자동 감소(`ReduceSEWhenMyTurnEnd`)가 **영웅에게만** 호출된다. 몬스터에게 걸린 취약/약화는 줄지 않는다 | `HeroSystem.cs`, `EnemySystem.cs` |
 | 3 | 취약·약화는 스택 수와 무관하게 **보유 여부**만 보고 고정 배율을 적용한다 (스택은 지속 턴 역할) | `DamageCaculator.cs` |
-| 4 | 속도 순서는 자동 전투 시작 시 **1회 캐싱**한다. 전투 도중 속도가 바뀌어도(공격 신호 등) 이번 큐 순서는 바뀌지 않는다 | `AutoBattleSystem.CacheCombatants` |
+| 4 | 속도 순서는 자동 전투 시작 시 **1회 캐싱**한다. 전투 도중 속도가 바뀌어도(연격 등) 이번 큐 순서는 바뀌지 않는다 | `AutoBattleSystem.CacheCombatants` |
 | 5 | 코어 공격은 대상 보정을 받지 않아 같은 공격력이라도 유닛 공격과 피해량이 다를 수 있다 | `CoreSystem.cs` |
 | 6 | 몬스터 턴(`Enemy`)에는 행동이 없고 팝업과 라운드 종료 훅 역할만 한다. 원작도 같은 구조인지 | `TurnSystem.cs` |
 | 7 | 시작 드로우 장수(`startDrawAmount`)가 인스펙터 값이며 "임시 값 - 원작 확인 필요"로 표시되어 있다 | `CardSystem.cs` |

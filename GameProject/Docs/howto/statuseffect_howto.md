@@ -40,7 +40,7 @@
 - 판정 대상이 `CombatantView`(용병·영웅 공통)인지 확인한다. 코어 등 `IDamageable`은 상태효과가 없다.
 
 ### 3-3. 반응(특성)과의 상호작용을 먼저 확인
-`DealDamageGA`가 실행되면 `DealDamageCondition`/`AttackedOpponentCondition`을 구독한 특성(공격 신호, 맹공, 반격, 피해 시 회복 등)이 발동한다. 피해를 막는 효과는 **막힌 뒤에도 이 반응을 유지할지** 사용자에게 확인한다 (회피는 유지로 결정). 반응까지 취소하려면 `ActionSystem`(핵심 인프라, 수정 금지)에 취소 개념이 필요해 계약 변경이 된다.
+`DealDamageGA`가 실행되면 `DealDamageCondition`/`AttackedOpponentCondition`을 구독한 특성(연격, 맹공, 반격, 피해 시 회복 등)이 발동한다. 피해를 막는 효과는 **막힌 뒤에도 이 반응을 유지할지** 사용자에게 확인한다 (회피는 유지로 결정). 반응까지 취소하려면 `ActionSystem`(핵심 인프라, 수정 금지)에 취소 개념이 필요해 계약 변경이 된다.
 
 ## 4. 코드 단계
 

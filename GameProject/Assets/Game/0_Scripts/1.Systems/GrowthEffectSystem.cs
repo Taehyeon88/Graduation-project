@@ -5,10 +5,10 @@ using UnityEngine;
 public class GrowthEffectSystem : Singleton<GrowthEffectSystem>
 {
     [SerializeField] private HeroData ambusher;   //D12 그림자 걸음 대상 (매복자)
-    [SerializeField] private HeroData trumpeter;           //D13 재정비 대상 (나팔수)
+    [SerializeField] private HeroData trumpeter;           //D13 재정비 대상 (쌍검사)
     [SerializeField] private HeroData blesser;             //S9 헌신의 대가 대상 (축복자)
-    [SerializeField] private HeroData evangelist;          //S10 마지막 기도 대상 (전도)
-    [SerializeField] private HeroData[] sacrificeHeroes;   //R1 희생의 성물 대상 (사제, 축복자)
+    [SerializeField] private HeroData evangelist;          //S10 마지막 기도 대상 (기도승)
+    [SerializeField] private HeroData[] sacrificeHeroes;   //R1 희생의 성물 대상 (순교자, 축복자)
     [SerializeField] private HeroData shieldBearer;        //K11 선봉 방패 대상 (방패병)
     [SerializeField] private HeroData gatekeeper;          //K12 성문 수비 대상 (수문장)
     [SerializeField] private HeroData cavalry;             //D11 맹공 돌격 대상 (기병)
@@ -46,7 +46,7 @@ public class GrowthEffectSystem : Singleton<GrowthEffectSystem>
     }
 
     //Publics
-    //S10 마지막 기도: 속도 오라의 주인이 죽을 때 아군마다 덜 회수하는 속도 (전도가 아니면 0)
+    //S10 마지막 기도: 속도 오라의 주인이 죽을 때 아군마다 덜 회수하는 속도 (기도승가 아니면 0)
     public int GetSpeedRevokeReduction(CombatantView owner)
         => owner is HeroView hero && hero.Hero.Data == evangelist
             ? GameSystem.Instance.GetGrowthBonus(GrowthNodeType.LAST_PRAYER)
@@ -115,7 +115,7 @@ public class GrowthEffectSystem : Singleton<GrowthEffectSystem>
         }
     }
 
-    //D13 재정비: 라운드 종료 시 속도가 바닥난 나팔수가 속도를 회복
+    //D13 재정비: 라운드 종료 시 속도가 바닥난 쌍검사가 속도를 회복
     private void PlayReorganize()
     {
         int speedBonus = GameSystem.Instance.GetGrowthBonus(GrowthNodeType.REORGANIZE);

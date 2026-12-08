@@ -2,7 +2,7 @@
 
 > 특성 하나가 어떤 `TraitCondition` + `TraitEffect` + 타이밍으로 묶여 있는지 **특성 단위**로 정리한 문서. 구조·계약·로드 파이프라인은 [05_trait_system.md](../05_trait_system.md), 특성 제작 절차는 [trait_howto.md](../../howto/trait_howto.md), 재사용 가능한 조건·효과 목록은 [trait.md](./trait.md)를 본다.
 > 새 특성(`TraitData` 에셋)을 만들면 이 문서에 섹션을 추가한다. 원작에서 확인하지 못한 규칙은 `(원작 확인 필요)`로 표기한다.
-> **현재 수록: 9개** — 3001 불경한 빛, 3002 신속의 기도, 3003 요새화, 3004 빠른 발, 3005 맹공, 3006 저격, 3007 공격 신호, 3008 응수, 9001 돌격 화살통(장애물 전용). `Assets/Game/1_Datas/3.Traits/`의 에셋 전부다.
+> **현재 수록: 9개** — 3001 최후의 빛, 3002 신속의 기도, 3003 요새화, 3004 빠른 발, 3005 맹공, 3006 저격, 3007 연격, 3008 응수, 9001 돌격 화살통(장애물 전용). `Assets/Game/1_Datas/3.Traits/`의 에셋 전부다.
 
 ## 9001 · 돌격 화살통 (장애물 전용)
 
@@ -163,9 +163,9 @@ PlayCardGA POST  (IHaveCaster 아님 → 소유자 필터 전원 통과)
 
 **에디터 설정**: `Condition`=`SelfPlacedCondition`(`reactionTiming`=POST, `requireNoOpponentInFront`=true), `Effect`=`ModifyStatTraitEffect`(`modifiers` = [DAMAGE 1, SPEED 2]). 영웅 `매복자`가 이미 이 특성을 갖고 있다.
 
-## 3001 · 불경한 빛
+## 3001 · 최후의 빛
 
-에셋: `Assets/Game/1_Datas/3.Traits/불경한 빛.asset`
+에셋: `Assets/Game/1_Datas/3.Traits/최후의 빛.asset`
 
 | 항목 | 값 |
 |---|---|
@@ -229,7 +229,7 @@ PlayCardGA POST / KillGA PRE  (둘 다 IHaveCaster 아님 → 소유자 필터 �
 **주의·한계**
 - 손패 카드 배치(`PlayCardGA`)만 감지한다. 전투 전 초기 배치(`TokenSetup`)·웨이브 생성은 발동하지 않아, 초기 배치 영웅이 이 특성을 가져도 오라가 없다.
 - 부여량은 **배치 시점 `owner.Speed` 스냅샷**이다. 이후 owner 속도 변화는 반영되지 않는다 (원작 확인 필요).
-- 회수 시 기록량을 그대로 빼므로, 그 사이 대상 속도가 줄었으면(예: 공격 신호) 0 미만이 될 수 있다 (`ModifyStat` 자체엔 하한이 없지만 `CombatantView.Speed` setter가 0으로 보정한다). 이 경우 회수량이 부여량보다 커져 속도가 원래보다 낮아질 수 있다.
+- 회수 시 기록량을 그대로 빼므로, 그 사이 대상 속도가 줄었으면(예: 연격) 0 미만이 될 수 있다 (`ModifyStat` 자체엔 하한이 없지만 `CombatantView.Speed` setter가 0으로 보정한다). 이 경우 회수량이 부여량보다 커져 속도가 원래보다 낮아질 수 있다.
 - "같은 특성" 판정 단위는 **효과 클래스**다. 서로 다른 두 특성이 `AllySpeedAuraEffect`를 쓰면 같은 특성으로 취급한다(3002, 3045).
 - 두 GA를 구독하는 조건은 `ActionSystem.wrapperMap`이 델리게이트 키를 덮어써 해제 시 구독이 목록에 남을 수 있다 (`AttackedOpponentCondition`도 동일). 인프라라 고치지 않고 조건에서 `owner == null`로 무시한다.
 - `StatSystem`이 씬에 있어야 동작한다. Play 테스트는 아직 하지 않았다.
@@ -269,7 +269,7 @@ AutoBattleTurnGA POST  (IHaveCaster 아님 → 소유자 필터 전원 통과)
 - **고정**은 별도 구현이 없다. 저격 행동이 이동을 하지 않으므로 자동 전투에서 제자리를 지키고, 플레이어 조작 이동은 그대로 가능하다 (사용자 결정, 원작 확인 필요).
 - "적 깃발"은 이 코드의 상대 코어(`AttackCoreGA`)로 해석했다.
 - 라운드 종료는 자동 전투 턴 종료 후(`AutoBattleTurnGA` POST)로 본다. 몬스터 턴은 포함되지 않는다.
-- 공격 신호의 `ExtraAttackGA`는 `Battle()`을 거치지 않으므로 정면 공격 그대로다.
+- 연격의 `ExtraAttackGA`는 `Battle()`을 거치지 않으므로 정면 공격 그대로다.
 - 공격 모션은 `ProjectileSystem.PlayArrowShot`(`GetArrowBezierTween`)의 화살이다. 칸 사이 유닛을 통과해 날아가고 비행 시간은 `ProjectileSystem`의 `arrowSecondsPerTile`/`arrowMinDuration`으로 조정한다. 코어 공격은 코어 오브젝트 위치가 아니라 같은 행의 상대 쪽 그리드 끝까지 쏜다. 화살 사운드는 넣지 않았다 (Play 확인).
 - `AttackCoreGA`는 `DamageCaculator` 보정을 받지 않아 유닛 공격과 피해량이 다를 수 있다 (원작 확인 필요).
 - 속도 0은 행동 안 함이 아니라 가장 늦게 행동하는 최하위 속도다.
@@ -277,9 +277,9 @@ AutoBattleTurnGA POST  (IHaveCaster 아님 → 소유자 필터 전원 통과)
 
 **에디터 설정**: `Condition`=`AutoBattleTurnCondition`(`reactionTiming`=POST), `Effect`=`SniperEffect`(`damageDecay`=1, `minDamage`=1). `Image`는 연결되어 있다. 영웅 `CombatantData.Traits`에 등록하는 에디터 작업은 아직 하지 않았다 (유닛당 최대 2개).
 
-## 3007 · 공격 신호
+## 3007 · 연격
 
-에셋: `Assets/Game/1_Datas/3.Traits/공격 신호.asset`
+에셋: `Assets/Game/1_Datas/3.Traits/연격.asset`
 
 | 항목 | 값 |
 |---|---|
@@ -363,7 +363,7 @@ AttackCoreGA POST
 | Id | 3009 |
 | 설명 (`Description`) | 사망 시, 자신의 공격력 절반 만큼 전장에 있는 다른 모든 아군 영웅들의 공격력을 증가시킵니다. |
 | 조건 | `SelfDeathCondition` — 구독 `KillGA`, 판정 `KillGA.Token == owner` |
-| 타이밍 | PRE (`reactionTiming: 0`) — 불경한 빛과 같은 이유로 POST에서는 놓칠 수 있고, PRE에는 owner가 살아 있어 `BaseDamage`를 읽을 수 있다 |
+| 타이밍 | PRE (`reactionTiming: 0`) — 최후의 빛과 같은 이유로 POST에서는 놓칠 수 있고, PRE에는 owner가 살아 있어 `BaseDamage`를 읽을 수 있다 |
 | 효과 | `ShareDamageWithAlliesEffect` — `divisor`(2) |
 | 효과 동작 | `amount = owner.BaseDamage / divisor`(정수 내림). `amount <= 0`이거나 대상이 없으면 무시. 아니면 owner를 제외한 `HeroViews` 전원(owner가 적이면 `EnemyViews`)에 `ModifyStatGA(DAMAGE, amount, targets, owner)`를 1개 예약 |
 | 파생 GA | `ModifyStatGA` ([action_command.md](../action/action_command.md)) |
@@ -520,7 +520,7 @@ TurnGA(Enemy) POST  (라운드 종료)
 **주의·한계**: `SelfDamagedCondition`은 치명타 피격도 포함해, 죽는 피격에서도 아군 체력이 오른다 (원작 확인 필요). 주변 아군이 없으면 무발동. 주변 선택 로직은 `AddStatusNearbyAlliesEffect`와 같은 형태의 복제.
 
 ## 3030 · 광신의 불꽃 (몬스터용)
-`3001 불경한 빛` 변형 — 사망 시 **속도 절반**만큼 영웅 전원·플레이어 코어에 피해 (광신도 2008, 3/2/2).
+`3001 최후의 빛` 변형 — 사망 시 **속도 절반**만큼 영웅 전원·플레이어 코어에 피해 (광신도 2008, 3/2/2).
 
 | 항목 | 값 |
 |---|---|
@@ -589,7 +589,7 @@ TurnGA(Enemy) POST  (라운드 종료)
 
 **주의·한계**: "같은 라인" = 축복자가 죽은 가로줄. 축복+로 나중에 배치되는 아군도 그 줄이면 2배(결정 사항). 체력도 같은 양(2배 값)만큼 오른다. 아이콘은 축복 것. Play 테스트는 하지 않았다.
 
-## 3018·3025 · 진군 나팔 / 진군 나팔+ (나팔수 승급)
+## 3018·3025 · 검무 / 검무+ (쌍검사 승급)
 | 항목 | 값 |
 |---|---|
 | 조건 / 타이밍 | `ExtraAttackCondition` / POST |
@@ -599,37 +599,37 @@ TurnGA(Enemy) POST  (라운드 종료)
 
 **주의·한계**: 기간제 증가분은 UI에 별도 표시가 없다(공격력 숫자만 바뀜). 버프 중인 공격력은 축복 절반 계산 등에도 그대로 반영된다. Play 테스트는 하지 않았다.
 
-## 3042 · 불경한 빛+ (사제 고유 강화)
+## 3042 · 최후의 빛+ (순교자 고유 강화)
 | 항목 | 값 |
 |---|---|
 | 조건 / 타이밍 | `SelfDeathCondition` / PRE |
 | 효과 | `DamageAllOpponentsBySpeedEffect` — `divisor` 1, `bonusDamage` 1 |
 
-## 3043·3044 · 순교 서약 / 순교 서약+ (사제 승급)
+## 3043·3044 · 순교 서약 / 순교 서약+ (순교자 승급)
 | 항목 | 값 |
 |---|---|
 | 조건 / 타이밍 | `SelfPlacedCondition` / POST |
 | 효과 | `MartyrOathEffect` — `bonusDamage` 2, `rounds` 1 (+는 2) |
 
-불경한 빛이 `IDeathDamageBonus`를 조회해 같은 `DealDamageGA`·`AttackCoreGA`에 더한다. 라운드는 `TurnSystem.CurrentTurn_Number` 기준.
+최후의 빛이 `IDeathDamageBonus`를 조회해 같은 `DealDamageGA`·`AttackCoreGA`에 더한다. 라운드는 `TurnSystem.CurrentTurn_Number` 기준.
 
-**주의·한계**: 카드로 배치되지 않은 유닛(초기 배치 등)에는 적용되지 않는다. 불경한 빛이 없으면 아무 효과도 없다. 아이콘은 불경한 빛 것. Play 테스트는 하지 않았다.
+**주의·한계**: 카드로 배치되지 않은 유닛(초기 배치 등)에는 적용되지 않는다. 최후의 빛이 없으면 아무 효과도 없다. 아이콘은 최후의 빛 것. Play 테스트는 하지 않았다.
 
-## 3045 · 신속의 기도+ (전도 고유 강화)
+## 3045 · 신속의 기도+ (기도승 고유 강화)
 | 항목 | 값 |
 |---|---|
 | 조건 / 타이밍 | `AuraTriggerCondition` / POST |
 | 효과 | `AllySpeedAuraEffect` — `bonusAmount` 1 |
 
-## 3046·3047 · 고양 / 고양+ (전도 승급)
+## 3046·3047 · 고양 / 고양+ (기도승 승급)
 | 항목 | 값 |
 |---|---|
 | 조건 / 타이밍 | `AutoBattleTurnCondition` / POST |
 | 효과 | `ExaltationEffect` — SPEED +1, `roundInterval` 2 (+는 1) |
 
-오른 속도는 `ISpeedAura.Spread`로 현재 아군에게도 +1 되고 장부에 기록되어 전도 사망 시 함께 회수된다. 이후 배치되는 아군은 배치 시점의 전도 속도를 받는다.
+오른 속도는 `ISpeedAura.Spread`로 현재 아군에게도 +1 되고 장부에 기록되어 기도승 사망 시 함께 회수된다. 이후 배치되는 아군은 배치 시점의 기도승 속도를 받는다.
 
-**주의·한계**: 배치한 라운드의 자동 전투가 끝나면 1라운드로 센다. 고양 이외의 이유로 바뀐 전도 속도는 이미 부여한 아군에게 반영되지 않는다. 아이콘은 신속의 기도 것. Play 테스트는 하지 않았다.
+**주의·한계**: 배치한 라운드의 자동 전투가 끝나면 1라운드로 센다. 고양 이외의 이유로 바뀐 기도승 속도는 이미 부여한 아군에게 반영되지 않는다. 아이콘은 신속의 기도 것. Play 테스트는 하지 않았다.
 
 ## 3048·3049 · 보복 / 보복+ (방패병 승급)
 | 항목 | 값 |
@@ -642,13 +642,13 @@ TurnGA(Enemy) POST  (라운드 종료)
 
 **주의·한계**: 회피로 막은 공격, 장애물·깃발·사망하는 피격에는 반격하지 않는다. 기절 중에도 반격한다 (기획서에 언급 없음). 상대에게도 보복+를 주면 반격이 서로 이어질 수 있다. 아이콘은 투지 것. Play 테스트는 하지 않았다.
 
-## 3050·3051 · 합류 / 합류+ (짐꾼 고유)
+## 3050·3051 · 합류 / 합류+ (방랑검사 고유)
 | 항목 | 값 |
 |---|---|
 | 조건 / 타이밍 | `SelfPlacedCondition` / POST |
 | 효과 | `JoinForcesEffect` — `maxGain` 3 (+는 5) |
 
-## 3052·3053 · 보급 / 보급+ (짐꾼 승급)
+## 3052·3053 · 임기응변 / 임기응변+ (방랑검사 승급)
 | 항목 | 값 |
 |---|---|
 | 조건 / 타이밍 | `SelfPlacedCondition` / POST |

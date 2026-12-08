@@ -1,6 +1,6 @@
 using System;
 
-//자신이 추가 공격 차례를 얻었을 때 (공격 신호 등으로 예약된 ExtraAttackGA, 소유자 필터는 Trait.Reaction이 Caster로 처리)
+//자신이 추가 공격 차례를 얻었을 때 (연격 등으로 예약된 ExtraAttackGA, 소유자 필터는 Trait.Reaction이 Caster로 처리)
 //권장 reactionTiming: POST
 public class ExtraAttackCondition : TraitCondition
 {

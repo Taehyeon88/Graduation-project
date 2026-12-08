@@ -17,16 +17,16 @@
 | `DealDamageCondition` | `DealDamageGA` | 인스펙터 (사용 예: POST) | 항상 true — 소유자 필터(`Caster == owner`)만 적용 | 없음 | 1 피묻은 도끼 |
 | `TurnCondition` | `TurnGA` | 인스펙터 (사용 예: POST) | `TurnGA.Type == turnType` | `turnType` (`TurnType`: Enemy/Player/StartBattle/GameSetUp/AutoBattle) | 2 근육 트로피 (StartBattle), 3011 의식, 3031 북소리 (Enemy, POST — 라운드 종료) |
 | `AutoBattleTurnCondition` | `AutoBattleTurnGA` | 인스펙터 (사용 예: PRE) | 항상 true | 없음 | 3 용사의 갑옷, 3006 저격 (POST) |
-| `SelfDeathCondition` | `KillGA` | **PRE 필수** (POST는 구독 해제로 놓칠 수 있음) | `KillGA.Token == owner` | 없음 | 3001 불경한 빛, 3009 축복, 9001 돌격 화살통 |
+| `SelfDeathCondition` | `KillGA` | **PRE 필수** (POST는 구독 해제로 놓칠 수 있음) | `KillGA.Token == owner` | 없음 | 3001 최후의 빛, 3009 축복, 9001 돌격 화살통 |
 | `SelfPlacedCondition` | `PlayCardGA` | POST | owner 위치 == `TargetPos` (손패 카드 배치만). `requireNoOpponentInFront`가 켜져 있으면 추가로 정면 1칸(`owner.FrontDirection`)이 상대 진영 유닛이 아닐 때만 충족 (빈칸·아군·범위 밖은 충족) | `requireNoOpponentInFront` (기본 false) | 3004 빠른 발 (true) |
 | `AllyPlacedNearbyCondition` | `PlayCardGA` | POST | owner가 영웅이고 `TargetPos`가 owner와 1~`range`칸(8방향, 자기 배치 제외) | `range` (기본 1) | 3003 요새화 |
-| `AttackedOpponentCondition` | `DealDamageGA` + `AttackCoreGA` | POST | 대상이 상대 진영이거나 코어 공격 | 없음 | 3005 맹공, 3007 공격 신호 |
+| `AttackedOpponentCondition` | `DealDamageGA` + `AttackCoreGA` | POST | 대상이 상대 진영이거나 코어 공격 | 없음 | 3005 맹공, 3007 연격 |
 | `AuraTriggerCondition` | `PlayCardGA`(인스펙터 타이밍, 권장 POST) + `KillGA`(**PRE 고정**) | PlayCardGA만 인스펙터 | 배치: `TargetPos`의 토큰이 owner와 같은 진영(자신 포함). 사망: `KillGA.Token == owner`. owner가 파괴된 뷰면 false | 없음 | 3002 신속의 기도 |
 | `CoreAttackedCondition` | `AttackCoreGA` | 인스펙터 (사용 예: POST) | owner가 `HeroCaptainView`이고 `owner.CurrentHealth > 0`이며 `AttackCoreGA.IsMissed`가 false이고 `AttackCoreGA.Caster`가 `HeroView`가 아닐 때 (= 적이 아군 코어를 공격해 피해가 들어감). 공격자가 Caster라서 **`FiltersByCaster` = false**로 `Trait.Reaction`의 소유자 필터를 끈다 | 없음 | 3008 응수 |
 | `SelfSurvivedDamageCondition` | `DealDamageGA` | 인스펙터 (사용 예: **POST** — 피해 적용 뒤라야 생존 여부를 앎) | owner가 `DealDamageGA.DamagedTargets`(피해가 실제 적용된 대상, 회피로 건너뛴 대상 제외)에 있고 `owner.CurrentHealth > 0`. 상대가 Caster라서 **`FiltersByCaster` = false** | 없음 | 3010 투지 |
 | `SelfDeployedCondition` | `PlayCardGA` + `SpawnWaveGA` + `TurnGA` (같은 `reactionTiming`) | 인스펙터 (권장 POST — AddToken 이후라 위치 조회 가능, 새 몬스터는 Performer 안에서 이미 구독됨) | `PlayCardGA`: owner 위치 == `TargetPos` (영웅 손패 카드 배치). `SpawnWaveGA`: owner가 `EnemyView`이고 `SpawnedEnemies`에 포함 (웨이브 생성 몬스터). `TurnGA`: `Type == StartBattle`이고 owner가 `EnemyView` (전투 시작 때 깔리는 초기 몬스터 — GA를 거치지 않는 초기 생성의 대리 시점, 웨이브 몬스터는 그 뒤에 만들어져 겹치지 않음). 보상 영웅 배치는 GA를 거치지 않아 제외. owner가 파괴된 뷰면 false | 없음 | 3012 집중 |
 | `SelfDamagedCondition` | `DealDamageGA` | 인스펙터 (사용 예: **POST** — `DamagedTargets`가 채워진 뒤, `KillGA` 수행 전) | owner가 `DealDamageGA.DamagedTargets`에 있음 (생존 여부 무관, 파괴 타격 포함). 상대가 Caster라서 **`FiltersByCaster` = false** | 없음 | 9002 야전 공구함, 3029 순례자의 가호 |
-| `ExtraAttackCondition` | `ExtraAttackGA` | 인스펙터 (사용 예: POST) | 항상 true(owner가 파괴된 뷰면 false) — 소유자 필터(`ExtraAttackGA.Caster == owner`)만 적용 | 없음 | 3018 진군 나팔, 3025 진군 나팔+ |
+| `ExtraAttackCondition` | `ExtraAttackGA` | 인스펙터 (사용 예: POST) | 항상 true(owner가 파괴된 뷰면 false) — 소유자 필터(`ExtraAttackGA.Caster == owner`)만 적용 | 없음 | 3018 검무, 3025 검무+ |
 | `KilledOpponentCondition` | `KillGA` | 인스펙터 (사용 예: **PRE** — 토큰 제거 전) | `KillGA.Killer == owner`이고 처치된 토큰이 상대 진영 용병(owner가 영웅이면 `EnemyView`, 아니면 `HeroView`). 장애물·코어 처치 제외. `KillGA`는 Caster가 없어 처치자 판정을 여기서 직접 함 | 없음 | 3019 기세, 3027 기세+ |
 | `SelfHealthHalvedCondition` | `DealDamageGA` | 인스펙터 (사용 예: **POST**) | `SelfSurvivedDamageCondition`을 만족하고 `CurrentHealth * 2 <= MaxHealth`. `FiltersByCaster` = false | 없음 | 3032 분노, 3033 분노+ |
 | `SelfOrAllyPlacedNearbyCondition` (`AllyPlacedNearbyCondition` 상속) | `PlayCardGA` | 인스펙터 (사용 예: POST) | 부모 조건을 만족하거나 owner 자신이 `TargetPos`에 배치됨 (영웅만) | `range` (1) | 3036 요새화+ |
@@ -38,9 +38,9 @@
 | `HealOnDamageEffect` | `HealGA` | `addedAmount`(5), `healAmount`(5) | 확률 판정 통과 시 owner 위치에 `healAmount` 회복 | 1 피묻은 도끼 |
 | `AddStatusTraitEffect` | `AddStatusEffectGA` | `statusEffectType`, `amount`(1) | owner 자신에게 상태이상 `amount` 스택 부여 | 2 근육 트로피 (POWER 1), 3012 집중 (STUN 2) |
 | `ModifyStatTraitEffect` | `ModifyStatGA` | `modifiers` (목록: `statType`(`StatType`: HEALTH/DAMAGE/SPEED) + `amount`), `maxTriggers`(0 = 무제한, `ILimitedTrigger` 구현) | owner 자신의 스탯을 항목마다 `amount`만큼 증가, 항목당 `ModifyStatGA` 1개 예약 (HEALTH는 최대·현재 체력 함께) | 3003 요새화 ([HEALTH 2]), 3004 빠른 발 ([DAMAGE 1, SPEED 2]), 3005 맹공 ([DAMAGE 1], `maxTriggers` 4), 3010 투지 ([DAMAGE 1]) |
-| `DamageAllOpponentsBySpeedEffect` | `DealDamageGA`(Targets) + `AttackCoreGA` | `divisor`(1) | owner 진영의 상대 전원과 상대 코어에 `owner.Speed / divisor`(내림, 원작 확인 필요)만큼 피해, 0 이하면 생략 | 3001 불경한 빛, 3030 광신의 불꽃 (divisor 2) |
+| `DamageAllOpponentsBySpeedEffect` | `DealDamageGA`(Targets) + `AttackCoreGA` | `divisor`(1) | owner 진영의 상대 전원과 상대 코어에 `owner.Speed / divisor`(내림, 원작 확인 필요)만큼 피해, 0 이하면 생략 | 3001 최후의 빛, 3030 광신의 불꽃 (divisor 2) |
 | `KillerAttackAllOpponentsEffect` | `DealDamageGA`(Targets) | 없음 | 구독 GA는 `KillGA`여야 한다. `KillGA.Killer`가 `CombatantView`일 때만 동작 — 처치자가 영웅이면 `EnemyViews` 전체, 적이면 `HeroViews` 전체에 `killer.BaseDamage`만큼 피해 (처치자 없음·상대 없음이면 무시, 코어는 공격하지 않음). 권장 조건 `SelfDeathCondition` (PRE) | 9001 돌격 화살통 (장애물 전용) |
-| `ExtraAttackEffect` | `ModifyStatGA`(SPEED, 음수) + `ExtraAttackGA` | `speedCost`(2) | `owner.Speed`가 `speedCost` 미만이거나 `DealDamageGA`의 대상이 죽었으면 무시. 아니면 `speedCost`만큼 속도를 영구 감소시키고 이동 없이 정면 공격을 한 번 더 예약 (추가 공격이 조건을 다시 충족하면 속도가 `speedCost` 미만이 될 때까지 반복). 권장 POST | 3007 공격 신호 |
+| `ExtraAttackEffect` | `ModifyStatGA`(SPEED, 음수) + `ExtraAttackGA` | `speedCost`(2) | `owner.Speed`가 `speedCost` 미만이거나 `DealDamageGA`의 대상이 죽었으면 무시. 아니면 `speedCost`만큼 속도를 영구 감소시키고 이동 없이 정면 공격을 한 번 더 예약 (추가 공격이 조건을 다시 충족하면 속도가 `speedCost` 미만이 될 때까지 반복). 권장 POST | 3007 연격 |
 | `AllySpeedAuraEffect` (`ISpeedAura`) | `ModifyStatGA`(SPEED, 부여는 양수·회수는 음수) | `bonusAmount`(0) | `PlayCardGA`: owner가 배치되면 나머지 아군 전원, 다른 아군이 배치되면 그 유닛에게 `owner.Speed + bonusAmount`만큼 SPEED 증가 (같은 효과 클래스를 쓰는 특성을 가진 유닛·`owner.Speed <= 0`은 제외), 부여량을 `speedGrants`에 기록. `Spread`: 현재 아군에게 추가 부여. `KillGA`(owner 사망): 기록분 회수. 권장 조건 `AuraTriggerCondition` | 3002 신속의 기도, 3045 신속의 기도+ |
 | `ExaltationEffect` | `ModifyStatGA`(SPEED) | `speedAmount`(1), `roundInterval`(2) | 구독 GA는 `AutoBattleTurnGA`. `roundInterval`번째 라운드 종료마다 owner 속도 증가, 같은 유닛의 `ISpeedAura`에도 같은 양을 `Spread` | 3046 고양 (2), 3047 고양+ (1) |
 | `CounterAttackEffect` | `CounterAttackGA` → `DealDamageGA` | `oncePerRound`(true) | 구독 GA는 `DealDamageGA`. `Caster`가 상대 진영 유닛이면 반격 예약. 공격력은 `AutoBattleSystem`이 실행 시점에 읽음. 권장 조건 `SelfSurvivedDamageCondition` | 3048 보복, 3049 보복+ (제한 없음) |
@@ -52,7 +52,7 @@
 | `ModifyStatEnemyByIdEffect` | `ModifyStatGA` | `targetEnemyId`, `modifiers` (목록: `statType` + `amount`) | 살아 있는 `EnemyViews` 중 `EnemyView.Id == targetEnemyId`인 전원의 스탯을 항목마다 `amount`만큼 증가, 항목당 `ModifyStatGA` 1개 예약 (대상 없으면 무시, 발동 횟수 상한 없음). 권장 조건 `TurnCondition` (Enemy, POST — 라운드 종료) | 3011 의식 (targetEnemyId 2004, [DAMAGE 1, HEALTH 1]), 3031 북소리 (targetEnemyId 2008, [SPEED 1]) |
 | `ModifyStatAttackerEffect` | `ModifyStatGA` | `modifiers` (목록: `statType` + `amount`) | 구독 GA는 `DealDamageGA`여야 한다. `DealDamageGA.Caster`가 `CombatantView`일 때만 동작 — 그 공격자의 스탯을 항목마다 `amount`만큼 증가, 항목당 `ModifyStatGA` 1개 예약 (공격자 없음·비 Combatant면 무시, 발동 횟수 상한 없음). 권장 조건 `SelfDamagedCondition` (POST) | 9002 야전 공구함 (장애물 전용, [DAMAGE 1, HEALTH 1]) |
 | `AddStatusNearbyAlliesEffect` | `AddStatusEffectGA`(Targets) | `statusEffectType`, `amount`(1, 대상당 스택), `targetCount`(1), `range`(1, 8방향 칸 수) | owner 주변 `range`칸 안의 같은 진영 아군(owner 제외) 중 무작위 `targetCount`명에게 상태효과 부여 (대상이 적으면 있는 만큼, 없으면 무시) | 없음 (현재 연결된 에셋 없음) |
-| `TemporaryStatNearbyAlliesEffect` | `ModifyStatGA`(Targets) + `TemporaryStatBuff` 부착 | `statType`(DAMAGE), `amount`(1), `turns`(1), `range`(1) | 주변 `range`칸 같은 진영 아군(owner 제외) 전원의 스탯 증가. 자동 전투 턴이 `turns`번 끝나면 되돌림 | 3018 진군 나팔 (turns 1), 3025 진군 나팔+ (turns 2) |
+| `TemporaryStatNearbyAlliesEffect` | `ModifyStatGA`(Targets) + `TemporaryStatBuff` 부착 | `statType`(DAMAGE), `amount`(1), `turns`(1), `range`(1) | 주변 `range`칸 같은 진영 아군(owner 제외) 전원의 스탯 증가. 자동 전투 턴이 `turns`번 끝나면 되돌림 | 3018 검무 (turns 1), 3025 검무+ (turns 2) |
 | `ModifyStatNearbyAlliesEffect` | `ModifyStatGA`(Targets) | `statType`(HEALTH), `amount`(1), `targetCount`(1), `range`(1) | owner 주변 `range`칸(8방향) 같은 진영 아군(owner 제외) 중 무작위 `targetCount`명의 스탯을 `amount`만큼 증가 (대상 없으면 무시). 권장 조건 `SelfDamagedCondition` (POST) | 3029 순례자의 가호 |
 | `EnrageEffect` (`ModifyStatTraitEffect` 상속) | `ModifyStatGA` | `modifiers`, `maxTriggers` | `owner.IsEnraged = true` 후 부모와 같은 능력치 증가. "처음 한 번"은 `maxTriggers` 1 | 3032 분노 ([DAMAGE 2]), 3033 분노+ ([DAMAGE 3]) |
 | `LifeStealEffect` | `HealGA` | `healAmount`(1) | 구독 GA는 `DealDamageGA`. owner가 `IsEnraged`이고 `DamagedTargets`에 상대 진영 유닛이 있으면 자신을 회복 (GA 1개 = 1회, 장애물·코어 제외). 씬에 `HealSystem` 필요. 권장 조건 `DealDamageCondition` (POST) | 3034 흡혈 (1), 3035 흡혈+ (2) |
@@ -74,7 +74,7 @@
 
 - `ModifyStatGA`의 DAMAGE 음수 증감은 3006 저격이 처음 쓴다. `ModifyStat`에 하한이 없어 하한은 효과(`minDamage`)가 보장한다.
 - `TraitCondition.FiltersByCaster`(기본 true)가 false인 조건은 `Trait.Reaction`의 소유자 필터(`Caster != owner`이면 무시)를 건너뛴다. 피격 반응처럼 **상대가 Caster인 GA**에 반응할 때 오버라이드한다 (현재 `CoreAttackedCondition`만). 이 조건은 소유자 판정을 `SubConditionIsMat` 안에서 직접 해야 한다 (`owner is HeroCaptainView`).
-- `IBattleOverride`를 구현한 효과는 `Trait.TryOverrideBattle`로 자동 전투 행동을 대체한다. 특성이 여럿이면 먼저 true를 반환한 쪽이 이기고 나머지는 실행되지 않는다. `ExtraAttackGA`(공격 신호)는 `Battle()`을 거치지 않아 대체되지 않는다.
+- `IBattleOverride`를 구현한 효과는 `Trait.TryOverrideBattle`로 자동 전투 행동을 대체한다. 특성이 여럿이면 먼저 true를 반환한 쪽이 이기고 나머지는 실행되지 않는다. `ExtraAttackGA`(연격)는 `Battle()`을 거치지 않아 대체되지 않는다.
 
 ## 6. 관찰된 불일치 (고치지 않고 보고만)
 - 에셋 파일명: `번호_이름`(1·2·3번)과 이름만(3001번대)이 섞여 있다. `Trait.Title`은 `_` 뒤쪽을 잘라 만든다.

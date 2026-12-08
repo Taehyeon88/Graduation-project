@@ -10,21 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 026f0ece6f5db9848894c30ac030961a, type: 3}
-  m_Name: "\uACF5\uACA9 \uC2E0\uD638"
+  m_Name: "\uC5F0\uACA9+"
   m_EditorClassIdentifier: Assembly-CSharp::TraitData
-  <Id>k__BackingField: 3007
+  <Id>k__BackingField: 3024
   <OwnerType>k__BackingField: 0
   <Image>k__BackingField: {fileID: 21300000, guid: 7826b365a426c6142812226ce6848370, type: 3}
   <Description>k__BackingField: "\uC801 \uC6A9\uBCD1 \uB610\uB294 \uC801 \uAE43\uBC1C\uC744
-    \uACF5\uACA9\uD55C \uB4A4, \uC18D\uB3C4\uAC00 2 \uC774\uC0C1\uC774\uBA74 \uC18D\uB3C4\uB97C
-    2 \uC18C\uBAA8\uD558\uACE0 \uCD94\uAC00 \uACF5\uACA9 \uCC28\uB840\uB97C \uC5BB\uC2B5\uB2C8\uB2E4.
-    \uC18D\uB3C4\uAC00 2 \uBBF8\uB9CC\uC774\uBA74 \uBA48\uCD94\uACE0, \uB300\uC0C1\uC774
+    \uACF5\uACA9\uD55C \uB4A4, \uC18D\uB3C4\uB97C 1 \uC18C\uBAA8\uD558\uACE0 \uCD94\uAC00
+    \uACF5\uACA9 \uCC28\uB840\uB97C \uC5BB\uC2B5\uB2C8\uB2E4. \uB300\uC0C1\uC774
     \uC8FD\uC73C\uBA74 \uBA48\uCD94\uBA70 \uC18D\uB3C4\uB97C \uBCF4\uC874\uD569\uB2C8\uB2E4."
   <Condition>k__BackingField:
     rid: 7851380889414795331
   <Effect>k__BackingField:
     rid: 7851380973974323273
-  <Enhanced>k__BackingField: {fileID: 11400000, guid: be3ff5ed9ac930a48bc93c864e372eeb, type: 2}
+  <Enhanced>k__BackingField: {fileID: 0}
   ConditionName: AttackedOpponentCondition
   timing: 1
   EffectName: ExtraAttackEffect
@@ -38,4 +37,4 @@ MonoBehaviour:
     - rid: 7851380973974323273
       type: {class: ExtraAttackEffect, ns: , asm: Assembly-CSharp}
       data:
-        speedCost: 2
+        speedCost: 1

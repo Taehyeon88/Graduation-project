@@ -21,10 +21,10 @@ public enum GrowthNodeType
     RETALIATE_UNLOCK = 17,    //아군 깃발 응수 해금
     HEAL_PRAYER = 18,         //회복 기도: 전투당 발동 횟수
     SHADOW_STEP = 19,         //매복자: 빠른 발이 실패해도 얻는 속도
-    REORGANIZE = 20,          //나팔수: 라운드 종료 시 속도가 낮으면 얻는 속도
+    REORGANIZE = 20,          //쌍검사: 라운드 종료 시 속도가 낮으면 얻는 속도
     VANGUARD_BANNER = 21,     //덱에서 기본 속도가 가장 높은 영웅이 얻는 속도
     DEVOTION_REWARD = 22,     //축복자: 사망 시 얻는 AP
-    LAST_PRAYER = 23,         //전도: 사망 시 아군마다 덜 회수하는 속도
+    LAST_PRAYER = 23,         //기도승: 사망 시 아군마다 덜 회수하는 속도
     SACRIFICE_RELIC = 24,     //희생 영웅 사망 시 카드를 뽑을 더미로, 전투당 횟수
     VANGUARD_SHIELD = 25,     //방패병: 배치 시 같은 줄 정면의 가장 가까운 적이 잃는 공격력
     RETALIATE_BREATH = 26,    //응수 발동 시 깃발 회복, 전투당 횟수

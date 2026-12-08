@@ -21,7 +21,7 @@
 | 04 | [04_card_system.md](feature-spec/04_card_system.md) | CardSystem 아키텍처 (**최소 범위 구현됨**) — 용병 카드 드로우/손패/버림 사이클 + AP로 타일에 배치 |
 | 05 | [05_trait_system.md](feature-spec/05_trait_system.md) | 특성(Trait) 시스템 — 기존 `Perk` 구조 관찰 + 용병당 최대 2개 제약 등 목표 변경 |
 | 05 | [trait.md](feature-spec/Trait/trait.md) | 특성 부품 레지스트리 — 재사용 가능한 조건·효과 목록 (`/trait` 커맨드가 가장 먼저 대조) |
-| 05 | [trait_catalog.md](feature-spec/Trait/trait_catalog.md) | 특성 카탈로그 — 특성별 조건·효과·타이밍 연결 (현재 불경한 빛 1개) |
+| 05 | [trait_catalog.md](feature-spec/Trait/trait_catalog.md) | 특성 카탈로그 — 특성별 조건·효과·타이밍 연결 (현재 최후의 빛 1개) |
 | 05 | [rumor.md](feature-spec/Rumor/rumor.md) | 소문(Rumor) 시스템 — 영웅이 진행 중 얻는 영웅당 1개 능력. `Rumor` 추상 + `RumorData` SO + `Hero.Rumor` 런타임 저장, 구체 소문 부품 표 (획득 경로 미구현) |
 | 05 | [rumor_catalog.md](feature-spec/Rumor/rumor_catalog.md) | 소문 카탈로그 — 소문별 연결·흐름·한계 (현재 1 강력한, 3 숙달된 / 에셋 미생성) |
 | 06 | [StatusEffect.md](feature-spec/StatusEffect.md) | 상태효과 카탈로그 — 상태효과별 이름·설명·`StatusEffectType`·판정 위치·감소 규칙 (힘·방어·취약·약화·회피) |

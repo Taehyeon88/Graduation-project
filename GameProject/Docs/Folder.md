@@ -61,9 +61,9 @@ Assets/Game/
 
 | 폴더 | 자산 수 | 대응 스크립트 클래스 | 비고 |
 |---|---|---|---|
-| `1.Heroes/` | 10 | `HeroData` | Hero1~3 + 감시탑 경비병 / 기병 / 나팔수 / 매복자 / 사제 / 수문장 / 전도 |
+| `1.Heroes/` | 10 | `HeroData` | Hero1~3 + 감시탑 경비병 / 기병 / 쌍검사 / 매복자 / 순교자 / 수문장 / 기도승 |
 | `2.Enemies/` | 3 | `EnemyData` | 허수아비 / Larva / ArchorSkeleton |
-| `3.Traits/` | 9 | `TraitData` | 공격 신호 / 맹공 / 불경한 빛 / 빠른 발 / 신속의 기도 / 요새화 / 저격 / 돌격 화살통(장애물 전용) + `Cores/응수`(용병대장 전용). 전부 조건·효과 설정됨. 승급 특성·강화형 12개(Id 3016~3027, 이름 끝 `+` = 강화형) 추가 — 목록은 feature-spec/13_growth.md §5-3 |
+| `3.Traits/` | 9 | `TraitData` | 연격 / 맹공 / 최후의 빛 / 빠른 발 / 신속의 기도 / 요새화 / 저격 / 돌격 화살통(장애물 전용) + `Cores/응수`(용병대장 전용). 전부 조건·효과 설정됨. 승급 특성·강화형 12개(Id 3016~3027, 이름 끝 `+` = 강화형) 추가 — 목록은 feature-spec/13_growth.md §5-3 |
 | `4.Perks/`, `5.Items/` | 0 | — | 빈 폴더 |
 | `6.StatusEffects/` | 2 | `StatusEffectData` | Power, 회피 |
 | `7.VisualGrids/` | 8 | `VisualGridData` | 그리드 하이라이트 전부 |
