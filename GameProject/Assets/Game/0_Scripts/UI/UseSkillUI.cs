@@ -4,10 +4,11 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-//버튼을 드래그해서 대상 위에 놓으면 플레이어 스킬 사용
-public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+//스킬 UI를 드래그해서 대상 위에 놓거나, 클릭 후 대상을 클릭하면 플레이어 스킬 사용
+public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
     private const string TargetHighlightName = "Skill_Target";
+    private const float EmphasisScale = 1.08f;   //호버·조준 중 강조 배율
 
     [Header("DragVisual")]
     [SerializeField] private RectTransform dragImage;       //드래그 중 마우스를 따라다니는 연출 이미지
@@ -27,11 +28,42 @@ public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     private int shownRemaining = -1;
 
     private bool isDragging;
+    private bool isAiming;      //클릭으로 진입한 조준 모드 (대상을 클릭해 사용)
+    private bool isHovered;
+    private bool isTooltipShown;
     private Token snapTarget;
 
     private void OnDisable()
     {
         ResetDrag();
+        HideTooltip();
+        isHovered = false;
+        transform.localScale = Vector3.one;
+    }
+
+    private void Update()
+    {
+        if (!isAiming) return;
+
+        //조준 중 사용 불가·다른 모드 진입 시 자동 취소
+        Interactions interactions = Interactions.Instance;
+        if (!PlayerSkillSystem.Instance.CanUse()
+            || interactions.IsHeroMoveMode || interactions.IsCardTargetMode || interactions.IsPileViewOpen)
+        {
+            ResetDrag();
+            return;
+        }
+
+        UpdateAimVisual();
+
+        if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape))
+        {
+            ResetDrag();
+        }
+        else if (Input.GetMouseButtonDown(0) && !IsMouseOverSelf())   //스킬 UI 재클릭은 OnPointerClick이 취소 처리
+        {
+            UseOnTarget();
+        }
     }
 
     private void LateUpdate()
@@ -39,6 +71,9 @@ public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         if (PlayerSkillSystem.Instance == null) return;
 
         if (tinter != null) tinter.SetDisabled(!PlayerSkillSystem.Instance.CanUse());
+
+        float scale = (isHovered || isAiming || isDragging) && PlayerSkillSystem.Instance.CanUse() ? EmphasisScale : 1f;
+        transform.localScale = Vector3.one * scale;
 
         int max = PlayerSkillSystem.Instance.MaxUses;
         int remaining = PlayerSkillSystem.Instance.RemainingUses;
@@ -60,6 +95,9 @@ public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
         if (!isDragging) return;
 
+        ResetDrag();         //조준 모드 중이었다면 드래그 방식으로 전환
+        isDragging = true;
+        HideTooltip();
         dragImage.gameObject.SetActive(true);
         dragImage.position = Input.mousePosition;
     }
@@ -68,15 +106,63 @@ public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
     {
         if (!isDragging) return;
 
-        SetSnapTarget(FindSnapTarget());
-        dragImage.position = snapTarget != null ? GetScreenPosition(snapTarget) : Input.mousePosition;
+        UpdateAimVisual();
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
         if (!isDragging) return;
-        isDragging = false;
 
+        UseOnTarget();
+    }
+
+    //클릭: 조준 모드 진입/취소 (드래그 후에는 호출되지 않음)
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+
+        if (isAiming)
+        {
+            ResetDrag();
+            return;
+        }
+
+        Interactions interactions = Interactions.Instance;
+        if (interactions.IsHeroMoveMode || interactions.IsCardTargetMode || interactions.IsPileViewOpen
+            || !PlayerSkillSystem.Instance.CanUse()) return;
+
+        isAiming = true;
+        HideTooltip();
+        dragImage.gameObject.SetActive(true);
+        UpdateAimVisual();
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        isHovered = true;
+        if (isAiming || isDragging || TooltipSystem.Instance == null) return;
+
+        isTooltipShown = true;
+        TooltipSystem.Instance.Show((RectTransform)transform, BuildTooltip());
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        isHovered = false;
+        HideTooltip();
+    }
+
+    //Privates
+    //스냅 대상 갱신 + 연출 이미지를 마우스(또는 스냅 대상)로 이동
+    private void UpdateAimVisual()
+    {
+        SetSnapTarget(FindSnapTarget());
+        dragImage.position = snapTarget != null ? GetScreenPosition(snapTarget) : Input.mousePosition;
+    }
+
+    //스냅 대상 또는 마우스 아래 대상에 스킬 사용 (드래그 종료·조준 클릭 공통). 연출은 항상 정리
+    private void UseOnTarget()
+    {
         Token target = snapTarget != null ? snapTarget : GetTokenUnderMouse();
         ResetDrag();
 
@@ -84,7 +170,45 @@ public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             PlayerSkillSystem.Instance.TryUse(target);
     }
 
-    //Privates
+    private bool IsMouseOverSelf()
+    {
+        return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)transform, Input.mousePosition);
+    }
+
+    private TooltipContent BuildTooltip()
+    {
+        PlayerSkillSystem system = PlayerSkillSystem.Instance;
+        bool canUse = system.CanUse();
+
+        return new TooltipContent
+        {
+            Title = "단검",
+            Tag = $"남은 횟수 {system.RemainingUses}/{system.MaxUses} · AP {PlayerSkillSystem.APCost}",
+            Description = system.SkillData.Description,
+            Status = canUse ? "사용 가능" : GetUnusableReason(),
+            StatusIsGood = canUse
+        };
+    }
+
+    private string GetUnusableReason()
+    {
+        PlayerSkillSystem system = PlayerSkillSystem.Instance;
+        if (TurnSystem.Instance.CurrentTurn != TurnType.Player) return "내 턴에만 사용할 수 있습니다";
+        if (system.RemainingUses <= 0) return "남은 횟수가 없습니다";
+        if (system.UsedThisTurn) return "이번 턴에 이미 사용했습니다";
+        if (!APSystem.Instance.HasEnoughAP(PlayerSkillSystem.APCost)) return "AP가 부족합니다";
+        return "지금은 사용할 수 없습니다";
+    }
+
+    private void HideTooltip()
+    {
+        if (!isTooltipShown) return;
+
+        isTooltipShown = false;
+        if (TooltipSystem.Instance != null)
+            TooltipSystem.Instance.Hide();
+    }
+
     //버튼 아래 가운데 정렬, 쓴 만큼 오른쪽부터 숨김
     private void RefreshCharges(int max, int remaining)
     {
@@ -180,10 +304,11 @@ public class UseSkillUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
             VisualGridCreator.Instance.RemoveVisualGrid(gameObject.GetInstanceID(), TargetHighlightName);
     }
 
-    //드래그 종료 시 연출 전체 초기화
+    //드래그·조준 종료 시 연출 전체 초기화
     private void ResetDrag()
     {
         isDragging = false;
+        isAiming = false;
         snapTarget = null;
         if (dragImage != null)
             dragImage.gameObject.SetActive(false);

@@ -10,6 +10,7 @@ public class PlayerSkillSystem : Singleton<PlayerSkillSystem>
     public int MaxUses { get; private set; }         //이번 전투의 최대 사용 횟수 (HUD 표시용)
     public int RemainingUses { get; private set; }
     private bool usedThisTurn;   //플레이어 스킬은 한 턴에 1번만
+    public bool UsedThisTurn => usedThisTurn;   //툴팁의 사용 불가 사유 표시용
 
     private void OnEnable()
     {

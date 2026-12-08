@@ -20,6 +20,8 @@ public class PileofCardUI : MonoBehaviour
     [SerializeField] private TMP_Text discardPileCountText;
 
     private readonly List<CardViewInPile> activeViews = new();
+    private readonly TooltipContent drawPileTooltip = new() { Title = "뽑을 카드 더미" };
+    private readonly TooltipContent discardPileTooltip = new() { Title = "버린 카드 더미" };
     private bool isOpen;
     private bool isDrawPileOpen;
 
@@ -51,6 +53,8 @@ public class PileofCardUI : MonoBehaviour
     private void Start()
     {
         scrollView.gameObject.SetActive(false);
+        drawPileButton.gameObject.AddComponent<TooltipHoverUI>().SetUp(drawPileTooltip);
+        discardPileButton.gameObject.AddComponent<TooltipHoverUI>().SetUp(discardPileTooltip);
         RefreshCount();
     }
 
@@ -127,6 +131,12 @@ public class PileofCardUI : MonoBehaviour
     {
         drawPileCountText.text = CardSystem.Instance.DrawPileCount.ToString();
         discardPileCountText.text = CardSystem.Instance.DiscardPileCount.ToString();
+
+        //호버 중에도 최신 장수가 보이도록 툴팁 내용 객체를 직접 갱신
+        drawPileTooltip.Tag = $"{CardSystem.Instance.DrawPileCount}장";
+        drawPileTooltip.Description = "앞으로 뽑을 카드들입니다. 클릭하면 목록을 보며, 뽑는 순서는 알 수 없습니다.";
+        discardPileTooltip.Tag = $"{CardSystem.Instance.DiscardPileCount}장";
+        discardPileTooltip.Description = "사용했거나 버린 카드들입니다. 클릭하면 목록을 봅니다.";
     }
 
     //Reactions
