@@ -95,6 +95,15 @@ public class SoundSystem : Singleton<SoundSystem>     //씬을 넘나들면서 �
     }
 
     private static readonly string[] VolumeKeys = { "Master", "BGM", "SFX" };   //PlayerPrefs 키 = 믹서 노출 파라미터명
+    private static readonly Dictionary<string, float> DefaultVolumes = new() { ["Master"] = 0.8f, ["BGM"] = 0.6f, ["SFX"] = 0.7f };   //첫 실행 기본값 (테스트 후 조정)
+    private const string MuteSuffix = "Mute";          //음소거 저장 키 = 볼륨 키 + Mute (1이면 음소거, 슬라이더 값은 보존)
+    private const float PausedBgmRatio = 0.5f;         //전투 일시정지 중 배경음악 크기 비율
+
+    private bool isBgmDucked;   //전투 일시정지 중이면 배경음악을 낮춤
+
+    public static float GetSavedVolume(string key) => PlayerPrefs.GetFloat(key, DefaultVolumes[key]);
+    public static bool IsMuted(string key) => PlayerPrefs.GetInt(key + MuteSuffix, 0) == 1;
+    public static void SetMuted(string key, bool muted) => PlayerPrefs.SetInt(key + MuteSuffix, muted ? 1 : 0);
 
     //저장된 볼륨을 믹서에 적용 (설정 UI가 없는 씬에서도 유지되도록 영속 시스템이 담당)
     private void Start()
@@ -103,8 +112,22 @@ public class SoundSystem : Singleton<SoundSystem>     //씬을 넘나들면서 �
 
         foreach (string key in VolumeKeys)
         {
-            SetVolume(key, PlayerPrefs.GetFloat(key, 1f));
+            RefreshVolume(key);
         }
+    }
+
+    //저장값·음소거·(배경음악) 일시정지 감쇠를 합쳐 믹서에 적용
+    public void RefreshVolume(string key)
+    {
+        float volume = IsMuted(key) ? 0f : GetSavedVolume(key);
+        if (key == "BGM" && isBgmDucked) volume *= PausedBgmRatio;
+        SetVolume(key, volume);
+    }
+
+    public void SetBgmDucked(bool ducked)
+    {
+        isBgmDucked = ducked;
+        RefreshVolume("BGM");
     }
 
     //볼륨(0~)을 dB로 변환해 믹서 노출 파라미터에 적용

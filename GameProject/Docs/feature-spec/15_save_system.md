@@ -74,7 +74,12 @@ Stove 빌드 테스트에서 "스테이지 도중 일시정지 → 메인 화면
 5. 복귀 후 파생 상태는 기존 코드가 그대로 계산: 해금(`IsUnlocked`), 튜토리얼 재진입 잠금(`IsReplayLocked`), 대장 위치.
 
 ## 8. 일시정지 화면 (`SettingUI`)
-HUD Setting 아이콘으로 열면 `재개하기`(닫기·ESC와 동일 → 튜토리얼 일시정지도 해제)와 `메인 화면으로`가 보이고, 시작 화면에서는 둘 다 숨긴다. `메인 화면으로` 후 다시 시작하면 §6 흐름을 탄다.
+기획: `Art/일시정지·설정 UI UX 기획서.md`(시안 `Art/이미지/pause-page-1·2.png`). 열린 곳(`Context`)에 따라 구성이 바뀐다.
+- **전투**: 제목 `일시정지`, `계속하기` + `다시 시작`(`GameSystem.RetryStage`) / `스테이지 선택으로`(`GameSystem.ReturnToStageSelect`). 두 동작은 확인 창을 거친다. 열면 `PauseSystem.SetPause(true)`로 정지·`❚❚ 전투 일시정지 중` 배너·BGM 절반. 튜토리얼 전투에서는 `ActionSystem` 정지(`NotifySettingOpen`)만 쓰고 두 버튼은 숨긴다.
+- **허브 화면(스테이지 선택 등)**: 제목 `설정`, `닫기` + `시작 화면으로`(확인 없음). **시작 화면**: `닫기`만.
+- ✕·배경 막 클릭·ESC는 `계속하기`/`닫기`와 같다(확인 창이 열려 있으면 ESC는 확인 창만 닫는다). `메인 화면으로` 후 다시 시작하면 §6 흐름을 탄다.
+- **볼륨 3줄**(`VolumeRowUI`): `전체`/`배경음악`/`효과음` = PlayerPrefs `Master`/`BGM`/`SFX`(0~10칸, 값은 0~1로 저장), 음소거는 `<키>Mute`로 따로 저장해 풀면 이전 값 복원. 기본값 80/60/70%(`SoundSystem.DefaultVolumes`, 이미 저장된 값이 있으면 그 값). 효과음 슬라이더는 손 뗄 때 SFX id 2 샘플음.
+- 프리팹: `3_Prefabs/UI/SettingUI.prefab`(GAMEMASTER 하위). 판넬은 `SystemPopup` 스프라이트를 재사용하고 슬라이더·아이콘·청록 버튼은 `4_Medias/UI/Pause/`(임포터 `Editor/PauseSpriteImporter.cs`). 판넬 스프라이트에 투명 여백(좌우 11·위 3·아래 18px)이 있어 프레임을 시안보다 키워 배치했다. Slider 핸들은 영역 높이를 0으로 둬야 세로로 늘어나지 않는다.
 
 ## 9. 운영 규칙
 - **신규 영웅·특성·소문·구조물·성장 노드를 추가하면 `Tools/Save Catalog/Rebuild`를 다시 실행한다.** 빠뜨리면 그 데이터가 든 세이브는 복원에 실패해 새 게임으로 시작된다(세이브도 지워진다).

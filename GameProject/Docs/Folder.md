@@ -51,7 +51,7 @@ Assets/Game/
 ├─ PlayerSkills/           # PlayerSkill(Models/) 서브클래스 — PlayerSkillData가 [SerializeReference]로 조립: SharpDagger
 ├─ StarConditions/         # StarCondition(Models/) 서브클래스 — StageData.SpecialStarCondition(★3)이 [SerializeReference]로 조립: RoundLimit / WithoutHero / BaseHeroesOnly / KillEnemy (~StarCondition)
 ├─ SubSystems/             # Singleton 파사드가 위임하는 실행 컴포넌트(TokenMainAPI/TokenServiceAPI/TokenSetup, GridSelector, TooltipTrigger)
-├─ UI/                     # 화면별 UI 컴포넌트(~UI 접미사, SkillsUI/StatusEffectsUI/TurnPopUpUI/TavernUI/RumorSelectUI/RumorSlotUI/DeckViewUI/PromotionUI/GrowthNodeUI·GrowthNodeSlotUI, 전투 HUD: APUI/TurnOrderUI/WaveInfoUI/StarConditionUI/CardFaceUI(카드 앞면 공용)/GraphicTinter(비활성 #9A9A9A 곱 틴트), 공용 툴팁: TooltipUI/PinnedTooltipUI/TooltipContent, TopBarLayoutUI(씬별 상단 바 전환) 등) + AudioMixerController
+├─ UI/                     # 화면별 UI 컴포넌트(~UI 접미사, SkillsUI/StatusEffectsUI/TurnPopUpUI/TavernUI/RumorSelectUI/RumorSlotUI/DeckViewUI/PromotionUI/GrowthNodeUI·GrowthNodeSlotUI, 전투 HUD: APUI/TurnOrderUI/WaveInfoUI/StarConditionUI/CardFaceUI(카드 앞면 공용)/GraphicTinter(비활성 #9A9A9A 곱 틴트), 공용 툴팁: TooltipUI/PinnedTooltipUI/TooltipContent, TopBarLayoutUI(씬별 상단 바 전환) 등) + SettingUI(일시정지·설정 창)/VolumeRowUI(볼륨 한 줄)
 └─ GameSystem.cs           # 메타 상태(골드/스테이지/영웅 로스터) 전담 Singleton(상세는 convention.md 6절)
 ```
 
@@ -130,6 +130,6 @@ Assets/Game/
 ## 8. 루트 파일
 
 - 폰트(루트 외, `Assets/TextMesh Pro/Fonts/`): 전투 HUD는 Noto Sans KR Bold/Black(`NotoSansKR-*.ttf`·`* SDF.asset`) + 머티리얼 프리셋 `HUDOutline`(외곽선 `#5A4030`)·`CardName`(외곽선 `#14264A`). 그 밖의 UI는 아직 나눔스퀘어/메이플스토리 폰트 사용
-- `GameAudioMixer.mixer` — 전역 오디오 믹서, `UI/AudioMixerController.cs`가 참조
+- `GameAudioMixer.mixer` — 전역 오디오 믹서, `SoundSystem`(볼륨 저장·적용)이 참조 — `UI/VolumeRowUI.cs`는 `SoundSystem`을 거쳐 조절
 - `GameProjectInput.inputactions` — Input System 액션 정의
 - `Move_Step.wav` — `6_AudioClips/Battle_SFX/Move_Step.wav`와 이름이 같은 중복 파일로 보임(정리 후보, 이번 문서화 범위에서는 삭제하지 않음)
