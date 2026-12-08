@@ -218,16 +218,16 @@ public class StageInfoPopupUI : MonoBehaviour
         foreach (Hero hero in game.Deck)
         {
             HeroCardSlotUI slot = Spawn(cardSlotTemplate, ownedCardContent);
-            slot.SetUp(hero, !game.CanSelect(stage, hero), ToggleSelect);
+            slot.SetUp(hero, false, ToggleSelect);
             slot.gameObject.AddComponent<TutorialTarget>().Configure($"stage_hero_{hero.Data.Id}", false);   //튜토리얼이 특정 영웅 카드를 지목할 수 있게 (Open마다 재생성)
             ownedSlots.Add(slot);
         }
 
-        //지난 선택 미리 채움 (보유 중이고 선택 가능한 것만, 슬롯 수까지)
+        //지난 선택 미리 채움 (보유 중인 것만, 슬롯 수까지)
         foreach (Hero hero in progress.LastSelection)
         {
             if (selection.Count >= slotCount) break;
-            if (!game.Deck.Contains(hero) || !game.CanSelect(stage, hero)) continue;
+            if (!game.Deck.Contains(hero)) continue;
             selection.Add(hero);
         }
         RefreshSelection();

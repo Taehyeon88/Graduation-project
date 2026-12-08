@@ -39,8 +39,8 @@
 ### 1-4. 영웅 카드 선택 (덱)
 - 시작 덱 = 스테이지 **기본 제공 영웅 카드**(고정, 빼거나 바꿀 수 없음) + 플레이어가 고른 카드.
 - 선택 슬롯 = 스테이지 덱 크기(5~8) − 기본 카드 수. 공용 트리 "덱 슬롯 +1"은 T-12에서 반영.
-- 선택 슬롯을 모두 채워야 진입 가능. 빈 슬롯이 하나라도 있으면 진입 불가(경고 표시). 선택 가능한 보유 카드가 슬롯보다 적으면 그 보유 수가 유효 슬롯(`min`, 임시 안전장치 — §5 "보유 수 대비 슬롯 기준" 확정 전까지).
-- 기본 카드와 같은 영웅은 중복 선택 불가.
+- 선택 슬롯을 모두 채워야 진입 가능. 빈 슬롯이 하나라도 있으면 진입 불가(경고 표시). 보유 카드가 슬롯보다 적으면 그 보유 수가 유효 슬롯(`min`, 임시 안전장치 — §5 "보유 수 대비 슬롯 기준" 확정 전까지).
+- 기본 카드와 같은 영웅(`HeroData`)이라도 보유 카드는 별개 인스턴스(`Hero`)이므로 선택할 수 있다. 기본 카드 슬롯 자체만 잠금(선택 대상 아님).
 - 재진입·재도전 시 지난 선택을 미리 채운다.
 
 ### 1-5. 용병대장 체력 ("플레이어 체력")
@@ -89,7 +89,7 @@
 | 모델 | `Models/StarCondition`(추상) + `StarConditions/` 4종 | `Description`, `IsMet(StageResult)` — `RoundLimit`·`WithoutHero`·`BaseHeroesOnly`·`KillEnemy` |
 | 모델 | `Models/StageResult` | 승리 라운드 수, 용병대장 남은 체력, 기본 제공 카드, 시작 덱, 배치한 영웅, 몬스터별 처치 수 |
 | 모델 | `Models/StageProgress` | 클리어 여부, 별 3칸 달성, 휘장 지급 여부, 지난 선택. `RecordStars`는 새로 달성한 수 반환 |
-| 시스템 | `GameSystem` | 구조물별 `StageProgress`, 총 `Stars`·`Insignias`, 보유 `Deck` + 시작 `BattleDeck`, `EnterStage`/`RetryStage`/`ReturnToStageSelect`/`MarkCurrentCleared`/`GetSelectSlotCount`/`GetEffectiveSlotCount`/`CanSelect`/`GetAutoSelection`(디버그 진입용). 클리어 기록은 `GameClearGA` Performer 안에서(첫 클리어 판정 → 별·휘장 지급 → 보상 용병은 첫 클리어만) |
+| 시스템 | `GameSystem` | 구조물별 `StageProgress`, 총 `Stars`·`Insignias`, 보유 `Deck` + 시작 `BattleDeck`, `EnterStage`/`RetryStage`/`ReturnToStageSelect`/`MarkCurrentCleared`/`GetSelectSlotCount`/`GetEffectiveSlotCount`/`GetAutoSelection`(디버그 진입용). 클리어 기록은 `GameClearGA` Performer 안에서(첫 클리어 판정 → 별·휘장 지급 → 보상 용병은 첫 클리어만) |
 | 시스템 | `StarSystem`(GameDemoScene `--- SYSTEMS ---`) | `KillGA` **PRE**로 몬스터별 처치 집계(토큰 제거 전), `PlayCardGA` POST로 배치 영웅 기록, `EvaluateStars()`를 `GameClearGA` Performer가 토큰 정리 전에 호출 |
 | 시스템 | `StageSelectSystem` | `IsUnlocked`(이전 스테이지 클리어) 기준 선택, 전투 구조물 클릭 → 팝업 / 비전투 구조물 → 바로 진입, 팝업 열림 중 월드 입력 잠금. (2026-12-07) 깃발 위치 = `pathPoints[stagePathIndices[i]]`, 수레(`StageHeroView`)는 길 칸을 한 칸씩 이동, 호버 툴팁(열린 깃발/잠김/재도전 불가/수레) + 상시 말풍선(진행할 스테이지, 호버한 열린 깃발로 이동, 팝업·이동 중 숨김) |
 | 뷰 | `StructureView` | (2026-12-07) `SetState(unlocked, replayLocked)` — 열림(`marker_stage_open`) / 잠김·재도전 불가(`marker_stage_locked`) 스프라이트 교체, `IsSelectable`. 별 표시는 말풍선·호버 툴팁이 담당(전투 구조물만, 비전투는 별 없음). ~~이전: 어둡게+자물쇠+월드 별 3칸~~ |
