@@ -45,6 +45,8 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
 
         messageBox.alpha = 0f;
         messageBox.blocksRaycasts = false;
+        messageBox.gameObject.SetActive(false);   //평소엔 꺼 두고 튜토리얼 단계가 시작될 때만 켬
+        spotlight.gameObject.SetActive(false);    //튜토리얼이 진행되는 동안만 LateUpdate가 켬
         ghost.gameObject.SetActive(false);
     }
 
@@ -84,9 +86,11 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
         if (!active && dimAmount <= 0f)
         {
             spotlight.BlockInput = false;
+            if (spotlight.gameObject.activeSelf) spotlight.gameObject.SetActive(false);
             return;
         }
 
+        if (!spotlight.gameObject.activeSelf) spotlight.gameObject.SetActive(true);
         bool guided = TutorialSystem.IsGuided;
         spotlight.BlockInput = guided;   //단계 사이에 비는 순간에도 입력 잠금 유지 (어둡게만 하지 않음)
 
@@ -119,6 +123,7 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
         battlefieldRectCache = null;
         messageText.SetText(step.Message);
         nextButton.gameObject.SetActive(step.Advance == TutorialAdvance.NextButton);
+        messageBox.gameObject.SetActive(true);
         messageBox.blocksRaycasts = true;
         messageBox.DOKill();
         messageBox.DOFade(1f, messageFadeDuration);
@@ -149,7 +154,7 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
     {
         messageBox.blocksRaycasts = false;
         messageBox.DOKill();
-        messageBox.DOFade(0f, messageFadeDuration);
+        messageBox.DOFade(0f, messageFadeDuration).OnComplete(() => messageBox.gameObject.SetActive(false));   //다음 단계가 먼저 시작하면 DOKill로 취소됨
     }
 
     private void OnNextClicked()
