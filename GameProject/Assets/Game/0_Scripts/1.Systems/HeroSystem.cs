@@ -103,6 +103,7 @@ public class HeroSystem : Singleton<HeroSystem>
     {
         foreach (var hero in HeroViews)
         {
+            if (hero == null) continue;   //죽은 영웅은 파괴된 채 리스트에 남음
             hero.ReduceSEWhenMyTurnEnd();  //공용 종료시, SE 제거
         }
     }
@@ -112,6 +113,7 @@ public class HeroSystem : Singleton<HeroSystem>
     {
         foreach (var hero in HeroViews)
         {
+            if (hero == null) continue;
             hero.RemoveStatusEffect(StatusEffectType.STUN, 1);
             if (!hero.HoldsCritical) hero.RemoveStatusEffect(StatusEffectType.CRITICAL, 1);   //새 판정 전에 제거
         }

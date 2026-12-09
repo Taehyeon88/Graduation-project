@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3e5dfeb18591844c88fa89fced55576, type: 3}
+  m_Name: "\uC2E0\uAD50\uC758 \uD1A0\uD15C"
+  m_EditorClassIdentifier: Assembly-CSharp::TotemBossData
+  <Name>k__BackingField: "\uC2E0\uAD50\uC758 \uD1A0\uD15C"
+  <Description>k__BackingField: "\uC2DD\uC778 \uAF43\uC744 \uD0A4\uC6CC \uC6A9\uBCD1\uB2E8\uC744
+    \uC704\uD611\uD558\uB294 \uC2E0\uAD50\uC758 \uD1A0\uD15C\uC785\uB2C8\uB2E4. \uCCB4\uB825\uC774
+    0\uC774 \uB418\uBA74 \uC2B9\uB9AC\uD569\uB2C8\uB2E4."
+  <Sprite>k__BackingField: {fileID: 21300000, guid: c12113988103ffd44aff60b0f29ed77e, type: 3}
+  <Flower>k__BackingField: {fileID: 11400000, guid: eaee21ecab9f18e4e926ed80eaee84ae, type: 2}
+  <NutrientAmount>k__BackingField: 2
+  <NutrientName>k__BackingField: "\uC601\uC591 \uBD84\uBC30"
+  <NutrientDescription>k__BackingField: "\uC2DD\uC778 \uAF43\uC758 \uD3ED\uC2DD\uC774
+    \uBC1C\uB3D9\uD560 \uB54C\uB9C8\uB2E4 \uBB34\uC791\uC704 \uBAAC\uC2A4\uD130 1\uB9C8\uB9AC\uC758
+    \uCCB4\uB825\uC774 {0} \uC99D\uAC00\uD569\uB2C8\uB2E4."
+  <BurstDamage>k__BackingField: 1
+  <BurstName>k__BackingField: "\uC601\uC591 \uBC29\uCD9C"
+  <BurstDescription>k__BackingField: "\uC2DD\uC778 \uAF43\uC774 \uC8FD\uC73C\uBA74
+    \uB2E4\uC74C \uC801 \uD134\uC5D0 \uBB34\uC791\uC704 \uB77C\uC778\uC758 \uC601\uC6C5
+    \uC804\uC6D0\uC774 \uD53C\uD574 {0}\uC744 \uBC1B\uC2B5\uB2C8\uB2E4."

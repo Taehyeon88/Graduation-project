@@ -290,11 +290,12 @@ public class GameSystem : Singleton<GameSystem>
 
         LastAchievedStars = achievedStars;
         LastGainedStars = progress.RecordStars(achievedStars);
-        LastGainedInsignias = progress.TryGiveInsignia() ? CurrentStageData.InsigniaReward : 0;
+        bool firstClear = progress.TryGiveInsignia();   //휘장과 보상 영웅은 같은 '첫 클리어 1회' 기준
+        LastGainedInsignias = firstClear ? CurrentStageData.InsigniaReward : 0;
 
         Stars += LastGainedStars;
         Insignias += LastGainedInsignias;
-        ProgressChanged?.Invoke();
+        if (firstClear) AddHeroToDeck(CurrentStageData.RewardHero);        ProgressChanged?.Invoke();
     }
 
     //Performers

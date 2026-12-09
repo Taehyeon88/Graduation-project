@@ -14,12 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveData
   <Id>k__BackingField: 8004
   <EnemyDatas>k__BackingField:
-  - {fileID: 11400000, guid: 2fdfc46c0f29d334ea4098f28ed6c368, type: 2}
+  - {fileID: 11400000, guid: fb9e9ddd0811b5e4a8f0f7870609fa16, type: 2}
   - {fileID: 11400000, guid: c91b92b77b2874441be017b8e4ac91d6, type: 2}
-  - {fileID: 11400000, guid: ba84b55c68a5f804983b8d2259cb4801, type: 2}
-  - {fileID: 11400000, guid: 2fdfc46c0f29d334ea4098f28ed6c368, type: 2}
+  - {fileID: 11400000, guid: e776739fd924e844997f5d1af1cfbd4f, type: 2}
+  - {fileID: 11400000, guid: fb9e9ddd0811b5e4a8f0f7870609fa16, type: 2}
   - {fileID: 11400000, guid: c91b92b77b2874441be017b8e4ac91d6, type: 2}
-  - {fileID: 11400000, guid: ba84b55c68a5f804983b8d2259cb4801, type: 2}
-  <WavePerEnemyCount>k__BackingField: 02000000010000000200000001000000
-  <WaveTurnIntervals>k__BackingField: 00000000010000000200000002000000
-  <SpawnLines>k__BackingField: 010000000200000003000000000000000200000001000000
+  <WavePerEnemyCount>k__BackingField: 02000000010000000100000001000000
+  <WaveTurnIntervals>k__BackingField: 00000000010000000200000001000000
+  <SpawnLines>k__BackingField: 0000000001000000020000000300000000000000

@@ -208,7 +208,7 @@ public class GameClearUI : MonoBehaviour
         StageResult result = stars != null ? stars.LastResult : null;
         if (result == null) return string.Empty;
 
-        if (index == 1) return $"{result.CaptainHealth} / {game.CurrentStageData.CaptainHealthStarThreshold}";
+        if (index == 1) return $"{result.CaptainHealth} / {StarSystem.GetRequiredCaptainHealth(result.MaxCaptainHealth)}";
         if (index == 2 && game.CurrentStageData.SpecialStarCondition != null)
             return game.CurrentStageData.SpecialStarCondition.GetProgressText(result);
         return string.Empty;

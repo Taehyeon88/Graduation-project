@@ -14,28 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StageData
   <waveData>k__BackingField: {fileID: 11400000, guid: f492f194d308115459a54d1bcc0dacc9, type: 2}
   <NeutralPositions>k__BackingField:
-  - {x: 0, y: 0}
-  - {x: 3, y: 2}
+  - {x: 0, y: 2}
+  - {x: 3, y: 0}
   <ObstacleSpawns>k__BackingField:
-  - Position: {x: 1, y: 3}
-    Data: {fileID: 11400000, guid: c7133e1c98c8a8940a5e927237b15563, type: 2}
-  - Position: {x: 1, y: 1}
+  - Position: {x: 2, y: 1}
     Data: {fileID: 11400000, guid: 6f945b1bb495a764481a80faf8e6385b, type: 2}
   <TerrainSpawns>k__BackingField: []
-  <EnemyCoreHealth>k__BackingField: 14
+  <EnemyCoreHealth>k__BackingField: 10
   <StageBGMId>k__BackingField: 5002
+  <TotemBoss>k__BackingField: {fileID: 0}
   <HeroCaptainHealth>k__BackingField: 10
-  <DeckSize>k__BackingField: 5
-  <BaseHeroes>k__BackingField: []
+  <DeckSize>k__BackingField: 6
+  <BaseHeroes>k__BackingField:
+  - {fileID: 11400000, guid: f44363c53c3c72744ab2b0e123b19f81, type: 2}
   <InsigniaReward>k__BackingField: 1
+  <RewardHero>k__BackingField: {fileID: 0}
+  <EndsDemo>k__BackingField: 0
   <TutorialBattle>k__BackingField: {fileID: 0}
-  <CaptainHealthStarThreshold>k__BackingField: 5
   <SpecialStarCondition>k__BackingField:
-    rid: 8294627147959763021
+    rid: 7601434275341664337
   references:
     version: 2
     RefIds:
-    - rid: 8294627147959763021
+    - rid: 7601434275341664337
       type: {class: RoundLimitStarCondition, ns: , asm: Assembly-CSharp}
       data:
-        maxRounds: 6
+        maxRounds: 7

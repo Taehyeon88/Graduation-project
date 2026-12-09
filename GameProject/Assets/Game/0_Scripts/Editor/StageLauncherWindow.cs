@@ -17,6 +17,9 @@ public class StageLauncherWindow : EditorWindow
     private const string PendingStructureKey = "StageLauncher.PendingStructure";   //Play 진입 후 실행할 구조물 에셋 경로
     private const string PendingGrowthTutorialKey = "StageLauncher.PendingGrowthTutorial";   //Play 진입 후 '튜토리얼 클리어 후 시작'으로 실행할지
     private const string SkipGrowthKey = "StageLauncher.SkipGrowth";   //위 옵션에서 성장 파트(공용 트리·승급)도 끝낸 상태로 시작할지
+    private const string PendingStageNumberKey = "StageLauncher.PendingStageNumber";   //Play 진입 후 실행할 스테이지 번호 (스테이지 선택 순서)
+    private const int FirstTestStage = 2;   //스테이지 번호로 플레이테스트 가능한 범위
+    private const int LastTestStage = 6;
     private const string RestoreStartSceneKey = "StageLauncher.RestoreStartScene";
     private const string PrevStartScenePathKey = "StageLauncher.PrevStartScenePath";
 
@@ -77,6 +80,8 @@ public class StageLauncherWindow : EditorWindow
             EditorGUILayout.HelpBox(mode, MessageType.None);
         }
 
+        DrawStageButtons(canUse);
+
         foreach (StructureData data in structures)
         {
             bool missingStage = data.SceneName == BattleSceneName && data.StageData == null;
@@ -95,6 +100,70 @@ public class StageLauncherWindow : EditorWindow
                     LaunchGrowthTutorial(data, true);
             }
         }
+    }
+
+    //스테이지 번호(2~6) 선택 버튼 — 스테이지 선택 씬의 번호 순서 그대로 해당 스테이지를 바로 플레이테스트
+    private void DrawStageButtons(bool canUse)
+    {
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField($"스테이지 {FirstTestStage}~{LastTestStage} 플레이테스트", EditorStyles.boldLabel);
+
+        bool playing = Application.isPlaying;
+        bool inStageScene = playing && StageSelectSystem.Instance != null;
+        if (playing && !inStageScene)
+            EditorGUILayout.HelpBox("플레이 중에는 스테이지 선택 씬에서만 번호로 실행할 수 있습니다. (에디터 모드에서는 어디서든 가능)", MessageType.Info);
+
+        using (new EditorGUI.DisabledScope(!canUse || (playing && !inStageScene)))
+        using (new EditorGUILayout.HorizontalScope())
+        {
+            for (int number = FirstTestStage; number <= LastTestStage; number++)
+            {
+                if (GUILayout.Button($"스테이지 {number}", GUILayout.Height(28)))
+                    LaunchStage(number);
+            }
+        }
+        EditorGUILayout.Space();
+    }
+
+    private static void LaunchStage(int stageNumber)
+    {
+        SessionState.EraseBool(PendingGrowthTutorialKey);
+        SessionState.EraseBool(SkipGrowthKey);
+        if (Application.isPlaying)
+            LaunchStageInPlay(stageNumber);
+        else
+        {
+            SessionState.SetInt(PendingStageNumberKey, stageNumber);
+            StartPlayFromStageScene();
+        }
+    }
+
+    //StageSelectSystem.stageStructures[번호 - 1]의 구조물로 진입 (런타임 코드를 건드리지 않으려고 SerializedObject로 읽음)
+    private static void LaunchStageInPlay(int stageNumber)
+    {
+        if (StageSelectSystem.Instance == null)
+        {
+            Debug.LogError("StageLauncher: StageSelectSystem을 찾을 수 없습니다.");
+            return;
+        }
+
+        SerializedProperty list = new SerializedObject(StageSelectSystem.Instance).FindProperty("stageStructures");
+        if (list == null || stageNumber < 1 || stageNumber > list.arraySize)
+        {
+            Debug.LogError($"StageLauncher: 스테이지 {stageNumber}이(가) stageStructures에 없습니다. (등록된 수: {list?.arraySize ?? 0})");
+            return;
+        }
+
+        var data = list.GetArrayElementAtIndex(stageNumber - 1).objectReferenceValue as StructureData;
+        if (data == null)
+        {
+            Debug.LogError($"StageLauncher: 스테이지 {stageNumber}의 구조물이 비어 있습니다.");
+            return;
+        }
+
+        GameSystem game = GameSystem.Instance;
+        game.EnterStage(data, stageNumber, game.GetAutoSelection(data));   //해금 제약 무시, 번호는 스테이지 선택 기준 그대로(보상 테이블 기준)
+        SceneManager.LoadScene(data.SceneName);
     }
 
     private static void Launch(StructureData data)
@@ -178,6 +247,12 @@ public class StageLauncherWindow : EditorWindow
     //에디터 모드: GAMEMASTER가 있는 StageScene에서 Play를 시작하고, 진입 후 구조물을 실행
     private static void LaunchFromEditor(StructureData data)
     {
+        SessionState.SetString(PendingStructureKey, AssetDatabase.GetAssetPath(data));
+        StartPlayFromStageScene();
+    }
+
+    private static void StartPlayFromStageScene()
+    {
         var startScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(StageScenePath);
         if (startScene == null)
         {
@@ -190,7 +265,6 @@ public class StageLauncherWindow : EditorWindow
         SceneAsset prevStartScene = EditorSceneManager.playModeStartScene;
         SessionState.SetString(PrevStartScenePathKey, prevStartScene != null ? AssetDatabase.GetAssetPath(prevStartScene) : string.Empty);
         SessionState.SetBool(RestoreStartSceneKey, true);
-        SessionState.SetString(PendingStructureKey, AssetDatabase.GetAssetPath(data));
 
         EditorSceneManager.playModeStartScene = startScene;
         EditorApplication.EnterPlaymode();
@@ -201,13 +275,14 @@ public class StageLauncherWindow : EditorWindow
         if (state == PlayModeStateChange.EnteredPlayMode)
         {
             RestoreStartScene();   //Play 시작 씬 지정은 이미 쓰였으므로 바로 원복
-            if (!string.IsNullOrEmpty(SessionState.GetString(PendingStructureKey, string.Empty)))
+            if (!string.IsNullOrEmpty(SessionState.GetString(PendingStructureKey, string.Empty)) || SessionState.GetInt(PendingStageNumberKey, 0) > 0)
                 EditorApplication.update += WaitAndLaunch;
         }
         else if (state == PlayModeStateChange.EnteredEditMode)
         {
             EditorApplication.update -= WaitAndLaunch;
             SessionState.EraseString(PendingStructureKey);
+            SessionState.EraseInt(PendingStageNumberKey);
             SessionState.EraseBool(PendingGrowthTutorialKey);
             SessionState.EraseBool(SkipGrowthKey);
             RestoreStartScene();
@@ -218,6 +293,17 @@ public class StageLauncherWindow : EditorWindow
     private static void WaitAndLaunch()
     {
         if (GameSystem.Instance == null) return;
+
+        int stageNumber = SessionState.GetInt(PendingStageNumberKey, 0);
+        if (stageNumber > 0)
+        {
+            if (StageSelectSystem.Instance == null) return;   //StageSelectSystem도 생길 때까지 대기
+
+            EditorApplication.update -= WaitAndLaunch;
+            SessionState.EraseInt(PendingStageNumberKey);
+            LaunchStageInPlay(stageNumber);
+            return;
+        }
 
         EditorApplication.update -= WaitAndLaunch;
 

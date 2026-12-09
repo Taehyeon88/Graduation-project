@@ -25,6 +25,7 @@ public class StageMapPreviewUI : MonoBehaviour
     [SerializeField] private TooltipHoverUI enemyFlagHover;
 
     private readonly List<GameObject> spawned = new();
+    private Sprite defaultFlagSprite;   //적 깃발 아이콘 원본 (적 대장 스테이지 뒤 복원용)
 
     //Publics
     public void Build(StageData stage)
@@ -80,7 +81,27 @@ public class StageMapPreviewUI : MonoBehaviour
         }
 
         allyFlagHover.SetUp(new TooltipContent { Title = "아군 깃발", Description = "아군 코어입니다. 체력이 0이 되면 패배합니다." });
-        enemyFlagHover.SetUp(new TooltipContent { Title = "적 깃발", Description = "적 코어입니다. 체력이 0이 되면 승리합니다." });
+        enemyFlagHover.SetUp(stage.TotemBoss != null ? BuildBossContent(stage) : new TooltipContent { Title = "적 깃발", Description = "적 코어입니다. 체력이 0이 되면 승리합니다." });
+        if (enemyFlagHover.TryGetComponent(out Image flagImage))
+        {
+            defaultFlagSprite ??= flagImage.sprite;
+            Sprite bossSprite = stage.TotemBoss != null ? stage.TotemBoss.Sprite : null;
+            flagImage.sprite = bossSprite != null ? bossSprite : defaultFlagSprite;   //적 대장 스테이지는 깃발 아이콘도 대장 이미지로
+        }
+    }
+
+    private static TooltipContent BuildBossContent(StageData stage)
+    {
+        TotemBossData boss = stage.TotemBoss;
+        string abilities = $"{boss.NutrientName}: {boss.GetNutrientText()}\n{boss.BurstName}: {boss.GetBurstText()}";
+        return new TooltipContent
+        {
+            Title = boss.Name,
+            Tag = "적 대장",
+            Description = $"{boss.Description}\n{abilities}",
+            Status = $"체력 {stage.EnemyCoreHealth}",
+            StatusIsGood = false,
+        };
     }
 
     public void Clear()

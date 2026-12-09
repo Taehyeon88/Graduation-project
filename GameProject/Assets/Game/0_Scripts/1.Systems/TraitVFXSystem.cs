@@ -17,11 +17,18 @@ public class TraitVFXSystem : Singleton<TraitVFXSystem>
     private readonly List<GameObject> powPool = new();
     private readonly List<GameObject> wowPool = new();
 
-    public void Play(TraitEffect effect, CombatantView owner)
+    public void Play(TraitEffect effect, Token owner)
     {
-        if (owner == null || effect == null) return;
+        if (effect == null) return;
 
-        bool isAttack = IsAttackEffect(effect);
+        Play(IsAttackEffect(effect), owner);
+    }
+
+    //효과 클래스 없이 직접 종류를 지정 (적 대장처럼 Trait을 거치지 않는 발동 표시용)
+    public void Play(bool isAttack, Token owner)
+    {
+        if (owner == null) return;
+
         GameObject vfx = Get(isAttack ? powPool : wowPool, isAttack ? powPrefab : wowPrefab);
         if (vfx == null) return;
 

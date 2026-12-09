@@ -9,6 +9,7 @@ public class GridSelector : MonoBehaviour
     [SerializeField] private StatusTooltipUI statusTooltip;   //상태 아이콘 호버 시 그 효과, 영웅·몬스터 호버 시 모든 효과를 쌓아 보여 주는 툴팁
     [SerializeField] private CaptainDetailsUI captainDetailsUI;   //호버한 용병대장 정보 패널
     [SerializeField] private EnemyFlagDetailsUI enemyFlagDetailsUI;   //호버한 적 세력 깃발 정보 패널
+    [SerializeField] private TotemDetailsUI totemDetailsUI;   //호버한 적 대장(신교의 토템) 정보 패널 (TotemBoss 스테이지에서 깃발 패널 대신)
 
     private const string HoverWhiteVG = "Selector_Hover_White";    //몬스터·장애물·지형지물·적 깃발
     private const string HoverYellowVG = "Selector_Hover_Yellow";  //영웅·용병대장
@@ -161,7 +162,11 @@ public class GridSelector : MonoBehaviour
         }
         else if (core is EnemyFlagView)
         {
-            enemyFlagDetailsUI.Show(CoreSystem.Instance.EnemyCoreHealth, CoreSystem.Instance.EnemyCoreMaxHealth);
+            TotemBossData boss = GameSystem.Instance.CurrentStageData.TotemBoss;
+            if (boss != null && totemDetailsUI != null)
+                totemDetailsUI.Show(boss, CoreSystem.Instance.EnemyCoreHealth, CoreSystem.Instance.EnemyCoreMaxHealth, TotemBossSystem.Instance.PendingBursts);
+            else
+                enemyFlagDetailsUI.Show(CoreSystem.Instance.EnemyCoreHealth, CoreSystem.Instance.EnemyCoreMaxHealth);
             SetHoverVisualGrid(VisualGridCreator.EnemyFlagSlot, HoverWhiteVG);
         }
     }
@@ -169,7 +174,11 @@ public class GridSelector : MonoBehaviour
     private void HideCorePanel(Token core)
     {
         if (core is HeroCaptainView) captainDetailsUI.Hide();
-        else if (core is EnemyFlagView) enemyFlagDetailsUI.Hide();
+        else if (core is EnemyFlagView)
+        {
+            enemyFlagDetailsUI.Hide();
+            if (totemDetailsUI != null) totemDetailsUI.Hide();
+        }
         if (core != null) SetHoverVisualGrid(Vector2Int.down, null);
     }
 

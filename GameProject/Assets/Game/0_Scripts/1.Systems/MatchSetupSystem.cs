@@ -62,6 +62,8 @@ public class MatchSetupSystem : MonoBehaviour
         int captainHealth = stageData.HeroCaptainHealth + GameSystem.Instance.GetGrowthBonus(GrowthNodeType.CAPTAIN_HEALTH);   //스테이지 고정값 + 공용 트리
         HeroSystem.Instance.HeroCaptain.RestoreHealth(captainHealth, captainHealth);   //용병대장 체력은 스테이지마다 고정값으로 시작
         tokenSetup.SetUpEnemyFlag(GameSystem.Instance.EnemyFlagData, stageData.EnemyCoreHealth);
+        if (stageData.TotemBoss != null)
+            EnemySystem.Instance.EnemyFlag.SetSprite(stageData.TotemBoss.Sprite);   //적 대장이 깃발 자리를 대신함
 
         //4.4 플레이어/적 코어 체력 설정
         CoreSystem.Instance.SetUp(stageData);

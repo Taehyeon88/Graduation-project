@@ -12,6 +12,7 @@ public class FloatingTextSystem : Singleton<FloatingTextSystem>
     [SerializeField] private TextMeshPro textPrefab;
     [SerializeField] private Color damageColor = Color.red;
     [SerializeField] private Color immuneColor = Color.white;
+    [SerializeField] private Color labelColor = new Color(0.8f, 0.55f, 1f);   //특성 발동 문구 (보라)
     [SerializeField] private float startHeight = 0.5f;        //토큰 모델 기준 시작 높이
     [SerializeField] private float riseDistance = 0.8f;       //떠오르는 거리
     [SerializeField] private float riseDuration = 0.8f;
@@ -43,6 +44,12 @@ public class FloatingTextSystem : Singleton<FloatingTextSystem>
     public void ShowImmune(Token target, string label)
     {
         Show(target, label, immuneColor);
+    }
+
+    //특성 발동 등 임의 문구 (피해·면역과 색으로 구분)
+    public void ShowLabel(Token target, string label)
+    {
+        Show(target, label, labelColor);
     }
 
     private void Show(Token target, string content, Color color)

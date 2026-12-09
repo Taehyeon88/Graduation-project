@@ -14,6 +14,6 @@ public class KillerAttackAllOpponentsEffect : TraitEffect
             : TokenSystem.Instance.HeroViews.Cast<IDamageable>().ToList();
 
         if (targets.Count > 0)
-            ActionSystem.Instance.AddReaction(new DealDamageGA(killer.BaseDamage, targets, killer));
+            ActionSystem.Instance.AddReaction(new DealDamageGA(killer.BaseDamage, targets, killer) { IsObstacleBonusAttack = true });
     }
 }
