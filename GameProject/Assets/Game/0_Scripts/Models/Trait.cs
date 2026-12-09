@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Trait
 {
+    private const int TriggerSoundId = 4003;   //특성 발동음 (공통)
+
     public Sprite Image => data.Image;
     public string Description => data.Description;
     public string Title { get; private set; }
@@ -59,6 +61,7 @@ public class Trait
         if (effect is ILimitedTrigger limited && limited.MaxTriggers > 0 && triggerCount >= limited.MaxTriggers) return;
 
         triggerCount++;
+        SoundSystem.Instance.PlaySound(TriggerSoundId);
         effect.PerformReaction(gameAction, owner);
     }
 }

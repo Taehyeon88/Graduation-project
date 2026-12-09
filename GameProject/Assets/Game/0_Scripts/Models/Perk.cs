@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class Perk
 {
+    private const int TriggerSoundId = 4004;   //유물 발동음 (공통)
+
     public Sprite Image => data.Image;
     public string Description => data.Description;
     public string Title { get; private set; }
@@ -47,6 +49,7 @@ public class Perk
 
         triggerCount++;
         OnCountChanged?.Invoke();
+        SoundSystem.Instance.PlaySound(TriggerSoundId);
         effect.PerformReaction(gameAction);
     }
 }

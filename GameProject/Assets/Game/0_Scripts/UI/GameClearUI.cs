@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 public class GameClearUI : MonoBehaviour
 {
+    private const int VictorySoundId = 4007;   //승리음
+    private const int StarSoundId = 4009;     //별 하나 채워질 때
+
     [Header("등장")]
     [SerializeField] private GameObject panel;             //승리 결과 루트 (배경 막 + 창)
     [SerializeField] private CanvasGroup panelGroup;       //등장 페이드용
@@ -86,6 +89,7 @@ public class GameClearUI : MonoBehaviour
         yield return new WaitForSeconds(showDelay);   //깃발이 쓰러지는 마지막 타격을 먼저 보여 줌
         panel.SetActive(true);
         PlayAppear();
+        SoundSystem.Instance.PlaySound(VictorySoundId);
         yield return Wait(appearDuration + firstLineDelay);
 
         int filled = 0;
@@ -159,6 +163,7 @@ public class GameClearUI : MonoBehaviour
     private void FillStar(int conditionIndex, int bigIndex)   //조건 줄의 작은 별과 위 큰 별이 동시에 채워지며 튐
     {
         starConditionTexts[conditionIndex].color = metColor;
+        SoundSystem.Instance.PlaySound(StarSoundId);
         if (conditionIndex < conditionStarIcons.Length) Pop(conditionStarIcons[conditionIndex], smallStarFilled);
         if (bigIndex < bigStars.Length) Pop(bigStars[bigIndex], bigStarFilled);
     }

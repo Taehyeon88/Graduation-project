@@ -8,6 +8,7 @@ using UnityEngine.UI;
 //슬롯·연결선·패널은 GrowthTreeBuilder가 씬에 만들어 두고, 여기서는 상태에 맞게 스프라이트·색만 바꾼다 (규칙 판단·실행은 GrowthNodeSystem)
 public class GrowthNodeUI : MonoBehaviour
 {
+    private const int NodeHoverSoundId = 3008;   //공용 트리 노드 호버음
     private const string TopStatusName = "DisPlayUI";
 
     private enum Visual { TAKEN, AVAILABLE, LOCKED }
@@ -318,6 +319,7 @@ public class GrowthNodeUI : MonoBehaviour
     {
         hoveredSlot = slot;
         slot.SetHovered(true, hoverRingColor);
+        SoundSystem.Instance.PlaySound(NodeHoverSoundId);
         if (IsOpen) RefreshInfo();
     }
 

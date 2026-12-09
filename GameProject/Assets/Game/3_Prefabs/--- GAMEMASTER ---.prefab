@@ -2956,6 +2956,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c865deac452cd6f4984b2b01365f3421, type: 2}
   - {fileID: 11400000, guid: 3b992f81bfece994e88ec76cfd9a9dad, type: 2}
   - {fileID: 11400000, guid: acf36a4f81c90824d9d9ad1c7c517505, type: 2}
+  - {fileID: 11400000, guid: 5eb98029153204e82b139c0b903f8d01, type: 2}
+  - {fileID: 11400000, guid: ef218ce601fd247c025b0f568fe67b67, type: 2}
+  - {fileID: 11400000, guid: 1620753525e93a00f9d3782f206bf859, type: 2}
+  - {fileID: 11400000, guid: e61bc79bff32d91838244d1e8794c1a1, type: 2}
+  - {fileID: 11400000, guid: 69f8ecd2847e5005062ffdd8a432ea7d, type: 2}
+  - {fileID: 11400000, guid: 9f3393a10cc373a700cee364d45ec118, type: 2}
+  - {fileID: 11400000, guid: f7e12aedb9028652f286e5099823e01d, type: 2}
+  - {fileID: 11400000, guid: f6dd160af6decdd77137342b158433e6, type: 2}
+  - {fileID: 11400000, guid: 48056e83da44fb5898dc11e0f5afdab6, type: 2}
+  - {fileID: 11400000, guid: c0eeae31865b01f09504cedf7cc30e4d, type: 2}
+  - {fileID: 11400000, guid: b19d2d7522a363e1c3c6a82988662fae, type: 2}
+  - {fileID: 11400000, guid: 67c7288f112ca1258e729b1b7e167fd1, type: 2}
   bgm_Source_Count: 5
   sfx_Source_Count: 10
   interaction_Source_Count: 10

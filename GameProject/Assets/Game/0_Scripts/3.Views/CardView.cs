@@ -6,6 +6,8 @@ using UnityEngine.UI;
 public class CardView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler,
     IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    private const int HoverSoundId = 3010;   //카드 호버음
+
     public Card Card { get; private set; }
 
     [SerializeField] private CardFaceUI face;   //카드 앞면 (이름·비용·그림·수치·특성 아이콘)
@@ -44,6 +46,7 @@ public class CardView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
         if (Card == null) return;
 
         isHovered = true;
+        SoundSystem.Instance.PlaySound(HoverSoundId);
         TooltipSystem.Instance.Show(rectTransform, Card.Description, Card.Title, true);
     }
 

@@ -6,6 +6,7 @@ using UnityEngine.Serialization;
 
 public class CardSystem : Singleton<CardSystem>
 {
+    private const int PlaceSoundId = 4002;   //영웅 배치음
     private const int DrawSoundId = 3003;   //카드 드로우 사운드 (장당 1회)
     private static readonly string[] CheatDrawNames = { "견습기사", "기병", "매복자", "축복자" };   //치트 고정 드로우 (에셋명)
 
@@ -408,6 +409,7 @@ public class CardSystem : Singleton<CardSystem>
 
         //선택 타일에 용병 배치
         TokenSystem.Instance.Main.AddHero(card.Unit, playCardGA.TargetPos);
+        SoundSystem.Instance.PlaySound(PlaceSoundId);
 
         //공용 트리 속도 훈련: 남은 횟수만큼 배치되는 영웅 속도 +1 (자동 전투 전이라 이번 라운드부터 반영)
         if (speedBoostsLeft > 0 && TokenSystem.Instance.API.GetTokenByPosition(playCardGA.TargetPos) is HeroView placedHero)

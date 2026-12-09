@@ -9,6 +9,8 @@ using UnityEngine.UI;
 //반복 요소(영웅 목록·선택지)는 비활성 템플릿을 복제해 채운다 (규칙 판단·실행은 PromotionSystem)
 public class PromotionUI : MonoBehaviour
 {
+    private const int HeroChangeSoundId = 3009;   //보유 영웅 변경음
+
     [Serializable]
     private class TraitSlotView   //승급 단계 1개의 특성 칸 (완료 / 열림 / 잠김)
     {
@@ -195,6 +197,7 @@ public class PromotionUI : MonoBehaviour
 
     private void SelectHero(HeroData heroData)
     {
+        if (selectedHero != heroData) SoundSystem.Instance.PlaySound(HeroChangeSoundId);
         selectedHero = heroData;
         RefreshHeroList();
         RefreshDetail();

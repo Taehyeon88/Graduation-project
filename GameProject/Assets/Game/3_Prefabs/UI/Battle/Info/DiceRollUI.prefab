@@ -65,8 +65,8 @@ MonoBehaviour:
   heightOffset: 40
   rollingTextColor: {r: 0.353, g: 0.251, b: 0.188, a: 1}
   settledTextColor: {r: 0.227, g: 0.153, b: 0.137, a: 1}
-  tickSoundId: 0
-  settleSoundId: 0
+  tickSoundId: 4005
+  settleSoundId: 4006
 --- !u!1 &4279946890987524652
 GameObject:
   m_ObjectHideFlags: 0

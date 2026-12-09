@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 public class GameOverUI : MonoBehaviour
 {
+    private const int DefeatSoundId = 4008;   //패배음
+
     [Header("등장")]
     [SerializeField] private GameObject panel;             //패배 결과 루트 (배경 막 + 창)
     [SerializeField] private CanvasGroup panelGroup;       //등장 페이드용
@@ -62,6 +64,7 @@ public class GameOverUI : MonoBehaviour
         yield return new WaitForSeconds(showDelay);   //깃발이 쓰러지는 마지막 타격을 먼저 보여 줌
         panel.SetActive(true);
         PlayAppear();
+        SoundSystem.Instance.PlaySound(DefeatSoundId);
         yield return new WaitForSeconds(appearDuration + barDelay);
         enemyHealthFill.DOAnchorMax(new Vector2(GetEnemyHealthRatio(), 1f), barDuration).SetEase(Ease.OutCubic).SetTarget(this);
     }
