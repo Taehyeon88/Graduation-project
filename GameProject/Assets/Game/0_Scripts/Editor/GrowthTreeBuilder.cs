@@ -6,12 +6,13 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
 
-//공용 트리 콘텐츠 기획서 3장의 노드 50개를 에셋으로 만들고 StageScene의 공용 트리 화면(Art/SharedTree 시안)을 다시 만드는 1회성 도구
-//실행하면 노드 폴더의 기존 에셋과 씬의 기존 화면 요소를 지우고 새로 만든다 (되돌리기는 git)
+//공용 트리 콘텐츠 기획서 3장의 노드 50개를 에셋으로 만들고 공용 트리 화면 프리팹(GrowthNodeCanvas, Art/SharedTree 시안)을 다시 만드는 1회성 도구
+//실행하면 노드 폴더의 기존 에셋과 프리팹의 기존 화면 요소를 지우고 새로 만든다 (되돌리기는 git)
 public static class GrowthTreeBuilder
 {
     private const string NodeFolder = "Assets/Game/1_Datas/15.GrowthNodes";
     private const string ScenePath = "Assets/Game/2_Scenes/StageScene.unity";
+    private const string PrefabPath = "Assets/Game/3_Prefabs/UI/Stage/GrowthNodeCanvas.prefab";
     private const int RelicCost = 3;
 
     private struct Node
@@ -111,7 +112,7 @@ public static class GrowthTreeBuilder
             Debug.LogError("[GrowthTree] 플레이를 멈추고 실행하세요.");
             return;
         }
-        if (!EditorUtility.DisplayDialog("공용 트리 다시 만들기", "노드 에셋과 StageScene의 노드 슬롯을 지우고 새로 만듭니다.", "실행", "취소")) return;
+        if (!EditorUtility.DisplayDialog("공용 트리 다시 만들기", "노드 에셋과 GrowthNodeCanvas 프리팹의 노드 슬롯을 지우고 새로 만듭니다.", "실행", "취소")) return;
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
         Build();
@@ -121,23 +122,41 @@ public static class GrowthTreeBuilder
     public static void Build()
     {
         Scene scene = EditorSceneManager.OpenScene(ScenePath);
-        GrowthNodeUI ui = Object.FindFirstObjectByType<GrowthNodeUI>(FindObjectsInactive.Include);
         GrowthNodeSystem system = Object.FindFirstObjectByType<GrowthNodeSystem>(FindObjectsInactive.Include);
-        if (ui == null || system == null)
+        if (system == null)
         {
-            Debug.LogError("[GrowthTree] StageScene에서 GrowthNodeUI 또는 GrowthNodeSystem을 찾지 못했습니다.");
+            Debug.LogError("[GrowthTree] StageScene에서 GrowthNodeSystem을 찾지 못했습니다.");
             return;
         }
 
-        SerializedObject uiObject = new(ui);
-        List<GrowthNodeSlotUI> oldSlots = ReadArray<GrowthNodeSlotUI>(uiObject.FindProperty("slots")).Where(slot => slot != null).ToList();
-        //튜토리얼이 지목하는 슬롯의 숨김 설정은 기존 값을 이어받는다
-        TutorialTarget oldTarget = oldSlots.Select(slot => slot.GetComponent<TutorialTarget>()).FirstOrDefault(target => target != null);
-        bool hideUntilRevealed = oldTarget != null && new SerializedObject(oldTarget).FindProperty("hideUntilRevealed").boolValue;
+        //화면은 씬 인스턴스가 아니라 프리팹 에셋을 열어 바꾼다 (씬에는 오버라이드가 쌓이지 않게)
+        GameObject prefabRoot = PrefabUtility.LoadPrefabContents(PrefabPath);
+        GrowthNodeUI ui = prefabRoot.GetComponentInChildren<GrowthNodeUI>(true);
+        if (ui == null)
+        {
+            PrefabUtility.UnloadPrefabContents(prefabRoot);
+            Debug.LogError($"[GrowthTree] {PrefabPath}에서 GrowthNodeUI를 찾지 못했습니다.");
+            return;
+        }
 
         Node[] table = Table();
-        GrowthNodeData[] assets = CreateAssets(table);
-        GrowthTreeScreenBuilder.Build(ui, table.Select(node => node.Code).ToArray(), assets, hideUntilRevealed);
+        GrowthNodeData[] assets;
+        try
+        {
+            SerializedObject uiObject = new(ui);
+            List<GrowthNodeSlotUI> oldSlots = ReadArray<GrowthNodeSlotUI>(uiObject.FindProperty("slots")).Where(slot => slot != null).ToList();
+            //튜토리얼이 지목하는 슬롯의 숨김 설정은 기존 값을 이어받는다
+            TutorialTarget oldTarget = oldSlots.Select(slot => slot.GetComponent<TutorialTarget>()).FirstOrDefault(target => target != null);
+            bool hideUntilRevealed = oldTarget != null && new SerializedObject(oldTarget).FindProperty("hideUntilRevealed").boolValue;
+
+            assets = CreateAssets(table);
+            GrowthTreeScreenBuilder.Build(ui, table.Select(node => node.Code).ToArray(), assets, hideUntilRevealed);
+            PrefabUtility.SaveAsPrefabAsset(prefabRoot, PrefabPath);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(prefabRoot);
+        }
 
         SerializedObject systemObject = new(system);
         WriteArray(systemObject.FindProperty("nodes"), assets);

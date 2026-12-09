@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-//공용 트리 화면을 Art/SharedTree 시안(README·layout.json) 좌표로 StageScene에 만드는 도구 — GrowthTreeBuilder.Build가 호출
+//공용 트리 화면을 Art/SharedTree 시안(README·layout.json) 좌표로 GrowthNodeCanvas 프리팹 안에 만드는 도구 — GrowthTreeBuilder.Build가 호출
 //좌표는 모두 1920×1080 화면의 왼쪽 위 기준 (이미지는 2x를 PPU 200으로 임포트해 1x 크기로 보임)
 public static class GrowthTreeScreenBuilder
 {
@@ -62,7 +62,7 @@ public static class GrowthTreeScreenBuilder
         uiObject.FindProperty("closeButton").objectReferenceValue = exitButton;
         uiObject.FindProperty("starsText").objectReferenceValue = hud.Stars;
         uiObject.FindProperty("totalStarsText").objectReferenceValue = hud.TotalStars;
-        WireTopCanvas(uiObject);
+        //topCanvas(GAMEMASTER Top Canvas)는 씬 객체라 프리팹에 못 넣는다 — StageScene의 프리팹 인스턴스 오버라이드로 연결되어 있다
 
         GrowthTreeBuilder.WriteArray(uiObject.FindProperty("slots"), slotById.Values.Where(slot => slot != null).ToArray());
         SerializedProperty lineArray = uiObject.FindProperty("lines");
@@ -368,18 +368,6 @@ public static class GrowthTreeScreenBuilder
         Button button = AddButton(image);
         Text(image.rectTransform, "Label", "나가기", 0, 17, 238, 46, 32, Brown, 0);
         return button;
-    }
-
-    private static void WireTopCanvas(SerializedObject uiObject)
-    {
-        GameObject top = GameObject.Find("Top Canvas");
-        if (top == null)
-        {
-            Debug.LogWarning("[GrowthTree] Top Canvas를 찾지 못해 유물 칸 노출을 연결하지 않았습니다.");
-            return;
-        }
-
-        uiObject.FindProperty("topCanvas").objectReferenceValue = top.GetComponent<Canvas>();
     }
 
     //Helpers
