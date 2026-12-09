@@ -62,6 +62,7 @@ public class Trait
 
         triggerCount++;
         SoundSystem.Instance.PlaySound(TriggerSoundId);
+        if (TraitVFXSystem.Instance != null) TraitVFXSystem.Instance.Play(effect, owner);
         effect.PerformReaction(gameAction, owner);
     }
 }
