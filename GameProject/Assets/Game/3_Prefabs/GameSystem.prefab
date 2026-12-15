@@ -49,3 +49,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fbe924b3ed39a4749bafd15716c34eaa, type: 2}
   - {fileID: 11400000, guid: 05c49e460f03f9c42a231ec00dde93ea, type: 2}
   stageDatas: []
+  tutorialStructure: {fileID: 11400000, guid: 9b79a77adc48c5249b238b82b89b6917, type: 2}

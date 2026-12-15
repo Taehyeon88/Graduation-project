@@ -74,6 +74,10 @@ public class GameOverUI : MonoBehaviour
         GameSystem game = GameSystem.Instance;
         stageText.SetText($"스테이지 {game.CurrentStageLevel}");
 
+        bool isTutorial = game.TutorialBattle != null;   //튜토리얼은 새 게임에서 바로 진입하므로 덱 바꾸기·스테이지 선택 없이 다시 도전만
+        changeDeckButton.gameObject.SetActive(!isTutorial);
+        endGameButton.gameObject.SetActive(!isTutorial);
+
         reasonText.SetText(isTroopsExhausted
             ? "더 이상 싸울 영웅이 없습니다"
             : $"{TurnSystem.Instance.CurrentTurn_Number}라운드에 아군 깃발이 쓰러졌습니다");

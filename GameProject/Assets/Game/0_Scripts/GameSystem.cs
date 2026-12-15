@@ -15,6 +15,7 @@ public class GameSystem : Singleton<GameSystem>
     public bool IsTutorial { get; set; } = false;                            //튜토리얼                               //카드 덱
 
     [SerializeField] private List<HeroData> startingDeck;                    //초기 덱 (인스펙터 설정)
+    [SerializeField] private StructureData tutorialStructure;                //새 게임이 바로 진입하는 튜토리얼 스테이지 구조물 (비우면 스테이지 선택 씬으로)
     public List<Hero> Deck { get; private set; } = new();                    //보유 영웅 카드 (씬 전환 후에도 유지, 영웅별 가변 상태 보유)
     public List<Hero> BattleDeck { get; private set; } = new();              //이번 전투의 시작 덱 = 기본 제공 카드 + 선택 카드
     public IReadOnlyList<Hero> BaseHeroes => baseHeroes;                     //시작 덱 중 스테이지 기본 제공 카드 (진입마다 새로 생성)
@@ -260,6 +261,14 @@ public class GameSystem : Singleton<GameSystem>
     public void StartFromScratch()
     {
         InitializeGameData();
+
+        //새 게임은 스테이지 선택·준비를 거치지 않고 튜토리얼 스테이지로 바로 진입 (튜토리얼은 기본 제공 카드만 쓰므로 선택할 카드가 없음)
+        if (tutorialStructure != null)
+        {
+            EnterStage(tutorialStructure, 1, new List<Hero>());
+            FadeSystem.Instance.LoadSceneWithFade(tutorialStructure.SceneName);
+            return;
+        }
         FadeSystem.Instance.LoadSceneWithFade(StageSceneName);
     }
 
