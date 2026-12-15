@@ -26,11 +26,9 @@ public class InteractionSystem : Singleton<InteractionSystem>
 
     private InputAction selectGrid;
     private InputAction cancelUse;
-    private InputAction changeCheatMode;
     private InteractionCase currentInteraction;
 
     private event Action<bool> updatedAction;
-    private event Action<bool> cheatUpdatedAction;
     private void Start()
     {
         Initialze();
@@ -39,7 +37,6 @@ public class InteractionSystem : Singleton<InteractionSystem>
     {
         selectGrid = playerInput.actions["SelectGrid"];
         cancelUse = playerInput.actions["CancelUse"];
-        changeCheatMode = playerInput.actions["ChangeCheatMode"];
     }
 
     private void Update()
@@ -54,8 +51,6 @@ public class InteractionSystem : Singleton<InteractionSystem>
                 break;
 
         }
-
-        cheatUpdatedAction?.Invoke(changeCheatMode.WasPerformedThisFrame());
 
         GridSelected = selectGrid.WasPressedThisFrame();
         CancelUse = cancelUse.WasPressedThisFrame();

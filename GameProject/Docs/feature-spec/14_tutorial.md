@@ -114,7 +114,7 @@
 
 ### 스포트라이트와 입력 잠금
 
-- `Tutorial Canvas`(Screen Space Overlay, `sortingOrder` 500)가 어두운 층을 깐다. Tooltip(32767)·Fade(32767)·설정창(1000)·치트(900)보다 아래, 게임 UI(`Bottom` 10·`Middle` 30·`StageInfo` 100·`GrowthNode`/`Promotion` 90)보다 위.
+- `Tutorial Canvas`(Screen Space Overlay, `sortingOrder` 500)가 어두운 층을 깐다. Tooltip(32767)·Fade(32767)·설정창(1000)보다 아래, 게임 UI(`Bottom` 10·`Middle` 30·`StageInfo` 100·`GrowthNode`/`Promotion` 90)보다 위.
 - **구멍 안은 아래 UI로 입력이 통과**하고 밖은 막는다(`IsRaycastLocationValid`). 월드 오브젝트(스테이지 구조물 등)도 구멍 안이면 `IsPointerOverGameObject`가 false가 되어 클릭된다. 안내 중 월드 입력은 별도로 `StageSelectSystem` 가드가 막는다.
 - **설정 아이콘**은 구멍이 아니라 **레이어로 예외 처리**한다: `Setting` 버튼에 중첩 Canvas(`overrideSorting`, 순서 600)와 `GraphicRaycaster`를 붙여 튜토리얼 위에 둔다(같은 줄의 별·휘장 표시는 어둡게 남는다).
 - **테두리 빛은 눌러야 하는 대상에만**: 대상 자신이 `IPointerClickHandler`/`IBeginDragHandler`(Button, `CardView`, `UseSkillUI` 등)를 구현하면 interactive, 설명용(판·체력·유닛·행동 순서 띠 등)은 구멍만. 안내 상자 영역(+8px)은 셰이더 `_RimMask`로 테두리를 그리지 않고, 상자는 불투명이다.

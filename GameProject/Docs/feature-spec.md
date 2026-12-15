@@ -30,7 +30,6 @@
 | 08 | [08_terrain_obstacle.md](feature-spec/08_terrain_obstacle.md) | 지형 — 중립지대(이동·배치 불가)·파괴 가능 장애물(돌격 화살통, 토큰)·발판(풀숲, 별도 레이어). `StageData`에 저장 → `MatchSetupSystem`에서 생성 |
 | 08 | [terrain_catalog.md](feature-spec/Terrain/terrain_catalog.md) | 지형 카탈로그 — 장애물·발판별 Id·수치·특성·연결 흐름·한계 (현재 장애물 돌격 화살통 1개, 발판 풀숲 1개) |
 | 09 | [09_visual_grid.md](feature-spec/09_visual_grid.md) | VisualGrid — 타일 하이라이트(이동 범위·배치 구역·선택/호버). `VisualGridData` SO + `VisualGridCreator` API, **현재 전체 VG 레이어 순서표(`sortingOrder`)**, 동점·가림 등 한계 |
-| 10 | [10_cheat_mode.md](feature-spec/10_cheat_mode.md) | 치트 모드 (임시 — 제거 예정) — C 키 토글, 전투 시작 고정 드로우. 관련 코드·에셋 위치와 제거 체크리스트 |
 | 11 | [11_stage_progress.md](feature-spec/11_stage_progress.md) | **(명세 확정, 미구현)** 스테이지 진행·스테이지 선택 시스템(B안) — 해금·클리어·재도전, 별 3조건·휘장, 정보 팝업·영웅 카드 선택(기본+선택 5~8장), 선택 씬 아이콘 3상태 |
 | 12 | [12_enemy_placement_ai.md](feature-spec/12_enemy_placement_ai.md) | **(구현됨, 플레이 검증 전)** 적 AI — 적 턴 자리 비우기·깃발 막기·웨이브 생성(랜덤, 튜토리얼 고정). 칸 점수·난이도·히트맵 방향은 폐기 (2026-12-07 개정) |
 | 13 | [13_growth.md](feature-spec/13_growth.md) | **(뼈대, 미구현)** 성장 — 영웅 승급(휘장)·공용 트리(별)·키워드 연계·교체형 소문 |
