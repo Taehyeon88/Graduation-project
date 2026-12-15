@@ -15,6 +15,7 @@ MonoBehaviour:
   <Steps>k__BackingField:
   - <Id>k__BackingField: battle_01
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC601\uC6C5\uB4E4\uC740 \uC67C\uCABD, \uC801\uAD70\uC740
       \uC624\uB974\uCABD\uC5D0\uC11C \uC11C\uB85C\uC758 \uC9C4\uC601\uC744 \uD5A5\uC774
       \uC804\uC9C4\uD55C\uB2E4."
@@ -36,6 +37,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_02
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC601\uC6C5\uB300\uC7A5\uC758 \uCCB4\uB825\uC774
       0\uC774 \uB418\uBA74, \uD328\uBC30\uD558\uAC8C \uB41C\uB2E4."
     <TargetIds>k__BackingField:
@@ -56,6 +58,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_03
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC801\uAD70 \uAE43\uBC1C\uC758 \uCCB4\uB825\uC774
       0\uC774\uB418\uC5B4 \uD30C\uAD34\uB420 \uACBD\uC6B0, \uC2B9\uB9AC\uD558\uAC8C
       \uB41C\uB2E4."
@@ -77,6 +80,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_04
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC804\uD22C \uC2DC\uC791\uC2DC, \uBF51\uC744 \uCE74\uB4DC
       \uB354\uBBF8\uC5D0\uC11C \uCE74\uB4DC\uB97C \uB4DC\uB85C\uC6B0\uD574\uC11C
       \uC190\uD328\uB85C \uAC00\uC838\uC628\uB2E4."
@@ -101,6 +105,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_05
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC601\uC6C5 \uCE74\uB4DC\uB97C \uD1B5\uD574\uC11C
       \uC804\uC7A5\uC5D0 \uC601\uC6C5 \uBC30\uCE58\uD560 \uC218 \uC788\uACE0, \uAC01
       \uC601\uC6C5\uB9C8\uB2E4 \uACF5\uACA9\uB825/\uCCB4\uB825/\uC18D\uB3C4 \uC2A4\uD0EF\uC744
@@ -122,6 +127,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_06
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uD589\uB3D9\uB825\uC744 \uC18C\uBAA8\uD574\uC11C
       \uC601\uC6C5\uC744 \uBC30\uCE58\uD558\uACE0 \uD589\uB3D9\uB825\uC740 \uB9E4\uD134
       \uC2DC\uC791\uC2DC, \uD68D\uB4DD\uD560 \uC218 \uC788\uB2E4."
@@ -144,6 +150,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_07
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uACAC\uC2B5\uAE30\uC0AC \uCE74\uB4DC\uB97C \uD074\uB9AD
       \uB4DC\uB798\uADF8\uD574\uC11C \uC804\uC7A5\uC5D0 \uBC30\uCE58\uD558\uC2DC\uC694."
     <TargetIds>k__BackingField: []
@@ -163,6 +170,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_08
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC0AC\uC6A9\uB41C \uCE74\uB4DC\uB294 \uBC84\uB9B0
       \uCE74\uB4DC \uB354\uBBF8\uB85C \uC774\uB3D9\uD558\uAC8C \uB41C\uB2E4."
     <TargetIds>k__BackingField:
@@ -184,6 +192,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_09
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uAE30\uBCD1 \uCE74\uB4DC\uB97C \uB4DC\uB85C\uC6B0
       \uD569\uB2C8\uB2E4. \uB4DC\uB85C\uC6B0 \uB41C \uCE74\uB4DC\uB97C \uBC30\uCE58\uD558\uC138\uC694.
       (\uAE30\uBCD1 1\uC7A5 \uC9C0\uAE09 \uC5F0\uCD9C)"
@@ -204,6 +213,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_10
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC804\uD22C\uB294 \uC720\uC800 \uD134, \uC790\uB3D9
       \uC804\uD22C, \uC801\uAD70 \uD134 \uC21C\uC73C\uB85C \uC9C4\uD589\uC774 \uB418\uACE0
       \uC804\uD22C \uC2DC\uC791 \uBC84\uD2BC\uC744 \uD074\uB9AD\uD574\uC11C \uC720\uC800
@@ -229,6 +239,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_11
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC790\uB3D9 \uC804\uD22C\uB294 \uC18D\uB3C4\uAC00
       \uB192\uC740 \uC720\uB2DB\uBD80\uD130 \uD589\uB3D9\uD55C\uB2E4."
     <TargetIds>k__BackingField:
@@ -250,6 +261,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 1
   - <Id>k__BackingField: battle_12
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uD589\uB3D9\uC740 \uC804\uBC29 1\uCE78\uC774 \uBE44\uC5B4\uC788\uC744
       \uACBD\uC6B0, \uC804\uC9C4\uD558\uACE0 \uC801\uC774 \uC788\uC744 \uACBD\uC6B0,
       \uC801\uC744 \uACF5\uACA9\uD55C\uB2E4."
@@ -271,6 +283,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 1
   - <Id>k__BackingField: battle_13
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC18D\uB3C4\uAC00 \uAC19\uC740 \uC720\uB2DB\uC774
       \uC804\uC7A5\uC5D0 2\uBA85\uC774\uC0C1\uC77C \uACBD\uC6B0, \uC8FC\uC0AC\uC704\uB97C
       \uAD74\uB824\uC11C \uB354 \uB192\uC740 \uC21C\uC774 \uBA3C\uC800 \uD589\uB3D9\uD55C\uB2E4."
@@ -293,6 +306,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 1
   - <Id>k__BackingField: battle_14
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uB2E4\uC74C\uC73C\uB85C \uC801\uAD70 \uD134\uC5D0\uB294
       \uBAAC\uC2A4\uD130\uAC00 \uC6E8\uC774\uBE0C\uB85C \uC804\uC7A5\uC5D0 \uBC30\uCE58/\uC0DD\uC131\uC774
       \uB418\uACE0 \uAE30\uC874 \uBAAC\uC2A4\uD130\uB4E4\uC744 \uC774\uB3D9\uD558\uAE30\uB3C4
@@ -315,6 +329,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 1
   - <Id>k__BackingField: battle_15
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC790\uB3D9 \uC804\uD22C\uAC00 \uC885\uB8CC\uAC00
       \uB418\uBA74, \uAC01 \uC601\uC6C5\uC740 \uC815\uD574\uC9C4 \uD655\uB960\uB85C
       \uCE58\uBA85\uD0C0\uB97C \uD68D\uB4DD\uD558\uAC8C \uB418\uACE0 \uB2E4\uC74C
@@ -337,6 +352,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 1
   - <Id>k__BackingField: battle_16
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uB2E4\uC2DC \uC720\uC800 \uD134\uC774 \uB418\uBA74,
       \uD589\uB3D9\uB825\uC744 \uD68D\uB4DD\uD55C\uB2E4. \uB9E4 \uD134\uB9C8\uB2E4
       \uD589\uB3D9\uB825\uC744 3\uC744 \uC5BB\uACE0 \uCD5C\uB300 5\uB97C \uBCF4\uC720
@@ -359,6 +375,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_17
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uD589\uB3D9\uB825 1\uB97C \uC18C\uBE44\uD574\uC11C
       \uD69F\uC218 \uC81C\uD55C \uC5C6\uC774 \uCE74\uB4DC 1\uC7A5\uC744 \uB4DC\uB85C\uC6B0
       \uD560 \uC218 \uC788\uB2E4."
@@ -381,6 +398,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_18
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC601\uC6C5 \uC911, \uD2B9\uC131\uC774 \uC788\uB294
       \uC601\uC6C5\uC774 \uC788\uB2E4. \uD2B9\uC131\uC744 \uC870\uAC74\uC744 \uB9CC\uC871\uD560
       \uACBD\uC6B0, \uD2B9\uBCC4\uD55C \uD798\uC744 \uBC1C\uD718\uD558\uAC8C \uB41C\uB2E4.
@@ -402,6 +420,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_19
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uCE74\uB4DC\uB97C \uD638\uBC84\uD574, \uC2A4\uD0EF/\uD2B9\uC131\uC744
       \uD655\uC778\uD558\uACE0 \uC804\uC7A5\uC5D0 \uBE44\uCE58\uC138\uC694."
     <TargetIds>k__BackingField: []
@@ -421,6 +440,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_20
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC720\uC800\uB294 \uB2E8\uB3C4 \uC2A4\uD0AC\uC744
       \uC0AC\uC6A9\uD574\uC11C \uC9C1\uC811\uC801\uC73C\uB85C \uBAAC\uC2A4\uD130\uB97C
       \uACF5\uACA9\uD560 \uC218 \uC788\uB2E4."
@@ -443,6 +463,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_21
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC804\uC7A5\uC758 \uC720\uB2DB\uC774 \uCCB4\uB825\uC774
       0\uC774 \uB420 \uACBD\uC6B0, \uD30C\uAD34\uB418\uC11C \uC0AC\uB77C\uC9C0\uAC8C
       \uB41C\uB2E4."
@@ -463,6 +484,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_22
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC720\uC800 \uD134\uC744 \uC885\uB8CC\uD558\uACE0
       \uC804\uD22C \uC2DC\uC791 \uBC84\uD2BC\uC744 \uD074\uB9AD\uD558\uC138\uC694."
     <TargetIds>k__BackingField:
@@ -483,6 +505,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: battle_23
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uAC01 \uB77C\uC778\uC5D0 \uC720\uB2DB\uC774 \uD145
       \uBE48 \uC0C1\uB300 \uC9C4\uC601 \uB05D\uC5D0 \uB3C4\uB2EC\uD560 \uACBD\uC6B0,
       \uC801\uAD70 \uBCF8\uC9C4\uC744 \uACF5\uACA9 \uD560 \uC218 \uC788\uB2E4."
@@ -505,6 +528,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 1
   - <Id>k__BackingField: battle_24
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uCE58\uBA85\uD0C0 \uD6A8\uACFC\uB85C \uC778\uD574
       \uD53C\uD574\uB7C9\uC774 2\uC5D0\uC11C 3\uC774 \uB41C \uAC83\uC744 \uD655\uC778
       \uD560 \uC218 \uC788\uB2E4."
@@ -526,6 +550,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 1
   - <Id>k__BackingField: battle_25
     <Screen>k__BackingField: 0
+    <Session>k__BackingField: 1
     <Message>k__BackingField: "\uC801\uAD70 \uAE43\uBC1C\uC758 \uCCB4\uB825\uC774
       0\uC774 \uB420 \uACBD\uC6B0, \uC2B9\uB9AC\uD558\uAC8C \uB41C\uB2E4.
       \uBC18\uB300\uB85C \uC601\uC6C5 \uCE74\uB4DC\uB97C \uBAA8\uB450 \uC18C\uC9C4\uD574\uC11C
@@ -656,6 +681,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: stage_02
     <Screen>k__BackingField: 2
+    <Session>k__BackingField: 2
     <Message>k__BackingField: "\uD68D\uB4DD\uD55C \uBCC4\uC740 \uACF5\uC6A9 \uD2B8\uB9AC\uC5D0\uC11C
       \uC0AC\uC6A9\uD560 \uC218 \uC788\uB2E4. \uACF5\uC6A9 \uD2B8\uB9AC \uBC84\uD2BC\uC744
       \uD074\uB9AD\uD558\uC138\uC694."
@@ -678,6 +704,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: growth_01
     <Screen>k__BackingField: 3
+    <Session>k__BackingField: 2
     <Message>k__BackingField: "\uACF5\uC6A9 \uD2B8\uB9AC\uC758 \uBAA8\uB4E0 \uB178\uB4DC\uB294
       \uCC98\uC74C\uBD80\uD130 \uD655\uC778\uD560 \uC218 \uC788\uACE0, 4\uAC1C\uC758
       \uAC00\uC9C0\uB85C \uB098\uB258\uC5B4 \uC788\uB2E4."
@@ -699,6 +726,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: growth_02
     <Screen>k__BackingField: 3
+    <Session>k__BackingField: 2
     <Message>k__BackingField: "\uB178\uB4DC\uB97C \uD074\uB9AD\uD560 \uB54C\uB9C8\uB2E4
       \uBCC4 1\uAC1C\uB97C \uC18C\uBAA8\uD574\uC11C \uB178\uB4DC\uC758 \uB808\uBCA8\uC774
       1 \uC624\uB974\uAC8C \uB41C\uB2E4. 깃발의 체력 \uB178\uB4DC\uB97C
@@ -722,6 +750,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: growth_03
     <Screen>k__BackingField: 3
+    <Session>k__BackingField: 2
     <Message>k__BackingField: "\uC77C\uBD80 \uB178\uB4DC\uB294 \uC774\uC804 \uB178\uB4DC\uB97C
       \uD574\uAE08\uD574\uC57C \uC5F4\uB9AC\uAC8C \uB41C\uB2E4. 응수(해금)
       \uB178\uB4DC\uAC00 \uD574\uAE08\uB41C \uAC83\uC744 \uD655\uC778\uD560 \uC218
@@ -744,6 +773,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: growth_04
     <Screen>k__BackingField: 3
+    <Session>k__BackingField: 2
     <Message>k__BackingField: "\uC0AC\uC6A9\uD55C \uBCC4\uC740 \uCD08\uAE30\uD654\uB97C
       \uD1B5\uD574 \uC5B8\uC81C\uB4E0\uC9C0 \uBB34\uB8CC\uB85C \uC804\uBD80 \uB3CC\uB824\uBC1B\uC744
       \uC218 \uC788\uB2E4. \uCD08\uAE30\uD654 \uBC84\uD2BC\uC744 \uD074\uB9AD\uD558\uC138\uC694."
@@ -766,6 +796,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: growth_05
     <Screen>k__BackingField: 3
+    <Session>k__BackingField: 2
     <Message>k__BackingField: "\uCD08\uAE30\uD654\uD558\uBA74 \uC4F4 \uBCC4\uC744
       \uBAA8\uB450 \uB3CC\uB824\uBC1B\uB294\uB2E4"
     <TargetIds>k__BackingField:
@@ -786,6 +817,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: growth_06
     <Screen>k__BackingField: 3
+    <Session>k__BackingField: 2
     <Message>k__BackingField: "\uC0AC\uC6A9\uD55C \uBCC4\uC774 \uC804\uBD80 \uB3CC\uC544\uC628
       \uAC83\uC744 \uD655\uC778\uD560 \uC218 \uC788\uB2E4. 깃발의 체력
       \uB178\uB4DC\uB97C \uB2E4\uC2DC \uD074\uB9AD\uD558\uC138\uC694. \uB0A8\uC740
@@ -809,6 +841,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: growth_07
     <Screen>k__BackingField: 3
+    <Session>k__BackingField: 2
     <Message>k__BackingField: "\uB0A8\uC740 \uBCC4\uC740 \uB098\uC911\uC5D0 \uC368\uB3C4
       \uB41C\uB2E4\n\uC774\uC81C \uD718\uC7A5\uC744 \uC368 \uBCF4\uC790"
     <TargetIds>k__BackingField:
@@ -829,6 +862,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: stage_03
     <Screen>k__BackingField: 2
+    <Session>k__BackingField: 3
     <Message>k__BackingField: "\uD718\uC7A5\uC740 \uC601\uC6C5 \uAD00\uB9AC\uC5D0\uC11C
       \uC0AC\uC6A9\uD560 \uC218 \uC788\uB2E4. \uC601\uC6C5 \uAD00\uB9AC \uBC84\uD2BC\uC744
       \uD074\uB9AD\uD558\uC138\uC694."
@@ -851,6 +885,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: hero_01
     <Screen>k__BackingField: 4
+    <Session>k__BackingField: 3
     <Message>k__BackingField: "\uD718\uC7A5\uC744 \uC18C\uBAA8\uD574\uC11C \uC601\uC6C5\uC744
       \uC2B9\uAE09\uD560 \uC218 \uC788\uACE0, \uCCAB \uC2B9\uAE09\uC5D0\uB294 \uD718\uC7A5
       1\uAC1C\uAC00 \uD544\uC694\uD558\uB2E4. \uB9E4\uBCF5\uC790\uB97C \uC120\uD0DD\uD558\uACE0
@@ -873,6 +908,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: hero_02
     <Screen>k__BackingField: 4
+    <Session>k__BackingField: 3
     <Message>k__BackingField: "\uD718\uC7A5\uC73C\uB85C \uC601\uC6C5\uC744 \uC2B9\uAE09\uC2DC\uD0A8\uB2E4\n1\uB2E8\uACC4\uB294
       \uD718\uC7A5 1\uC774 \uB4E0\uB2E4"
     <TargetIds>k__BackingField:
@@ -894,6 +930,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: hero_03
     <Screen>k__BackingField: 4
+    <Session>k__BackingField: 3
     <Message>k__BackingField: "\uC2B9\uAE09 \uC2DC, \uC0C8\uB85C\uC6B4 \uD2B9\uC131\uC744
       \uD68D\uB4DD\uD558\uAC70\uB098 \uBCF4\uC720\uD55C \uD2B9\uC131\uC744 \uAC15\uD654\uD560
       \uC218 \uC788\uB2E4. \uC6D0\uD558\uB294 \uCABD\uC744 \uC120\uD0DD\uD558\uC138\uC694."
@@ -915,6 +952,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: hero_04
     <Screen>k__BackingField: 4
+    <Session>k__BackingField: 3
     <Message>k__BackingField: "\uD718\uC7A5\uC73C\uB85C \uC9C4\uD589\uD55C \uC2B9\uAE09\uC740
       \uD655\uC815\uD560 \uACBD\uC6B0, \uB418\uB3CC\uB9B4 \uC218 \uC5C6\uB2E4. \uD655\uC815
       \uBC84\uD2BC\uC744 \uD074\uB9AD\uD558\uC138\uC694."
@@ -936,6 +974,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: end_01
     <Screen>k__BackingField: 4
+    <Session>k__BackingField: 3
     <Message>k__BackingField: "\uC2B9\uAE09\uC774 \uB05D\uB0AC\uB2E4\n\uC601\uC6C5
       \uAD00\uB9AC\uB97C \uB2EB\uC790"
     <TargetIds>k__BackingField:
@@ -956,6 +995,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: stagein_01
     <Screen>k__BackingField: 2
+    <Session>k__BackingField: 4
     <Message>k__BackingField: "\uC2A4\uD14C\uC774\uC9C0\uB97C \uD074\uB9AD\uD558\uBA74
       \uC2A4\uD14C\uC774\uC9C0 \uC815\uBCF4\uB97C \uD655\uC778\uD560 \uC218 \uC788\uB2E4\n\uC2A4\uD14C\uC774\uC9C0
       2\uB97C \uD074\uB9AD\uD558\uB77C"
@@ -977,6 +1017,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: stagein_02
     <Screen>k__BackingField: 2
+    <Session>k__BackingField: 4
     <Message>k__BackingField: "\uD31D\uC5C5\uC5D0\uC11C \uC601\uC6C5\uB300\uC7A5
       \uCCB4\uB825, \uC801 \uAE43\uBC1C \uCCB4\uB825,\n\uB4F1\uC7A5 \uBAAC\uC2A4\uD130,
       \uBCC4 \uC870\uAC74\uC744 \uBBF8\uB9AC \uD655\uC778\uD560 \uC218 \uC788\uB2E4"
@@ -1003,6 +1044,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: stagein_03
     <Screen>k__BackingField: 2
+    <Session>k__BackingField: 4
     <Message>k__BackingField: "\uAE30\uBCF8 \uC81C\uACF5 \uC601\uC6C5\uC740 \uC2A4\uD14C\uC774\uC9C0\uAC00
       \uC815\uD574 \uC8FC\uC5B4 \uBE84 \uC218 \uC5C6\uB2E4\n\uBCF4\uC720 \uC601\uC6C5
       \uC911 \uB9E4\uBCF5\uC790\uB97C \uC120\uD0DD\uD558\uB77C"
@@ -1025,6 +1067,7 @@ MonoBehaviour:
     <ResumeOnComplete>k__BackingField: 0
   - <Id>k__BackingField: stagein_04
     <Screen>k__BackingField: 2
+    <Session>k__BackingField: 4
     <Message>k__BackingField: "\uC120\uD0DD \uC2AC\uB86F\uC744 \uBAA8\uB450 \uCC44\uC6B0\uBA74
       \uC9C4\uC785 \uBC84\uD2BC\uC774 \uD65C\uC131\uD654\uB41C\uB2E4\n\uB0A8\uC740
       \uC2AC\uB86F\uC744 \uCC44\uC6B0\uACE0 \uC9C4\uC785\uD558\uB77C"

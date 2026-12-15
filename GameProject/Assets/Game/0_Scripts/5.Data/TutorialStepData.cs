@@ -2,6 +2,9 @@ using UnityEngine;
 
 public enum TutorialScreen { Battle, Result, StageSelect, GrowthTree, HeroManage }
 
+//스킵 버튼 단위. None 단계는 스킵 대상이 아님 (연속된 같은 세션 단계가 한 묶음)
+public enum TutorialSession { None, Battle, Growth, Promotion, StagePrep }
+
 //단계가 시작되는 시점 (Immediate = 앞 단계가 끝나자마자). 자동 전투 안의 시점은 도달하면 전투를 멈추고 단계를 시작
 public enum TutorialTrigger
 {
@@ -39,6 +42,7 @@ public class TutorialStepData
 {
     [field: SerializeField] public string Id { get; private set; }   //단계 번호 (예: battle_07)
     [field: SerializeField] public TutorialScreen Screen { get; private set; }
+    [field: SerializeField] public TutorialSession Session { get; private set; }   //스킵 버튼이 건너뛰는 세션 (None이면 스킵 불가)
     [field: SerializeField, TextArea(1, 2)] public string Message { get; private set; }   //안내 문구 (두 줄 이내)
 
     [Header("대상")]

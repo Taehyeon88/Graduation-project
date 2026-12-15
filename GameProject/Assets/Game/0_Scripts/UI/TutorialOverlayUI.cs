@@ -21,8 +21,11 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
     [SerializeField] private TMP_Text messageText;
     [SerializeField] private Button nextButton;
     [SerializeField] private Image ghost;
+    [SerializeField] private Button skipButton;      //세션 스킵 버튼 (비워 두면 스킵 없음)
+    [SerializeField] private TMP_Text skipLabel;
 
     [Header("Direct Element")]
+    [SerializeField] private float skipConfirmDuration = 3f;   //첫 클릭 뒤 이 시간 안에 한 번 더 눌러야 스킵
     [SerializeField] private float holePadding = 12f;
     [SerializeField] private float dimFadeSpeed = 4f;
     [SerializeField] private float pulseSpeed = 2f;
@@ -37,11 +40,14 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
     private float dimAmount;
     private Sequence ghostSequence;
     private Coroutine ghostRoutine;
+    private float skipArmedUntil;   //이 시각까지 스킵 확인 대기 (오클릭 방지: 두 번 눌러야 스킵)
 
     protected override void Awake()
     {
         base.Awake();
         if (Instance != this) return;
+
+        if (skipButton != null) skipButton.gameObject.SetActive(false);
 
         messageBox.alpha = 0f;
         messageBox.blocksRaycasts = false;
@@ -59,6 +65,7 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
         TutorialSystem.WrongActionPerformed += OnWrongAction;
         TutorialSystem.TutorialEnded += OnTutorialEnded;
         nextButton.onClick.AddListener(OnNextClicked);
+        if (skipButton != null) skipButton.onClick.AddListener(OnSkipClicked);
     }
 
     private void OnDisable()
@@ -70,6 +77,7 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
         TutorialSystem.WrongActionPerformed -= OnWrongAction;
         TutorialSystem.TutorialEnded -= OnTutorialEnded;
         nextButton.onClick.RemoveListener(OnNextClicked);
+        if (skipButton != null) skipButton.onClick.RemoveListener(OnSkipClicked);
     }
 
     protected override void OnDestroy()
@@ -128,6 +136,7 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
         messageBox.DOKill();
         messageBox.DOFade(1f, messageFadeDuration);
 
+        ShowSkipButton(step.Session);
         StartGhost(step);
     }
 
@@ -136,6 +145,7 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
         currentStep = null;
         HideMessageBox();
         StopGhost();
+        HideSkipButton();
     }
 
     private void OnWrongAction(TutorialStepData step)
@@ -148,6 +158,66 @@ public class TutorialOverlayUI : Singleton<TutorialOverlayUI>   //GAMEMASTER 하
         currentStep = null;
         HideMessageBox();
         StopGhost();
+        HideSkipButton();
+    }
+
+    private void ShowSkipButton(TutorialSession session)
+    {
+        if (skipButton == null) return;
+
+        skipArmedUntil = 0f;
+        skipButton.gameObject.SetActive(session != TutorialSession.None);
+        if (session != TutorialSession.None) SetSkipLabel(session, false);
+    }
+
+    private void HideSkipButton()
+    {
+        if (skipButton == null) return;
+
+        skipArmedUntil = 0f;
+        skipButton.gameObject.SetActive(false);
+    }
+
+    private void SetSkipLabel(TutorialSession session, bool confirm)
+    {
+        if (skipLabel == null) return;
+
+        string name = session switch
+        {
+            TutorialSession.Battle => "전투",
+            TutorialSession.Growth => "공용 트리",
+            TutorialSession.Promotion => "승급",
+            TutorialSession.StagePrep => "스테이지 준비",
+            _ => string.Empty,
+        };
+        skipLabel.SetText(confirm ? $"{name} 설명 건너뛰기: 한 번 더 누르세요" : $"{name} 설명 건너뛰기");
+    }
+
+    //첫 클릭은 확인 대기, 제한 시간 안의 두 번째 클릭에서 스킵
+    private void OnSkipClicked()
+    {
+        if (TutorialSystem.Instance == null || currentStep == null || currentStep.Session == TutorialSession.None) return;
+
+        if (Time.unscaledTime > skipArmedUntil)
+        {
+            skipArmedUntil = Time.unscaledTime + skipConfirmDuration;
+            SetSkipLabel(currentStep.Session, true);
+            StartCoroutine(ResetSkipLabelRoutine(currentStep));
+            return;
+        }
+
+        skipArmedUntil = 0f;
+        TutorialSystem.Instance.SkipSession();
+    }
+
+    private IEnumerator ResetSkipLabelRoutine(TutorialStepData step)
+    {
+        yield return new WaitForSecondsRealtime(skipConfirmDuration);
+        if (currentStep == step && skipArmedUntil > 0f && Time.unscaledTime >= skipArmedUntil)
+        {
+            skipArmedUntil = 0f;
+            SetSkipLabel(step.Session, false);
+        }
     }
 
     private void HideMessageBox()

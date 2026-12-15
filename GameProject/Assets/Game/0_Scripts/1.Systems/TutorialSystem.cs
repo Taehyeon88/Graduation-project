@@ -243,6 +243,41 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
         CompleteStep();
     }
 
+    //현재 단계가 속한 세션의 남은 단계를 모두 건너뜀 (스킵 버튼). 건너뛴 단계가 했을 UI 공개·전투 재개를 대신 적용하고 다음 세션으로 이어감
+    public void SkipSession()
+    {
+        if (!IsActive || CurrentStep == null || CurrentStep.Session == TutorialSession.None) return;
+
+        TutorialStepData skipped = CurrentStep;
+        TutorialSession session = skipped.Session;
+        TutorialStepData[] steps = sequence.Steps;
+
+        int end = stepIndex;
+        while (end < steps.Length && steps[end].Session == session)
+        {
+            if (steps[end].RevealIds != null)
+                foreach (string id in steps[end].RevealIds) revealedIds.Add(id);
+            if (steps[end].HideIdsOnComplete != null)
+                foreach (string id in steps[end].HideIdsOnComplete) revealedIds.Remove(id);
+            end++;
+        }
+
+        UnbindClick();
+        isFlowPaused = false;
+        isWaitingTrigger = false;
+        CurrentStep = null;
+        contextTokens.Clear();
+        stepIndex = end - 1;   //PrepareNextStep이 세션 다음 단계로 넘김
+        ApplyPause();
+        TutorialTarget.RefreshAll();
+        StepCompleted?.Invoke(skipped);   //안내 상자·고스트 정리
+
+        if (session == TutorialSession.Growth) ClickIfOpen("growth_close");   //열려 있는 패널을 닫고 스테이지 선택 화면으로
+        else if (session == TutorialSession.Promotion) ClickIfOpen("promotion_close");
+
+        PrepareNextStep();
+    }
+
     //현재 단계의 스포트라이트 대상 Transform 수집 (등록되지 않은 ID는 건너뜀)
     public void GetTargetTransforms(List<Transform> results)
     {
@@ -389,6 +424,13 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
     }
 
     private void OnAdvanceButtonClicked() => TryAdvance(TutorialAdvance.UIClick);
+
+    //대상 버튼이 지금 열려 있으면(등록되어 있으면) 눌린 것으로 처리
+    private static void ClickIfOpen(string targetId)
+    {
+        if (TutorialTarget.TryGet(targetId, out TutorialTarget target) && target.TryGetComponent(out Button button))
+            button.onClick.Invoke();
+    }
 
     //시작 화면으로 돌아오면(설정창의 시작 화면 이동 등) 튜토리얼을 종료 — 남겨 두면 어두운 층이 시작 화면 버튼을 막음. 새 게임이 진행 데이터를 지우므로 튜토리얼도 처음부터 다시 시작
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
