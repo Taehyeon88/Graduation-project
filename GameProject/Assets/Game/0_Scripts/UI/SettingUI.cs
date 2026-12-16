@@ -113,7 +113,7 @@ public class SettingUI : Singleton<SettingUI>   //GAMEMASTER 하위에서 씬을
     {
         context = GetContext();
         bool isBattle = context == Context.Battle;
-        bool isTutorial = TutorialSystem.Instance != null && TutorialSystem.Instance.IsActive;   //튜토리얼 전투는 흐름이 끊기지 않게 나가기·다시 시작을 숨김
+        bool isTutorial = IsTutorialActive();   //튜토리얼 전투는 다시 시작을 숨기고, 나가기는 시작 화면으로만
 
         titleText.SetText(isBattle ? BattleTitle : OtherTitle);
         titleIcon.sprite = isBattle ? pauseIcon : gearIcon;
@@ -121,9 +121,9 @@ public class SettingUI : Singleton<SettingUI>   //GAMEMASTER 하위에서 씬을
         pausedBanner.SetActive(isBattle);
 
         restartButton.gameObject.SetActive(isBattle && !isTutorial);
-        leaveButton.gameObject.SetActive(context != Context.Start && !(isBattle && isTutorial));
+        leaveButton.gameObject.SetActive(context != Context.Start);
         leaveButton.interactable = true;
-        leaveLabel.SetText(isBattle ? LeaveBattleLabel : LeaveToStartLabel);
+        leaveLabel.SetText(isBattle && !isTutorial ? LeaveBattleLabel : LeaveToStartLabel);
         secondaryRow.SetActive(restartButton.gameObject.activeSelf || leaveButton.gameObject.activeSelf);
 
         confirmRoot.SetActive(false);
@@ -193,9 +193,12 @@ public class SettingUI : Singleton<SettingUI>   //GAMEMASTER 하위에서 씬을
     {
         Close();   //정지·배경음악을 풀어야 페이드가 멈추지 않고 진행됨 (창이 닫혀 연타도 막힘)
 
-        if (confirmKind == ConfirmKind.Leave) GameSystem.Instance.ReturnToStageSelect();
-        else GameSystem.Instance.RetryStage();
+        if (confirmKind == ConfirmKind.Restart) GameSystem.Instance.RetryStage();
+        else if (IsTutorialActive()) GoToMainMenu();   //클리어 전 튜토리얼은 스테이지 선택으로 보내지 않음
+        else GameSystem.Instance.ReturnToStageSelect();
     }
+
+    private static bool IsTutorialActive() => TutorialSystem.Instance != null && TutorialSystem.Instance.IsActive;
 
     private void GoToMainMenu()
     {

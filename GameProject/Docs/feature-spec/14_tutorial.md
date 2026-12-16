@@ -90,7 +90,7 @@
 1. **시작**: `TurnGA(StartBattle)` PRE에서 `GameSystem.TutorialBattle != null`이면 `Begin()`(전투 시작마다 처음부터). 전투 밖 단계는 `NotifySceneEntered`로 시작한다.
 2. **단계 시작**(`StartStep`): 정지 트리거면 `ActionSystem.SetPause(true)`, `RevealIds` 공개, `GrantCardOnStart`면 `DrawCardsGA(1)`(AP 없음) 실행, `StepStarted` 발행.
 3. **단계 완료**(`CompleteStep`): `HideIdsOnComplete` 처리, `ResumeOnComplete`면 정지 해제, `StepCompleted` 발행 → 다음 단계 준비(`Immediate`면 바로 시작, 아니면 트리거 대기). 단계가 끝나면 `End()` — 숨긴 UI 전부 공개, `TutorialEnded` 발행.
-4. **일시정지**: `ActionSystem.SetPause`만 쓴다(`PauseSystem`은 `Time.timeScale = 0`이라 DOTween·연출과 충돌해 쓰지 않음). 설정창이 열리면 튜토리얼과 자동 전투가 멈추고(`SettingUI` → `NotifySettingOpen`) 닫으면 이어진다.
+4. **일시정지**: `ActionSystem.SetPause`만 쓴다(`PauseSystem`은 `Time.timeScale = 0`이라 DOTween·연출과 충돌해 쓰지 않음). 설정창이 열리면 튜토리얼과 자동 전투가 멈추고(`SettingUI` → `NotifySettingOpen`) 닫으면 이어진다. 튜토리얼 전투의 일시정지 창은 **다시 시작을 숨기고, 나가기는 "시작 화면으로"**(확인 창을 거침)만 제공한다 — 클리어 전 튜토리얼 스테이지는 스테이지 선택으로 보내지 않는다.
 5. **튜토리얼 로직은 GA가 아니다.** `ActionSystem.Perform`은 수행 중이면 조용히 무시되므로, 구독(PRE/POST) + `SetPause`로 동작한다. 구독·해제는 `OnEnable`/`OnDisable`에서 대칭이며, 씬 전환 때 생기는 중복 `GAMEMASTER`에서는 `Instance != this`면 구독하지 않는다.
 
 **정적 가드** (튜토리얼이 없거나 진행 중이 아니면 모두 허용)
