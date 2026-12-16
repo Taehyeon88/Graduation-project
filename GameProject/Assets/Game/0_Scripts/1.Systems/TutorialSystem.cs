@@ -28,7 +28,8 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
     private bool isSettingOpen;      //설정창이 열려 멈춘 상태
     private bool isGranting;         //튜토리얼이 카드를 지급하는 중 (카드 뽑기 버튼 입력과 구분)
     private Button clickButton;      //UIClick 단계에서 클릭을 감시 중인 버튼
-    private bool startOnSceneEntered;   //개발용: 다음 씬 진입 때 대기 중인 단계를 트리거와 무관하게 시작
+    private Coroutine skipActionRoutine;   //전투 스킵으로 건너뛴 배치·드로우를 실행 중 (끝날 때까지 카드·턴 종료·드로우 잠금)
+    private bool startOnSceneEntered;  //개발용: 다음 씬 진입 때 대기 중인 단계를 트리거와 무관하게 시작
 
     private void OnEnable()
     {
@@ -96,8 +97,11 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
 
     public static bool IsRevealed(string id) => Instance == null || !Instance.IsActive || Instance.revealedIds.Contains(id);
 
+    private static bool IsRunningSkippedActions => Instance != null && Instance.skipActionRoutine != null;
+
     public static bool AllowsCard(Card card)
     {
+        if (IsRunningSkippedActions) return false;
         if (!IsGuided) return true;
 
         TutorialStepData step = Instance.CurrentStep;
@@ -106,13 +110,14 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
 
     public static bool AllowsPlacement(Card card, Vector2Int pos)
     {
+        if (IsRunningSkippedActions) return false;
         if (!IsGuided) return true;
         return AllowsCard(card) && pos == Instance.CurrentStep.CellPos;
     }
 
-    public static bool AllowsTurnEnd() => !IsGuided || (Instance.CurrentStep != null && Instance.CurrentStep.Advance == TutorialAdvance.TurnEnd);
+    public static bool AllowsTurnEnd() => !IsRunningSkippedActions && (!IsGuided || (Instance.CurrentStep != null && Instance.CurrentStep.Advance == TutorialAdvance.TurnEnd));
 
-    public static bool AllowsDraw() => !IsGuided || (Instance.CurrentStep != null && Instance.CurrentStep.Advance == TutorialAdvance.DrawCard);
+    public static bool AllowsDraw() => !IsRunningSkippedActions && (!IsGuided || (Instance.CurrentStep != null && Instance.CurrentStep.Advance == TutorialAdvance.DrawCard));
 
     //스테이지 선택 씬: 지금이 "스테이지를 클릭하는" 단계인가 (이 단계에서만 월드 입력을 일부 허용)
     public static bool IsStageClickStep => IsGuided && Instance.CurrentStep != null && Instance.CurrentStep.Advance == TutorialAdvance.StageClick;
@@ -252,9 +257,12 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
         TutorialSession session = skipped.Session;
         TutorialStepData[] steps = sequence.Steps;
 
+        List<TutorialStepData> skippedActions = new();   //전투에서 플레이어가 했을 배치·드로우
         int end = stepIndex;
         while (end < steps.Length && steps[end].Session == session)
         {
+            if (session == TutorialSession.Battle && (steps[end].Advance == TutorialAdvance.PlaceCard || steps[end].Advance == TutorialAdvance.DrawCard))
+                skippedActions.Add(steps[end]);
             if (steps[end].RevealIds != null)
                 foreach (string id in steps[end].RevealIds) revealedIds.Add(id);
             if (steps[end].HideIdsOnComplete != null)
@@ -276,6 +284,9 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
         else if (session == TutorialSession.Promotion) ClickIfOpen("promotion_close");
 
         PrepareNextStep();
+
+        if (skippedActions.Count > 0)
+            skipActionRoutine = StartCoroutine(RunSkippedActionsRoutine(skippedActions));
     }
 
     //현재 단계의 스포트라이트 대상 Transform 수집 (등록되지 않은 ID는 건너뜀)
@@ -303,6 +314,8 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
     {
         if (sequence == null || sequence.Steps == null || sequence.Steps.Length == 0) return;
 
+        StopSkippedActions();
+
         IsActive = true;
         CurrentStep = null;
         revealedIds.Clear();
@@ -320,6 +333,7 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
     private void End()
     {
         UnbindClick();
+        StopSkippedActions();
         startOnSceneEntered = false;
         IsActive = false;
         CurrentStep = null;
@@ -468,6 +482,42 @@ public class TutorialSystem : Singleton<TutorialSystem>   //GAMEMASTER 하위에
             yield return null;
 
         ActionSystem.Instance.Perform(new DrawCardsGA(1), () => isGranting = false);
+    }
+
+    //건너뛴 배치(PlaceCard)·드로우(DrawCard)를 단계 순서대로 실행. 전투 시작 직후나 자동 전투 중에 스킵했으면 내 턴을 기다림
+    private IEnumerator RunSkippedActionsRoutine(List<TutorialStepData> actions)
+    {
+        yield return null;   //스킵 처리가 끝나 skipActionRoutine이 잡힌 뒤 시작
+
+        foreach (TutorialStepData step in actions)
+        {
+            while (isGranting || ActionSystem.Instance.IsPerforming || ActionSystem.Instance.IsPausing
+                || TurnSystem.Instance.CurrentTurn != TurnType.Player)
+            {
+                if (GameSystem.Instance.IsGameClear || GameSystem.Instance.IsGameOver)
+                {
+                    skipActionRoutine = null;
+                    yield break;
+                }
+                yield return null;
+            }
+
+            if (step.Advance == TutorialAdvance.PlaceCard)
+                CardSystem.Instance.DeployFree(step.CardHero, step.CellPos);
+            else
+                ActionSystem.Instance.Perform(new DrawCardsGA(1));
+        }
+
+        while (ActionSystem.Instance.IsPerforming)
+            yield return null;
+
+        skipActionRoutine = null;
+    }
+
+    private void StopSkippedActions()
+    {
+        if (skipActionRoutine != null) StopCoroutine(skipActionRoutine);
+        skipActionRoutine = null;
     }
 
     private static bool IsUnitActionOf(DealDamageGA ga) => ga.IsBasicAttack && ga.Caster != null;

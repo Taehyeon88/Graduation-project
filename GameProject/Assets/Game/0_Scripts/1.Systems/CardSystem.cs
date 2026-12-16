@@ -132,6 +132,27 @@ public class CardSystem : Singleton<CardSystem>
         StartCoroutine(AddHeroToHandRoutine(heroData));
     }
 
+    //튜토리얼 스킵: 해당 영웅 카드(손패 → 뽑을 더미)를 AP 없이 배치. 카드가 없으면 무시, 칸이 차 있으면 배치하지 않고 손패에 남김
+    //ActionSystem이 수행 중이 아닐 때 호출
+    public void DeployFree(HeroData heroData, Vector2Int pos)
+    {
+        Card card = hand.Find(c => c.Unit.Data == heroData) ?? drawPile.Find(c => c.Unit.Data == heroData);
+        if (card == null) return;
+
+        bool inDrawPile = drawPile.Remove(card);
+        if (!GetPlaceablePoses(card).Contains(pos))
+        {
+            if (inDrawPile)
+            {
+                StartCoroutine(ReturnCardToHandRoutine(card));
+                PilesReset?.Invoke();
+            }
+            return;
+        }
+
+        ActionSystem.Instance.Perform(new PlayCardGA(card, pos, true));
+    }
+
     //버린 더미에 있는 해당 영웅의 카드를 뽑을 더미의 임의 위치로 (버린 더미에 없으면 false)
     public bool TryReturnToDrawPile(Hero hero)
     {
@@ -382,7 +403,7 @@ public class CardSystem : Singleton<CardSystem>
         CardView cardView = handView.RemoveCard(card);
         yield return DiscardCard(card, cardView);
 
-        if (!FreePlacement)
+        if (!FreePlacement && !playCardGA.IsFree)
         {
             int cost = GetPlayCost(card);
             if (cost < card.APCost) discountsLeft--;

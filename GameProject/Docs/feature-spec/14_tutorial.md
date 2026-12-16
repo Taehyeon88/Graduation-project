@@ -110,6 +110,7 @@
 - `TutorialStepData.Session`(`TutorialSession`: None/Battle/Growth/Promotion/StagePrep)이 같은 연속 단계가 한 세션. 배정: Battle=`battle_01~25`(`battle_26` 자유 플레이는 None), Growth=`stage_02`+`growth_01~07`, Promotion=`stage_03`+`hero_01~04`+`end_01`, StagePrep=`stagein_01~04`. `result_*`·`stage_01`은 None(스킵 불가).
 - `TutorialOverlayUI`의 스킵 버튼(`skipButton`/`skipLabel`, 선택 연결)은 Session이 None이 아닌 단계에서만 보인다. 오클릭 방지로 **두 번 눌러야** 스킵(첫 클릭 뒤 `skipConfirmDuration`초 안에).
 - `TutorialSystem.SkipSession()`: 현재 단계부터 세션 끝까지 `RevealIds`/`HideIdsOnComplete`를 누적 적용 → 전투 정지 해제 → `StepCompleted` 발행(안내 상자·고스트 정리) → Growth/Promotion은 열린 패널의 닫기 버튼(`growth_close`/`promotion_close`)을 대신 눌러 닫음 → 세션 다음 단계로. StagePrep은 다음 단계가 없어 `End()`되며 진입 버튼은 누르지 않는다.
+- **전투 세션 스킵은 건너뛴 배치·드로우를 자동 실행**한다(자유 플레이 `battle_26`의 시작 상태를 맞춤). 남은 `PlaceCard` 단계의 `CardHero`를 `CellPos`에 AP 없이 배치(`CardSystem.DeployFree`, `PlayCardGA.IsFree`)하고 `DrawCard` 단계만큼 1장씩 무료 드로우한다. 카드가 없으면 건너뛰고 칸이 차 있으면 손패에 남긴다. 내 턴까지 기다렸다 실행하며 끝날 때까지 카드 배치·드로우·턴 종료를 잠근다. 단도·전투 결과는 재현하지 않는다.
 - 스킵 기록은 저장하지 않는다(전투 시작마다 튜토리얼이 처음부터 다시 시작).
 
 ### 스포트라이트와 입력 잠금
